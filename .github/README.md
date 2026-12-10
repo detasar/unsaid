@@ -1,0 +1,12 @@
+# `.github/` — Continuous Integration
+
+- **Version:** `0.1.0`
+- **Timestamp:** `2026-12-11`
+- **Branch:** `unsaid`
+- **Rollback:** `git checkout v0.2.0-exp-archive` or `git checkout main`
+
+## Contents Index
+
+| File | Purpose |
+| :--- | :--- |
+| `workflows/ci.yml` | GitHub Actions workflow verifying all offline unit tests on Python 3.9, 3.11, and 3.13, plus `dist/SHA256SUMS.txt` reproducibility. |

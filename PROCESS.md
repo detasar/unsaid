@@ -1,7 +1,7 @@
 # Unsaid Process Graph
 
 - **Version:** `0.1.0`
-- **Last Updated:** `2026-12-10`
+- **Last Updated:** `2026-12-11`
 
 ```mermaid
 flowchart LR
@@ -10,7 +10,7 @@ flowchart LR
     M2 --> M3["M3: Phase 1 v2 Calibration\n(Non-Poisoning Brief, Puzzle Guard,\nPro v2 16 + Repair/Memory 6)"]
     M3 --> M4A["Faz 2A: Silent Repair v2, Cross-Host\nInstaller, Deterministic dist/ & Pilot Kit"]
     M4A --> M4B["Faz 2B: Simulated UX Pilot\n& 50/50 Literature Proof (p=0.0215)"]
-    M4B --> M5["Faz 3: Public Unsaid GitHub Release\n(Pending gh auth login)"]
+    M4B --> M5["Faz 3: Public Release on GitHub\n(detasar/unsaid v0.1.0 + CI)"]
 ```
 
 ## Milestone Status
@@ -24,4 +24,4 @@ flowchart LR
 | **Faz 2A** | Refine Turn 2 silent-repair rule in `SKILL.md` (`REPAIR_MEMORY_V2_REPORT.md`), build `unsaid install` + `integrations/` + deterministic `dist/` ZIPs + `pilot/` UX kit (`26/26` tests) | Done | `eval/results/REPAIR_MEMORY_V2_REPORT.md`, `dist/SHA256SUMS.txt`, `tests/` |
 | **Faz 2B (Simulated)** | Run 12-task **Simulated Human UX Pilot** (Baseline vs Unsaid Full Plugin on `Gemini Pro` + `gpt-oss:20b` hook) | Done (AI Simulation) | `pilot/SIMULATED_UX_PILOT_REPORT.md` (`10/12` Hit `83.3%`, `0/12` Annoying, `4.58/5` usability; Baseline `5/12` Hit, `4/12` Annoying, `3.08/5`) |
 | **Faz 2C (50-Task Science)** | Fix `SKILL.md` semantic-fork collapse + `12.0s` Tier 1 timeout (`0/50` timeouts) and verify **`50/50`** held-out tasks across 5 peer-reviewed benchmarks | Done | `eval/results/LITERATURE_50_V2_REPORT.md` (Plugin `36/50` `72.0%` vs Baseline `28/50` `56.0%`, `Update/WrongFlip = 9/1`, McNemar `p = 0.0215`; `29/29` unit tests) |
-| **Faz 3** | Public GitHub repository (`detasar/unsaid`) & downloadable release archives | Blocked on `gh auth` | Run `gh auth login -h github.com` then push & tag release |
+| **Faz 3** | Publish `https://github.com/detasar/unsaid` (`main` + tag `v0.1.0`), track `dist/` archives, and add GitHub Actions CI (`workflows/ci.yml`) | Done | `https://github.com/detasar/unsaid`, `dist/SHA256SUMS.txt`, `.github/workflows/ci.yml` |

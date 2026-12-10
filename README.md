@@ -28,6 +28,17 @@ Unsaid fixes this structurally:
 
 ## Quick Start
 
+```sh
+git clone https://github.com/detasar/unsaid.git && cd unsaid
+python3 -m unittest discover -s tests
+```
+
+Or download pre-built SHA-256-verified archives directly from [`dist/`](dist/README.md):
+- [`unsaid-skill.zip`](https://github.com/detasar/unsaid/raw/main/dist/unsaid-skill.zip) (standalone skill)
+- [`unsaid-plugin.zip`](https://github.com/detasar/unsaid/raw/main/dist/unsaid-plugin.zip) (full plugin + hooks + CLI + MCP server)
+- [`unsaid-agents-md.zip`](https://github.com/detasar/unsaid/raw/main/dist/unsaid-agents-md.zip) (`AGENTS.md` drop-in kit)
+- [`SHA256SUMS.txt`](https://github.com/detasar/unsaid/raw/main/dist/SHA256SUMS.txt)
+
 ### 1. Standalone Portable Skill (Gemini, ChatGPT, Claude, Grok, Ollama)
 Copy [`skills/unsaid/SKILL.md`](skills/unsaid/SKILL.md) into your host's skill directory or system prompt.
 
@@ -88,6 +99,7 @@ python3 -m unsaid pilot report
 | [`pilot/`](pilot/README.md) | 12-task Live Human UX Pilot protocol and Go/No-Go checklist (`pilot/UX_PILOT_PROTOCOL.md`). |
 | [`eval/`](eval/README.md) | 60-case bilingual suite (`cases.json`), 36-task academic dev set, held-out 50-task 5-benchmark suite (`literature_50.json`), Repair/`MEMORY.md` eval, and live Gemini/Ollama reports. |
 | [`tests/`](tests/README.md) | Offline unit & portability tests (`python3 -m unittest discover -s tests`, 29 tests passing). |
+| [`.github/`](.github/README.md) | GitHub Actions CI (`workflows/ci.yml`) testing Python 3.9, 3.11, 3.13 + deterministic `dist/` checksums. |
 
 ## Verified Scientific Evidence (50-Task Held-Out 5-Benchmark Suite)
 
@@ -99,7 +111,9 @@ Blind randomized 3-way evaluation on `Gemini Pro` across **50 zero-leakage peer-
 | **Unsaid Skill** | **33/50 (66.0%)** | `6 / 1` | `0.1250` | 21/32 (65.6%) | 2/18 (11.1%) | 91.3% / 0.764 |
 | **Unsaid Full Plugin** (`gpt-oss:20b` hook) | **36/50 (72.0%, [58.3%, 82.5%])** | **`9 / 1`** | **`0.0215`** | **22/32 (68.8%)** | **2/18 (11.1%)** | **91.7% / 0.786** |
 
+In a companion 12-task **Simulated Human UX Pilot** ([`SIMULATED_UX_PILOT_REPORT.md`](pilot/SIMULATED_UX_PILOT_REPORT.md), AI busy-engineer persona simulation — not real human subjects), Unsaid Full Plugin scored **`10/12` (83.3%) Hit**, **`0/12` (0.0%) Annoying**, and **`4.58/5` usability** vs Baseline `5/12` (41.7%) Hit, `4/12` (33.3%) Annoying, and `3.08/5` usability.
+
 ## Status & History
 
-- **Current branch (`unsaid`):** `v0.1.0` core, cross-host installer (`antigravity`, `codex`, `claude`, `agents-md`, `ollama`), deterministic ZIP archives (`dist/`), and full `50/50` held-out peer-reviewed validation complete (+16.0 pp Plugin gain over Baseline, McNemar `p = 0.0215`, `29/29` unit tests passing; Simulated Human UX Pilot: `10/12` Hit, `0/12` Annoying, `4.58/5` usability). Ready for public GitHub release once `gh auth login` is refreshed.
-- **Lineage:** Built from lessons learned in archived `IntentSift` (`main` @ `e7b4818` and `v0.2.0-exp-archive` @ `c491754`).
+- **Public Release (`v0.1.0`):** Published at [`https://github.com/detasar/unsaid`](https://github.com/detasar/unsaid) with CI (`workflows/ci.yml`), SHA-256-verified `dist/` archives, cross-host installers (`antigravity`, `codex`, `claude`, `agents-md`, `ollama`), and full experimental provenance (`eval/`, `pilot/`, `29/29` unit tests).
+- **Lineage:** Built from lessons learned in archived `IntentSift` ([`detasar/intent-sift`](https://github.com/detasar/intent-sift), `main` @ `e7b4818` and `v0.2.0-exp-archive` @ `c491754`).

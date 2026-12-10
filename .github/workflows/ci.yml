@@ -1,0 +1,36 @@
+name: Unsaid CI
+
+on:
+  push:
+    branches: [main, unsaid]
+  pull_request:
+    branches: [main, unsaid]
+
+jobs:
+  test-and-verify-dist:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.13"]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run offline unit and portability tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Verify committed release ZIP checksums
+        run: |
+          cd dist
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Verify reproducible ZIP build matches committed checksums
+        run: |
+          tmp_out=$(mktemp -d)
+          python3 scripts/build_dist.py "$tmp_out"
+          diff -u dist/SHA256SUMS.txt "$tmp_out/SHA256SUMS.txt"

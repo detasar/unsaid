@@ -4,6 +4,8 @@
 
 Clean-slate architectural rebuild focused on decoupled detection, Value-of-Information triage, zero-freeze async channels, and zero-bloat prompts:
 
+- **Faz 3 — Public Release at [`https://github.com/detasar/unsaid`](https://github.com/detasar/unsaid) (`v0.1.0`):**
+  - Tracked deterministic `dist/` ZIP archives (`unsaid-skill.zip`, `unsaid-plugin.zip`, `unsaid-agents-md.zip`, `SHA256SUMS.txt`) and added GitHub Actions CI (`.github/workflows/ci.yml`) running all `29` offline unit tests + archive reproducibility checks across Python `3.9`, `3.11`, and `3.13`.
 - **Faz 2C — Full 50-Task 5-Benchmark Scientific Proof & Structural Fixes (`Gemini Pro` + Apple M5 `gpt-oss:20b` hook):**
   - Fixed two root causes surfaced by the partial `24/50` v1 checkpoint (`eval/results/LITERATURE_50_REPORT.md`): (1) updated `skills/unsaid/SKILL.md` and `integrations/AGENTS.md` so objective/semantic forks (*any* vs *minimum/shortest*) are never collapsed into silent coding guesses; (2) made `CounterfactualCritic`/`analyze_prompt` timeout configurable via `UNSAID_TIER1_TIMEOUT` defaulting to `12.0s` (with `15s` Antigravity `PreInvocation` hook timeout), eliminating `27/50 (54%)` local `gpt-oss:20b` timeouts (`0/50` timeouts in v2).
   - Re-ran the zero-leakage 50-task held-out suite (`eval/literature_50.json`: ClarifyCodeBench 10, CLAMBER 10, AskBench 10, FalseQA 10, AmbigQA 10; `50/50` ok): Unsaid Full Plugin reached **`36/50 (72.0%)`** (`Update/WrongFlip = 9/1`, exact two-sided McNemar **`p = 0.0215`**) and Unsaid Skill reached **`33/50 (66.0%)`** (`6/1`, `p = 0.1250`) vs Baseline **`28/50 (56.0%)`**, while keeping False-Friction identical to Baseline (`2/18 = 11.1%`). Offline unit suite: **`29/29`** passing.
