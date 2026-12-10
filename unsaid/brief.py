@@ -77,7 +77,7 @@ def format_intent_brief(
         )
         lines.append(
             f"- Absorb load: proceed using defaults ({defaults}) and add a 1-line Assumptions note "
-            "(omit note if strict output format like JSON-only is required)."
+            "(omit note if strict output format like code-only, JSON-only, or exact string is required)."
         )
 
     if visible_quiet:

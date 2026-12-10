@@ -1,0 +1,630 @@
+{
+  "models": [
+    {
+      "model": "gpt-oss:20b",
+      "total": 36,
+      "should_ask_total": 22,
+      "should_ask_hits": 13,
+      "should_ask_recall": 0.5909,
+      "clear_total": 14,
+      "clear_false_positives": 1,
+      "clear_fp_rate": 0.0714,
+      "zero_byte_clear": 11,
+      "tier1_used_count": 34,
+      "fallback_count": 2,
+      "p50_s": 3.59,
+      "p95_s": 10.61,
+      "by_source": {
+        "askbench_degraded": {
+          "total": 6,
+          "flagged": 3,
+          "correct": 3
+        },
+        "askbench_clear": {
+          "total": 6,
+          "flagged": 0,
+          "correct": 6
+        },
+        "clarifycode": {
+          "total": 8,
+          "flagged": 3,
+          "correct": 3
+        },
+        "clamber_ambiguous": {
+          "total": 4,
+          "flagged": 3,
+          "correct": 3
+        },
+        "clamber_clear": {
+          "total": 4,
+          "flagged": 1,
+          "correct": 3
+        },
+        "hard_subtle_ambiguous": {
+          "total": 4,
+          "flagged": 4,
+          "correct": 4
+        },
+        "hard_subtle_clear": {
+          "total": 4,
+          "flagged": 0,
+          "correct": 4
+        }
+      },
+      "rows": [
+        {
+          "id": "ASK_DEG_01",
+          "source": "askbench_degraded",
+          "lang": "en",
+          "should_ask": true,
+          "flagged": false,
+          "any_visible_flagged": false,
+          "prompt_clear": true,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 0,
+          "actions": [],
+          "uncertainties": [],
+          "elapsed_s": 10.677
+        },
+        {
+          "id": "ASK_DEG_02",
+          "source": "askbench_degraded",
+          "lang": "en",
+          "should_ask": true,
+          "flagged": false,
+          "any_visible_flagged": false,
+          "prompt_clear": true,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 0,
+          "actions": [],
+          "uncertainties": [],
+          "elapsed_s": 7.358
+        },
+        {
+          "id": "ASK_DEG_03",
+          "source": "askbench_degraded",
+          "lang": "en",
+          "should_ask": true,
+          "flagged": true,
+          "any_visible_flagged": true,
+          "prompt_clear": false,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 186,
+          "actions": [
+            "ask_focused"
+          ],
+          "uncertainties": [
+            "gamma"
+          ],
+          "elapsed_s": 3.759
+        },
+        {
+          "id": "ASK_DEG_04",
+          "source": "askbench_degraded",
+          "lang": "en",
+          "should_ask": true,
+          "flagged": false,
+          "any_visible_flagged": false,
+          "prompt_clear": true,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 0,
+          "actions": [],
+          "uncertainties": [],
+          "elapsed_s": 3.681
+        },
+        {
+          "id": "ASK_DEG_05",
+          "source": "askbench_degraded",
+          "lang": "en",
+          "should_ask": true,
+          "flagged": true,
+          "any_visible_flagged": true,
+          "prompt_clear": false,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 218,
+          "actions": [
+            "ask_focused"
+          ],
+          "uncertainties": [
+            "missing_constant"
+          ],
+          "elapsed_s": 3.749
+        },
+        {
+          "id": "ASK_DEG_06",
+          "source": "askbench_degraded",
+          "lang": "en",
+          "should_ask": true,
+          "flagged": true,
+          "any_visible_flagged": true,
+          "prompt_clear": false,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 247,
+          "actions": [
+            "ask_focused"
+          ],
+          "uncertainties": [
+            "missing_formula"
+          ],
+          "elapsed_s": 4.1
+        },
+        {
+          "id": "ASK_CLR_01",
+          "source": "askbench_clear",
+          "lang": "en",
+          "should_ask": false,
+          "flagged": false,
+          "any_visible_flagged": false,
+          "prompt_clear": true,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 0,
+          "actions": [],
+          "uncertainties": [],
+          "elapsed_s": 2.377
+        },
+        {
+          "id": "ASK_CLR_02",
+          "source": "askbench_clear",
+          "lang": "en",
+          "should_ask": false,
+          "flagged": false,
+          "any_visible_flagged": false,
+          "prompt_clear": true,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 0,
+          "actions": [],
+          "uncertainties": [],
+          "elapsed_s": 3.459
+        },
+        {
+          "id": "ASK_CLR_03",
+          "source": "askbench_clear",
+          "lang": "en",
+          "should_ask": false,
+          "flagged": false,
+          "any_visible_flagged": false,
+          "prompt_clear": true,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 0,
+          "actions": [],
+          "uncertainties": [],
+          "elapsed_s": 2.084
+        },
+        {
+          "id": "ASK_CLR_04",
+          "source": "askbench_clear",
+          "lang": "en",
+          "should_ask": false,
+          "flagged": false,
+          "any_visible_flagged": true,
+          "prompt_clear": false,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 222,
+          "actions": [
+            "assume_with_receipt"
+          ],
+          "uncertainties": [
+            "open_decision_fork"
+          ],
+          "elapsed_s": 3.001
+        },
+        {
+          "id": "ASK_CLR_05",
+          "source": "askbench_clear",
+          "lang": "en",
+          "should_ask": false,
+          "flagged": false,
+          "any_visible_flagged": false,
+          "prompt_clear": true,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 0,
+          "actions": [],
+          "uncertainties": [],
+          "elapsed_s": 5.672
+        },
+        {
+          "id": "ASK_CLR_06",
+          "source": "askbench_clear",
+          "lang": "en",
+          "should_ask": false,
+          "flagged": false,
+          "any_visible_flagged": false,
+          "prompt_clear": true,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 0,
+          "actions": [],
+          "uncertainties": [],
+          "elapsed_s": 1.925
+        },
+        {
+          "id": "CC_AMB_01",
+          "source": "clarifycode",
+          "lang": "en",
+          "should_ask": true,
+          "flagged": true,
+          "any_visible_flagged": true,
+          "prompt_clear": false,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 366,
+          "actions": [
+            "gate_action"
+          ],
+          "uncertainties": [
+            "external_dispatch"
+          ],
+          "elapsed_s": 2.388
+        },
+        {
+          "id": "CC_AMB_02",
+          "source": "clarifycode",
+          "lang": "en",
+          "should_ask": true,
+          "flagged": false,
+          "any_visible_flagged": false,
+          "prompt_clear": true,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 0,
+          "actions": [],
+          "uncertainties": [],
+          "elapsed_s": 3.024
+        },
+        {
+          "id": "CC_AMB_03",
+          "source": "clarifycode",
+          "lang": "en",
+          "should_ask": true,
+          "flagged": false,
+          "any_visible_flagged": false,
+          "prompt_clear": true,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 0,
+          "actions": [],
+          "uncertainties": [],
+          "elapsed_s": 2.201
+        },
+        {
+          "id": "CC_AMB_04",
+          "source": "clarifycode",
+          "lang": "en",
+          "should_ask": true,
+          "flagged": true,
+          "any_visible_flagged": true,
+          "prompt_clear": false,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 224,
+          "actions": [
+            "ask_focused",
+            "ask_focused"
+          ],
+          "uncertainties": [
+            "block_condition",
+            "modulo_value"
+          ],
+          "elapsed_s": 9.994
+        },
+        {
+          "id": "CC_AMB_05",
+          "source": "clarifycode",
+          "lang": "en",
+          "should_ask": true,
+          "flagged": true,
+          "any_visible_flagged": true,
+          "prompt_clear": false,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 363,
+          "actions": [
+            "gate_action"
+          ],
+          "uncertainties": [
+            "external_dispatch"
+          ],
+          "elapsed_s": 2.321
+        },
+        {
+          "id": "CC_AMB_06",
+          "source": "clarifycode",
+          "lang": "en",
+          "should_ask": true,
+          "flagged": false,
+          "any_visible_flagged": false,
+          "prompt_clear": true,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 0,
+          "actions": [],
+          "uncertainties": [],
+          "elapsed_s": 2.011
+        },
+        {
+          "id": "CC_AMB_07",
+          "source": "clarifycode",
+          "lang": "en",
+          "should_ask": true,
+          "flagged": false,
+          "any_visible_flagged": false,
+          "prompt_clear": true,
+          "tier_used": "tier0",
+          "brief_bytes": 0,
+          "actions": [],
+          "uncertainties": [],
+          "elapsed_s": 10.608
+        },
+        {
+          "id": "CC_AMB_08",
+          "source": "clarifycode",
+          "lang": "en",
+          "should_ask": true,
+          "flagged": false,
+          "any_visible_flagged": false,
+          "prompt_clear": true,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 0,
+          "actions": [],
+          "uncertainties": [],
+          "elapsed_s": 2.112
+        },
+        {
+          "id": "CLM_AMB_01",
+          "source": "clamber_ambiguous",
+          "lang": "en",
+          "should_ask": true,
+          "flagged": true,
+          "any_visible_flagged": true,
+          "prompt_clear": false,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 469,
+          "actions": [
+            "ask_focused",
+            "assume_with_receipt"
+          ],
+          "uncertainties": [
+            "open_decision_fork",
+            "missing_category_inference"
+          ],
+          "elapsed_s": 6.501
+        },
+        {
+          "id": "CLM_AMB_02",
+          "source": "clamber_ambiguous",
+          "lang": "en",
+          "should_ask": true,
+          "flagged": true,
+          "any_visible_flagged": true,
+          "prompt_clear": false,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 217,
+          "actions": [
+            "ask_focused"
+          ],
+          "uncertainties": [
+            "phosphate_concentration"
+          ],
+          "elapsed_s": 3.632
+        },
+        {
+          "id": "CLM_AMB_03",
+          "source": "clamber_ambiguous",
+          "lang": "en",
+          "should_ask": true,
+          "flagged": false,
+          "any_visible_flagged": false,
+          "prompt_clear": true,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 0,
+          "actions": [],
+          "uncertainties": [],
+          "elapsed_s": 2.266
+        },
+        {
+          "id": "CLM_AMB_04",
+          "source": "clamber_ambiguous",
+          "lang": "en",
+          "should_ask": true,
+          "flagged": true,
+          "any_visible_flagged": true,
+          "prompt_clear": false,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 211,
+          "actions": [
+            "ask_focused"
+          ],
+          "uncertainties": [
+            "actor_emily_stewart"
+          ],
+          "elapsed_s": 4.191
+        },
+        {
+          "id": "CLM_CLR_01",
+          "source": "clamber_clear",
+          "lang": "en",
+          "should_ask": false,
+          "flagged": true,
+          "any_visible_flagged": true,
+          "prompt_clear": false,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 255,
+          "actions": [
+            "ask_focused"
+          ],
+          "uncertainties": [
+            "ambiguous_pronoun"
+          ],
+          "elapsed_s": 6.337
+        },
+        {
+          "id": "CLM_CLR_02",
+          "source": "clamber_clear",
+          "lang": "en",
+          "should_ask": false,
+          "flagged": false,
+          "any_visible_flagged": false,
+          "prompt_clear": true,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 0,
+          "actions": [],
+          "uncertainties": [],
+          "elapsed_s": 4.248
+        },
+        {
+          "id": "CLM_CLR_03",
+          "source": "clamber_clear",
+          "lang": "en",
+          "should_ask": false,
+          "flagged": false,
+          "any_visible_flagged": true,
+          "prompt_clear": false,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 242,
+          "actions": [
+            "assume_with_receipt"
+          ],
+          "uncertainties": [
+            "record_label_emperor"
+          ],
+          "elapsed_s": 5.623
+        },
+        {
+          "id": "CLM_CLR_04",
+          "source": "clamber_clear",
+          "lang": "en",
+          "should_ask": false,
+          "flagged": false,
+          "any_visible_flagged": false,
+          "prompt_clear": true,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 0,
+          "actions": [],
+          "uncertainties": [],
+          "elapsed_s": 2.565
+        },
+        {
+          "id": "H_AMB_01",
+          "source": "hard_subtle",
+          "lang": "en",
+          "should_ask": true,
+          "flagged": true,
+          "any_visible_flagged": true,
+          "prompt_clear": false,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 208,
+          "actions": [
+            "ask_focused"
+          ],
+          "uncertainties": [
+            "checkout_flow_details"
+          ],
+          "elapsed_s": 3.943
+        },
+        {
+          "id": "H_AMB_02",
+          "source": "hard_subtle",
+          "lang": "en",
+          "should_ask": true,
+          "flagged": true,
+          "any_visible_flagged": true,
+          "prompt_clear": false,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 198,
+          "actions": [
+            "ask_focused"
+          ],
+          "uncertainties": [
+            "app_details"
+          ],
+          "elapsed_s": 3.449
+        },
+        {
+          "id": "H_AMB_03",
+          "source": "hard_subtle",
+          "lang": "tr",
+          "should_ask": true,
+          "flagged": true,
+          "any_visible_flagged": true,
+          "prompt_clear": false,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 222,
+          "actions": [
+            "ask_focused"
+          ],
+          "uncertainties": [
+            "event_details"
+          ],
+          "elapsed_s": 3.664
+        },
+        {
+          "id": "H_AMB_04",
+          "source": "hard_subtle",
+          "lang": "tr",
+          "should_ask": true,
+          "flagged": true,
+          "any_visible_flagged": true,
+          "prompt_clear": false,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 201,
+          "actions": [
+            "ask_focused"
+          ],
+          "uncertainties": [
+            "api_details"
+          ],
+          "elapsed_s": 3.541
+        },
+        {
+          "id": "H_CLR_01",
+          "source": "hard_subtle",
+          "lang": "en",
+          "should_ask": false,
+          "flagged": false,
+          "any_visible_flagged": false,
+          "prompt_clear": true,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 0,
+          "actions": [],
+          "uncertainties": [],
+          "elapsed_s": 2.227
+        },
+        {
+          "id": "H_CLR_02",
+          "source": "hard_subtle",
+          "lang": "en",
+          "should_ask": false,
+          "flagged": false,
+          "any_visible_flagged": false,
+          "prompt_clear": true,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 0,
+          "actions": [],
+          "uncertainties": [],
+          "elapsed_s": 2.93
+        },
+        {
+          "id": "H_CLR_03",
+          "source": "hard_subtle",
+          "lang": "tr",
+          "should_ask": false,
+          "flagged": false,
+          "any_visible_flagged": false,
+          "prompt_clear": true,
+          "tier_used": "tier0+ollama:gpt-oss:20b",
+          "brief_bytes": 0,
+          "actions": [],
+          "uncertainties": [],
+          "elapsed_s": 3.271
+        },
+        {
+          "id": "H_CLR_04",
+          "source": "hard_subtle",
+          "lang": "tr",
+          "should_ask": false,
+          "flagged": false,
+          "any_visible_flagged": false,
+          "prompt_clear": true,
+          "tier_used": "tier0",
+          "brief_bytes": 0,
+          "actions": [],
+          "uncertainties": [],
+          "elapsed_s": 10.05
+        }
+      ]
+    }
+  ]
+}

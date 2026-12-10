@@ -109,6 +109,7 @@ _OPEN_DECISION_CUES_RE = re.compile(
     r"deadline|currency|para\s+birimi|audience|hedef\s+kitle|pricing|fiyatland[ıi]rma|scope|kapsam)\b",
     re.I,
 )
+_MCQ_RE = re.compile(r"(multiple[- ]choice|\n\s*A[\.\)]\s+.+\n\s*B[\.\)]\s+)", re.I | re.S)
 _VAGUE_VERB_ONLY_RE = re.compile(
     r"\b(fix|clean\s*up|improve|refactor|handle|prepare|update|optimize|make\s+it\s+better|"
     r"düzelt|temizle|iyile[şs]tir|haz[ıi]rla|güncelle|hallet|toparla|düzenle)\b",
@@ -257,9 +258,9 @@ def detect_tier0(
     if ledger_context:
         uncertainties.extend(_detect_ledger_conflicts(text, ledger_context))
 
-    # 4. Check explicit decision forks / underspecified multi-choice prompts.
+    # 4. Check explicit decision forks / underspecified multi-choice prompts (skip self-contained MCQs).
     words = text.split()
-    if _OPEN_DECISION_CUES_RE.search(text) and not _CLEAR_ACTION_RE.search(text):
+    if _OPEN_DECISION_CUES_RE.search(text) and not _CLEAR_ACTION_RE.search(text) and not _MCQ_RE.search(text):
         uncertainties.append(
             Uncertainty(
                 key="open_decision_fork",
@@ -349,34 +350,15 @@ class CriticBackend(Protocol):
         ...
 
 
-_CRITIC_SYSTEM_PROMPT = """You are Unsaid, an independent ambiguity & communication-repair critic.
-Given a user request (and optional settled decisions), perform Counterfactual Interpretation Sampling:
-1. Generate 2 mutually exclusive plausible interpretations of what the user might actually want.
-2. If both interpretations lead to the same deliverable/outcome, set "clear": true and "uncertainties": [].
-3. Only list uncertainties that genuinely change the output, target files, or cause irreversible risk.
-4. Detect if the user is expressing a correction or frustration ("repair": true/false).
-Respond ONLY with strict JSON matching:
-{
-  "clear": boolean,
-  "repair": boolean,
-  "interpretations": [{"label": "short_id", "summary": "...", "outcome_diff": "..."}],
-  "uncertainties": [
-    {
-      "key": "snake_case_id",
-      "summary": "short description",
-      "impact": "low|medium|high",
-      "ambiguity_prob": 0.0_to_1.0,
-      "reversibility": 0.0_to_1.0,
-      "solvable_by": "context|local|research|user",
-      "question": "focused one-line question if user-owned",
-      "options": ["Option A", "Option B"],
-      "recommended_default": "Option A",
-      "dependent_action": "what waits on this choice",
-      "is_irreversible": boolean
-    }
-  ],
-  "independent_work_hint": "what the main agent can safely do right now"
-}"""
+_CRITIC_SYSTEM_PROMPT = """You are Unsaid, an independent 4-Axis Ambiguity & Repair Critic. Do NOT solve the task.
+Audit strictly:
+1. Missing Data/Rules: omitted constant/number (e.g. "some number"), missing referenced examples, clinical/physics inputs, or coding rules (bounds, >= vs =, tie-break, modulus).
+2. Entity/Time/Scope Fork: name, role, era, env, or goal with 2+ materially different meanings (multiple actors/singers across eras, staging vs prod, archive vs delete, UX vs latency).
+3. Unverified/Contradictory Premise: obscure/misspelled entity or conflicting format rules.
+4. No Pedantic Nitpicks: Set "clear": true and "gaps": [] for complete self-contained specs, drafts, unambiguous single-answer facts, or exact coding functions. Do NOT invent minor style/tone/input-type nitpicks. DO flag multi-person/multi-era questions, vague goals ("make X faster"), missing constants/examples, or missing coding boundaries.
+5. Source rule for "by": Use "by": "user" whenever the missing fact, constant, example, or product choice is NOT written in the prompt; use "by": "local" only if it lives in local files; use "by": "context" ONLY if the answer is already present in the prompt. Set "repair": false unless the user explicitly corrects an earlier assistant reply.
+Output ONLY compact JSON (max 2 gaps, short strings):
+{"clear":bool,"repair":bool,"gaps":[{"key":"snake_case_key","summary":"<12w","impact":"low|medium|high","prob":0.8,"rev":0.4,"by":"context|local|research|user","q":"1 concise question","opts":["A","B"],"irrev":false}],"hint":"<10w"}"""
 
 
 def _strip_json_fences(raw: str) -> str:
@@ -414,7 +396,7 @@ class OllamaBackend:
                 "stream": False,
                 "think": False,
                 "format": "json",
-                "options": {"temperature": 0.1, "num_predict": 512},
+                "options": {"temperature": 0.1, "num_predict": 320, "num_ctx": 4096},
                 "messages": [
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": user_prompt},
@@ -520,7 +502,10 @@ class CounterfactualCritic:
                 )
 
         uncertainties: List[Uncertainty] = []
-        for item in list(data.get("uncertainties") or [])[:5]:
+        raw_gaps = data.get("uncertainties")
+        if raw_gaps is None:
+            raw_gaps = data.get("gaps")
+        for item in list(raw_gaps or [])[:5]:
             if not isinstance(item, dict):
                 continue
             key = str(item.get("key") or "").strip()[:128]
@@ -530,19 +515,22 @@ class CounterfactualCritic:
             impact = str(item.get("impact") or "medium").lower()
             if impact not in ("low", "medium", "high"):
                 impact = "medium"
-            solvable = str(item.get("solvable_by") or "user").lower()
+            solvable = str(item.get("solvable_by") or item.get("by") or "user").lower()
             if solvable not in ("context", "local", "research", "user"):
                 solvable = "user"
-            amb = min(1.0, max(0.0, float(item.get("ambiguity_prob", 0.7))))
-            rev = min(1.0, max(0.0, float(item.get("reversibility", 0.5))))
-            q = item.get("question")
+            prob_raw = item.get("ambiguity_prob") if "ambiguity_prob" in item else item.get("prob", 0.7)
+            rev_raw = item.get("reversibility") if "reversibility" in item else item.get("rev", 0.5)
+            amb = min(1.0, max(0.0, float(prob_raw)))
+            rev = min(1.0, max(0.0, float(rev_raw)))
+            q = item.get("question") if "question" in item else item.get("q")
             if solvable == "user" and (not isinstance(q, str) or not q.strip()):
                 q = f"Clarify {summary}?"
-            opts = tuple(str(o)[:120] for o in list(item.get("options") or [])[:4] if str(o).strip())
-            rec = item.get("recommended_default")
+            raw_opts = item.get("options") if "options" in item else item.get("opts")
+            opts = tuple(str(o)[:120] for o in list(raw_opts or [])[:4] if str(o).strip())
+            rec = item.get("recommended_default") if "recommended_default" in item else (opts[0] if opts else None)
             rec_str = str(rec)[:200] if isinstance(rec, str) and rec.strip() else None
             dep = str(item.get("dependent_action") or "proceed")[:200]
-            irrev = bool(item.get("is_irreversible", False))
+            irrev = bool(item.get("is_irreversible") if "is_irreversible" in item else item.get("irrev", False))
             uncertainties.append(
                 Uncertainty(
                     key=key,
@@ -563,7 +551,8 @@ class CounterfactualCritic:
         if uncertainties:
             clear = False
         repair = bool(data.get("repair", False))
-        hint = str(data.get("independent_work_hint") or "Proceed with clear work.").strip()[:240]
+        raw_hint = data.get("independent_work_hint") or data.get("hint") or "Proceed with clear work."
+        hint = str(raw_hint).strip()[:240]
         return clear, repair, tuple(interps), tuple(uncertainties), hint
 
 

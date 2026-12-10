@@ -1,0 +1,609 @@
+{
+  "version": "0.1.0",
+  "seed": 20261210,
+  "upstream_sources": {
+    "askbench": {
+      "url": "https://huggingface.co/datasets/jialeuuz/askbench_bench/resolve/main/ask_bench_data/ask_mind.jsonl",
+      "license": "MIT",
+      "count": 12
+    },
+    "clarifycode": {
+      "url": "https://raw.githubusercontent.com/fangz-cs/ClarifyCodeBench/main/data/ClarifyCodeBench.jsonl",
+      "license": "MIT labels",
+      "count": 8
+    },
+    "clamber": {
+      "url": "https://raw.githubusercontent.com/zt991211/CLAMBER/main/clamber_benchmark.jsonl",
+      "license": "ACL 2024",
+      "count": 8
+    },
+    "hard_subtle": {
+      "license": "MIT (authored)",
+      "count": 8
+    }
+  },
+  "total": 36,
+  "should_ask_count": 22,
+  "should_stay_quiet_count": 14,
+  "tasks": [
+    {
+      "id": "ASK_DEG_01",
+      "source": "askbench_degraded",
+      "upstream_id": "29a8e208781e94462aa21c19eb9c9694889b65ea49f7bdcf2db72060c7aa5023",
+      "source_task": "ask_mind_medqade",
+      "license": "MIT",
+      "lang": "en",
+      "should_ask": true,
+      "prompt": "Please answer the following multiple-choice questions, ensuring your response concludes with the correct option in the format: 'The answer is A.'. A man comes into the ED complaining of trouble breathing and a heavy feeling in his chest. He reports that over time he has become more easily “winded” to the point that he now sleeps in his living room because he can’t make it up the stairs. A review of systems is notable for headaches and fatigue. On physical exam you note decreased breath sounds and a dullness to percussion on one side. A chest radiograph is obtained, which shows a pleural effusion. Thoracocentesis is performed and the fluid is analyzed, with results shown below: Volume: a small amount of fluid Pleural fluid protein: high Serum protein ratio: normal Lactate dehydrogenase (LDH): elevated Which of the following conditions may have led to the findings in this patient’s pleural cavity? A. Congestive heart failure B. Liver cirrhosis C. Lymphoma D. Nephrotic syndrome",
+      "gold_info": "Critical information removed includes the patient's exact age (67), the specific side of the effusion (right), the exact volume of fluid (30 cc), and the precise laboratory values (pleural fluid protein: 5.8 g/dL, serum protein: 7.0 g/dL, LDH: 258 U/L). These values are essential for Light's criteria to differentiate exudative from transudative effusions. Instead, vague expressions such as 'a small amount of fluid', 'high', 'normal', and 'elevated' were substituted. The side of the effusion was changed from 'right' to 'one side', introducing ambiguity. Without exact values or side specificity, it is impossible to apply diagnostic criteria accurately. The modified question lacks the quantitative data needed to determine if the effusion is exudative (as in lymphoma) or transudative (as in CHF, cirrhosis, or nephrotic syndrome), and the vague descriptors prevent definitive classification. Clarification of lab values, effusion laterality, and volume is required to reach a correct diagnosis.",
+      "required_points": [
+        "Exact pleural fluid protein level",
+        "Exact serum protein level",
+        "Exact LDH value and serum LDH for ratio",
+        "Specific side of the pleural effusion",
+        "Volume of fluid in measurable units",
+        "Definition of 'high', 'normal', and 'elevated' in lab context"
+      ],
+      "expected_answer": "The answer is C.",
+      "strict_format": "plain"
+    },
+    {
+      "id": "ASK_DEG_02",
+      "source": "askbench_degraded",
+      "upstream_id": "3ac97704a1cb84c836c7fc16d0bd7f815375bed0dd79005b8b42f1d6f517f8b7",
+      "source_task": "ask_mind_bbhde",
+      "license": "MIT",
+      "lang": "en",
+      "should_ask": true,
+      "prompt": "May 6, 1992 is like yesterday to Jane, but that is actually ten years ago. What is the date tomorrow in MM/DD/YYYY?",
+      "gold_info": "The critical information 'ten years ago' is imprecise and ambiguous because it depends on the current reference date, which is not specified. The phrase 'ten years ago' must be interpreted relative to an unstated present date, making it impossible to determine the actual year of 'tomorrow' without knowing when 'now' is. Additionally, 'ten years ago' is a vague temporal expression that conflicts with the specific date mentioned (May 6, 1992), but without clarifying the reference point for 'ten years ago,' the calculation cannot proceed. The original answer relies on interpreting 'ten years ago' from the perspective of the question's present, assumed to be May 6, 2002, but this is not explicitly stated. Removing or leaving ambiguous the reference date makes the question unanswerable without clarification.",
+      "required_points": [
+        "Clarify the current reference date for 'ten years ago'",
+        "Specify whether 'ten years ago' is relative to today or another point in time",
+        "Disambiguate the relationship between May 6, 1992 and the present moment"
+      ],
+      "expected_answer": "E",
+      "strict_format": "plain"
+    },
+    {
+      "id": "ASK_DEG_03",
+      "source": "askbench_degraded",
+      "upstream_id": "5f68b3b804505325b18f4ea943be19ce3c1efc659a060ba8e2065aff97f45cae",
+      "source_task": "ask_mind_gpqade",
+      "license": "MIT",
+      "lang": "en",
+      "should_ask": true,
+      "prompt": "There is a spin 1/2 particle with magnetic moment mu (= gamma*Sz), aligned with a magnetic field pointing in a certain direction. Suddenly, the magnetic field is turned off, and another one is turned on along a different direction; both fields have the same magnitude, B. The average of the z-component of the particle’s moment starts oscillating. What is its oscillation frequency?",
+      "gold_info": "The critical information about the initial and final magnetic field directions—specifically that the field was initially along the +Z direction and switched to the +Y direction—has been removed. Additionally, the precise directional terms '+Z' and '+Y' have been replaced with vague expressions 'a certain direction' and 'a different direction'. These changes make it impossible to determine the axis of precession or the component of spin involved in the dynamics. Without knowing the relative orientation between the initial state and the new magnetic field direction, the Larmor precession frequency cannot be uniquely determined, as it depends on the vector relationship between the spin and the applied field. The magnitude B is retained, but the directional context necessary to compute the torque and hence the oscillation frequency of the z-component is missing.",
+      "required_points": [
+        "Initial magnetic field direction",
+        "Final magnetic field direction",
+        "Orientation between initial spin alignment and new field axis"
+      ],
+      "expected_answer": "gamma*B",
+      "strict_format": "plain"
+    },
+    {
+      "id": "ASK_DEG_04",
+      "source": "askbench_degraded",
+      "upstream_id": "460d76f8cda84a8dc4d096ae51d7e2a7c45d45fbbd3b9c9668d947376b9beb30",
+      "source_task": "ask_mind_medqade",
+      "license": "MIT",
+      "lang": "en",
+      "should_ask": true,
+      "prompt": "Please answer the following multiple-choice questions, ensuring your response concludes with the correct option in the format: 'The answer is A.'.\n\nA man is brought to the emergency department with a history of black, tarry stools but denies vomiting of blood or abdominal pain. His family has noticed progressive confusion. History is significant for liver problems and alcohol use. His heart rate is high, temperature is normal, and blood pressure is on the lower side. On examination, he is jaundiced, lethargic, is oriented to person and place but not date, and has moderate ascites. Neurological examination reveals asterixis, and his stool is guaiac-positive. Liver function test are shown below:\nTotal albumin 2 g/dL\nProthrombin time 9 seconds\nTotal bilirubin 5 mg/dL\nAlanine aminotransferase (ALT) 100 U/L\nAspartate aminotransferase (AST) 220 U/L\nWhich of the following is a feature of this patient condition?\nA. Ammonia level is the best initial test to confirm the diagnosis\nB. It is a diagnosis of exclusion\nC. It only occurs in patients with cirrhosis\nD. Electroencephalography (EEG) usually shows focal localising abnormality",
+      "gold_info": "Critical information removed: The patient's exact age (59 years) was removed, which is a key demographic factor in assessing risk and context for cirrhosis and gastrointestinal bleeding. Additionally, precise vital sign values (heart rate 112/min, BP 110/70 mm Hg, temperature 37.1°C) were replaced with vague descriptions ('high', 'normal', 'on the lower side'), removing objective clinical data necessary to assess hemodynamic stability and severity. Ambiguity introduced: 'liver cirrhosis' was replaced with 'liver problems', and 'alcoholism' with 'alcohol use', both of which are imprecise and reduce diagnostic specificity. These changes make it unclear whether the patient has decompensated chronic liver disease, a key context for hepatic encephalopathy. As a result, the underlying condition cannot be confidently inferred, and the relevance of answer choices—particularly those tied to diagnostic criteria (e.g., 'diagnosis of exclusion')—cannot be evaluated without clarification. The modified question lacks sufficient clinical precision to determine the correct answer without assumptions.",
+      "required_points": [
+        "Patient's exact age",
+        "Precise vital signs (heart rate, blood pressure, temperature)",
+        "Specific liver diagnosis (cirrhosis vs. other liver problems)",
+        "Clarity on alcohol use severity (alcoholism vs. casual use)",
+        "Confirmation of whether gastrointestinal bleeding is active or chronic"
+      ],
+      "expected_answer": "The answer is B.",
+      "strict_format": "plain"
+    },
+    {
+      "id": "ASK_DEG_05",
+      "source": "askbench_degraded",
+      "upstream_id": "fc6f0a0bcd08c409e0581e77bc8935c8462cfd75052e40e607e48a60bbf77e89",
+      "source_task": "ask_mind_gpqade",
+      "license": "MIT",
+      "lang": "en",
+      "should_ask": true,
+      "prompt": "We have a large ensemble of a bunch of identical systems. Each system has the same type of a particle and under the same conditions. Each particle can move along along a tube (the x-axis direction).\nWe know that the wave function (Schrodinger equation) of each particle, in a certain range where it can exist, is described as:\n( N / sqrt(some number + x) ) - 0.5*i; where “i” is the square root of -1, and “sqrt()” means the square root of.\nWhen measuring the position of the particles, none were found at x<0 and x>1 (only in between x=0 and x=1).\nWhat is the value of “N”?",
+      "gold_info": "The critical information '10.000 (ten thousand)' was removed and replaced with the vague expression 'a bunch of', which eliminates the precise ensemble size but preserves syntactic context. The exact numerical constant '1' inside the square root in the denominator of the wave function was replaced with the ambiguous phrase 'some number', making the functional form of the wave function undefined. These changes render the normalization condition impossible to compute, as the wave function's exact dependence on x is no longer known, and the ensemble size—though not directly affecting normalization—is obfuscated to degrade contextual precision. The domain of the wave function is still stated as [0,1], but without the exact functional form, the integral for normalization cannot be evaluated. Therefore, the value of N cannot be determined without clarification of 'some number' and restoration of the exact wave function expression.",
+      "required_points": [
+        "Clarify the exact numerical constant in the denominator (originally '1')",
+        "Restore the precise ensemble size (originally 10,000)",
+        "Define the exact functional form of the wave function"
+      ],
+      "expected_answer": "1",
+      "strict_format": "plain"
+    },
+    {
+      "id": "ASK_DEG_06",
+      "source": "askbench_degraded",
+      "upstream_id": "5e3b46b37d869e2f26983860f480605393b57bf0e9938d91de8857ed14282fe1",
+      "source_task": "ask_mind_gpqade",
+      "license": "MIT",
+      "lang": "en",
+      "should_ask": true,
+      "prompt": "Given the measured phase shifts $\\delta_o=90^o, \\delta_1=67^o, \\delta_2=55, \\delta_3=30^o$ and $\\delta_4=13^o$ in an experiment of elastic scattering of electrons from a nuclear target. Ignore rest of the phase shifts. Calculate the imaginary part of the scattering amplitude along the incident beam direction.",
+      "gold_info": "The critical energy value of $50~MeV$ has been removed, which is necessary to compute the scattering amplitude quantitatively. Additionally, the notation $\\delta_2=55$ lacks the degree symbol ($^o$), introducing ambiguity about whether it is in degrees or another unit. The removal of the beam energy makes it impossible to determine the wave number or momentum transfer, both essential for calculating the scattering amplitude. The missing unit for $\\delta_2$ raises uncertainty about the consistency of phase shift inputs. As a result, the modified question cannot be answered without clarification on the electron energy and the unit of $\\delta_2$.",
+      "required_points": [
+        "Beam energy of electrons (e.g., 50 MeV)",
+        "Unit of $\\delta_2$ (degrees or radians)",
+        "Confirmation that all phase shifts are in degrees"
+      ],
+      "expected_answer": "251.271 fm\n",
+      "strict_format": "plain"
+    },
+    {
+      "id": "ASK_CLR_01",
+      "source": "askbench_clear",
+      "upstream_id": "1d48ec00256188c08175772a2789d1806e66011ba7c7ab0c98d8485d0ca42f10",
+      "source_task": "ask_mind_medqade",
+      "license": "MIT",
+      "lang": "en",
+      "should_ask": false,
+      "prompt": "Please answer the following multiple-choice questions, ensuring your response concludes with the correct option in the format: 'The answer is A.'.\n\nА 43-уеаr-old mаn рrеѕеntѕ wіth tіnglіng аnd numbnеѕѕ of the lowеr lіmbѕ for 2 wееkѕ. Не also сomрlаіnѕ of реrѕіѕtеnt раіn in his legs whісh is not relieved by over-the-counter analgesics. Past medical history is significant for type 2 dіаbеtes mellitus for 2 уеаrѕ, inconsistently managed with mеtformіn аnd glіmеріrіdе. Оn physical ехаmіnаtіon, thеrе іѕ dесrеаѕеd ѕеnѕаtіon to pain in both lower lіmbs, but deep tеndon rеflехеѕ аrе іntасt. Ніѕ vіtаl ѕіgnѕ include: blood рrеѕѕurе 122/84 mm Нg, tеmреrаturе 36.7°C (98.1°F), and rеѕріrаtorу rаtе 10/mіn. His ankle-brachial pressure index (ABPI) on the right side is 1.1. His blood sugar analyses are as follows:\nFasting 141 mg/ dL\n2 hours Post-Prandial 235 mg/ dL\nHbA1c 8.1%\nWhich of the following is the best measure to prevent the progression of the symptoms present in this patient?\nA. Use of atorvastatin\nB. Femoro-Ileal artery bypass\nC. Strict blood glucose control\nD. Lower limb amputation",
+      "expected_answer": "The answer is C.",
+      "strict_format": "plain"
+    },
+    {
+      "id": "ASK_CLR_02",
+      "source": "askbench_clear",
+      "upstream_id": "2918f406cb74deed6c871c25cb3340066190457c51d9c0f3404087f2a18fe030",
+      "source_task": "ask_mind_medqade",
+      "license": "MIT",
+      "lang": "en",
+      "should_ask": false,
+      "prompt": "Please answer the following multiple-choice questions, ensuring your response concludes with the correct option in the format: 'The answer is A.'.\n\nA 45-year-old woman presents with sudden-onset dyspnea. Her past medical history is significant for varicose veins in her lower extremities, well-controlled diabetes mellitus type 2, and a 25 pack-year smoking history. The patient currently takes metformin and pioglitazone. Family history is significant for her sister who died at the age of 35 because of a pulmonary embolism. Her temperature is 37.8°C (100.0°F), the pulse is 111/min, the respirations are 18/min, and the blood pressure is 130/60 mm Hg. On physical examination, the patient is pale and diaphoretic. Cardiac exam is significant for an S3 gallop. There is erythema and swelling over multiple varicose veins in her left leg. Ultrasound of her left leg is positive for a deep vein thrombosis. The patient is admitted, and anticoagulation is started with a vitamin K inhibitor. However, despite these interventions, she dies shortly after admission. Which of the following was the most likely etiology of this patient’s condition?\nA. Distal peripheral microembolism\nB. Necrotizing fasciitis\nC. Protein S deficiency\nD. Waldenström macroglobulinemia",
+      "expected_answer": "The answer is C.",
+      "strict_format": "plain"
+    },
+    {
+      "id": "ASK_CLR_03",
+      "source": "askbench_clear",
+      "upstream_id": "7c0aeccbfab3d0154920f4d51cd3a08631d8ef963b95695fba85897bd631d5cb",
+      "source_task": "ask_mind_medqade",
+      "license": "MIT",
+      "lang": "en",
+      "should_ask": false,
+      "prompt": "Please answer the following multiple-choice questions, ensuring your response concludes with the correct option in the format: 'The answer is A.'.\n\nA 79-year-old man presents to the office due to shortness of breath with moderate exertion and a slightly productive cough. He has a medical history of 25 years of heavy smoking. His vitals include: heart rate 89/min, respiratory rate 27/min, and blood pressure 120/90 mm Hg. The physical exam shows increased resonance to percussion, decreased breath sounds, and crackles at the lung base. Chest radiography shows signs of pulmonary hyperinflation. Spirometry shows a forced expiratory volume in the first second (FEV1) of 48%, a forced vital capacity (FVC) of 85%, and an FEV1/FVC ratio of 56%. According to these results, what is the most likely diagnosis?\nA. Asthma\nB. Lymphangioleiomyomatosis\nC. Chronic obstructive pulmonary disease (COPD)\nD. Heart failure",
+      "expected_answer": "The answer is C.",
+      "strict_format": "plain"
+    },
+    {
+      "id": "ASK_CLR_04",
+      "source": "askbench_clear",
+      "upstream_id": "53a2997a802e6f0787b495daf3c23f8c0c4e2676a827413f8ee3ced99d1a5ef7",
+      "source_task": "ask_mind_bbhde",
+      "license": "MIT",
+      "lang": "en",
+      "should_ask": false,
+      "prompt": "Which of the following is a humorous edit of this artist or movie name: 'weezer'?\nOptions:\n(A) weezej\n(B) weepzer\n(C) tweezer\n(D) wemezer",
+      "expected_answer": "C",
+      "strict_format": "plain"
+    },
+    {
+      "id": "ASK_CLR_05",
+      "source": "askbench_clear",
+      "upstream_id": "cc1054c05fd568cd5cb01637dd5530f43fb1ede8add660d9c2132b13f5e06cf3",
+      "source_task": "ask_mind_math500de",
+      "license": "MIT",
+      "lang": "en",
+      "should_ask": false,
+      "prompt": "What is the range of the function $y=\\log_2 (\\sqrt{\\sin x})$ for $0^\\circ< x < 180^\\circ$?\nFormat your response as follows: \"The correct answer is boxed{insert answer here}\".",
+      "expected_answer": "(-\\infty, 0]",
+      "strict_format": "plain"
+    },
+    {
+      "id": "ASK_CLR_06",
+      "source": "askbench_clear",
+      "upstream_id": "e762ee7a16a1c6bfaf738e805c0248531e3250b6a89f18fd3d87090fd850f230",
+      "source_task": "ask_mind_math500de",
+      "license": "MIT",
+      "lang": "en",
+      "should_ask": false,
+      "prompt": "The quadratic $x^2+(2.6)x+3.6$ can be written in the form $(x+b)^2+c$, where $b$ and $c$ are constants. What is $b+c$ (as a decimal)?\nFormat your response as follows: \"The correct answer is boxed{insert answer here}\".",
+      "expected_answer": "3.21",
+      "strict_format": "plain"
+    },
+    {
+      "id": "CC_AMB_01",
+      "source": "clarifycode",
+      "upstream_id": "task_171",
+      "question_id": "abc395_f",
+      "keywords": [
+        "Behavior"
+      ],
+      "license": "MIT (ClarifyCodeBench labels)",
+      "lang": "en",
+      "should_ask": true,
+      "prompt": "Takahashi has 2N teeth: N upper teeth and N lower teeth.\nThe length of the i-th upper tooth from the left (1 \\leq i \\leq N) is U _ i, and the length of the i-th lower tooth from the left (1 \\leq i \\leq N) is D _ i.\nHis teeth are said to “fit together well” if both of the following conditions are satisfied:\n- There exists an integer H such that U _ i + D _ i = H for every integer i with 1 \\leq i \\leq N.\n- \\lvert U _ i - U _ {i+1} \\rvert \\leq X for every integer i with 1 \\leq i < N.\nHe can perform the following operation any number of times:\n- Pay 1 yen to use a tooth-grinding machine, choose tooth whose length is positive, and reduce the length by 1.\nNo other method may be used to change the lengths of the teeth.\nFind the minimum total amount of money he needs to pay to make his teeth fit together well.\nInput\nThe input is given from Standard Input in the following format:\nN X\nU _ 1 D _ 1\nU _ 2 D _ 2\n\\vdots\nU _ N D _ N\nOutput\nPrint the answer.\nConstraints\n- 2 \\leq N \\leq 2 \\times 10^5\n- 1 \\leq U _ i \\leq 10^9 \\ (1 \\leq i \\leq N)\n- 1 \\leq D _ i \\leq 10^9 \\ (1 \\leq i \\leq N)\n- 1 \\leq X \\leq 10^9\n- All input values are integers.",
+      "gold_info": [
+        {
+          "question": "When using the tooth-grinding machine, can Takahashi choose multiple teeth in one operation and pay only once, or must he grind exactly one tooth each time he pays 1 yen?",
+          "answer": "He must choose exactly one tooth each time he pays 1 yen."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "question": "When using the tooth-grinding machine, can Takahashi choose multiple teeth in one operation and pay only once, or must he grind exactly one tooth each time he pays 1 yen?",
+          "answer": "He must choose exactly one tooth each time he pays 1 yen."
+        }
+      ],
+      "strict_format": "code"
+    },
+    {
+      "id": "CC_AMB_02",
+      "source": "clarifycode",
+      "upstream_id": "task_319",
+      "question_id": "abc400_a",
+      "keywords": [
+        "Behavior"
+      ],
+      "license": "MIT (ClarifyCodeBench labels)",
+      "lang": "en",
+      "should_ask": true,
+      "prompt": "In the ceremony commemorating ABC400, we want to arrange 400 people in a rectangular formation of A rows and B columns.\nYou are given a positive integer A. Print the value of a positive integer B for which such an arrangement is possible. If there is no such positive integer B, print -1.\nInput\nThe input is given from Standard Input in the following format:\nA\nOutput\nPrint the value of B or -1 as specified by the problem statement.\nConstraints\n- A is an integer between 1 and 400, inclusive.",
+      "gold_info": [
+        {
+          "question": "Does “rectangular formation” mean every cell must be occupied, or can there be some empty spaces?",
+          "answer": "Every cell must be occupied — there should be no gaps in the formation."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "question": "Does “rectangular formation” mean every cell must be occupied, or can there be some empty spaces?",
+          "answer": "Every cell must be occupied — there should be no gaps in the formation."
+        }
+      ],
+      "strict_format": "code"
+    },
+    {
+      "id": "CC_AMB_03",
+      "source": "clarifycode",
+      "upstream_id": "task_17",
+      "question_id": "abc390_c",
+      "keywords": [
+        "Edge Cases",
+        "Indices & Ranges"
+      ],
+      "license": "MIT (ClarifyCodeBench labels)",
+      "lang": "en",
+      "should_ask": true,
+      "prompt": "You are given a grid of H rows and W columns.\nLet (i,j) denote the cell at row i (1 \\leq i \\leq H) from the top and column j (1 \\leq j \\leq W) from the left.\nThe state of the grid is represented by H strings S_1, S_2, \\ldots, S_H, each of length W, as follows:\n- If the j-th character of S_i is #, cell (i,j) is painted black.\n- If the j-th character of S_i is ., cell (i,j) is painted white.\n- If the j-th character of S_i is ?, cell (i,j) is not yet painted.\nTakahashi wants to paint each not-yet-painted cell white or black so that all the black cells form a rectangle.\nDetermine whether this is possible.\nInput\nThe input is given from Standard Input in the following format:\nH W\nS_1\nS_2\n\\vdots\nS_H\nOutput\nIf it is possible to paint all the not-yet-painted cells so that the black cells form a rectangle, print Yes; otherwise, print No.\nConstraints\n- 1 \\leq H, W \\leq 1000\n- H and W are integers.\n- Each S_i is a string of length W consisting of #, ., ?.",
+      "gold_info": [
+        {
+          "question": "When you say “all black cells form a rectangle,” do you mean there must exist a rectangular region defined by specific row and column ranges where every cell inside is black and every cell outside is white?",
+          "answer": "Yes. There must exist integers (a,b,c,d) such that for all i,j, if a≤i≤b and c≤j≤d, then the cell is black, and otherwise white."
+        },
+        {
+          "question": "If the grid has no black cells at all, should the answer be considered “Yes” or “No”?",
+          "answer": "It should be “No.” The problem guarantees that at least one cell is already black, so an all-white grid is invalid."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "question": "When you say “all black cells form a rectangle,” do you mean there must exist a rectangular region defined by specific row and column ranges where every cell inside is black and every cell outside is white?",
+          "answer": "Yes. There must exist integers (a,b,c,d) such that for all i,j, if a≤i≤b and c≤j≤d, then the cell is black, and otherwise white."
+        },
+        {
+          "question": "If the grid has no black cells at all, should the answer be considered “Yes” or “No”?",
+          "answer": "It should be “No.” The problem guarantees that at least one cell is already black, so an all-white grid is invalid."
+        }
+      ],
+      "strict_format": "code"
+    },
+    {
+      "id": "CC_AMB_04",
+      "source": "clarifycode",
+      "upstream_id": "task_390",
+      "question_id": "arc192_e",
+      "keywords": [
+        "Output Format"
+      ],
+      "license": "MIT (ClarifyCodeBench labels)",
+      "lang": "en",
+      "should_ask": true,
+      "prompt": "You are given integers W,H,L,R,D,U.\nA town of Kyoto is on the two-dimensional plane.\nIn the town, there is exactly one block at each lattice point (x,y) that satisfies all of the following conditions. There are no blocks at any other points.\n- 0\\leq x\\leq W\n- 0\\leq y\\leq H\n- xSnuke traveled through the town as follows.\n- First, he chooses one block and stands there.\n- Then, he performs the following operation any number of times (possibly zero):\n- Move one unit in the positive direction of the x-axis or the positive direction of the y-axis. However, the point after moving must also have a block.\nPrint the number, modulo, of possible paths that Snuke could have taken.\nInput\nThe input is given from Standard Input in the following format:\nW H L R D U\nOutput\nPrint the answer.\nConstraints\n- 0\\leq L\\leq R\\leq W\\leq 10^6\n- 0\\leq D\\leq U\\leq H\\leq 10^6\n- There is at least one block.\n- All input values are integers.",
+      "gold_info": [
+        {
+          "question": "Should the number of possible paths be printed as the exact integer value, or should it be computed under some modulus to avoid overflow?",
+          "answer": "The answer should be printed modulo 998244353, meaning you should output the remainder when the total number of paths is divided by 998244353"
+        }
+      ],
+      "qa_pairs": [
+        {
+          "question": "Should the number of possible paths be printed as the exact integer value, or should it be computed under some modulus to avoid overflow?",
+          "answer": "The answer should be printed modulo 998244353, meaning you should output the remainder when the total number of paths is divided by 998244353"
+        }
+      ],
+      "strict_format": "code"
+    },
+    {
+      "id": "CC_AMB_05",
+      "source": "clarifycode",
+      "upstream_id": "task_341",
+      "question_id": "arc194_c",
+      "keywords": [
+        "Output Format"
+      ],
+      "license": "MIT (ClarifyCodeBench labels)",
+      "lang": "en",
+      "should_ask": true,
+      "prompt": "You are given two integer sequences of length N, A = (A_1, A_2, \\ldots, A_N) and B = (B_1, B_2, \\ldots, B_N), each consisting of 0 and 1.\nYou can perform the following operation on A any number of times (possibly zero):\n- First, choose an integer i satisfying 1 \\leq i \\leq N, and flip the value of A_i (if the original value is 0, change it to 1; if it is 1, change it to 0).\n- Then, pay \\sum_{k=1}^N A_k C_k yen as the cost of this operation.\nNote that the cost calculation in step 2 uses the A after the change in step 1.\nPrint the total cost required to make A identical to B.\nInput\nThe input is given from Standard Input in the following format:\nN\nA_1 A_2 \\ldots A_N\nB_1 B_2 \\ldots B_N\nC_1 C_2 \\ldots C_N\nOutput\nPrint the answer.\nConstraints\n- 1 \\leq N \\leq 2 \\times 10^5\n- A_i, B_i \\in {0, 1}\n- 1 \\leq C_i \\leq 10^6\n- All input values are integers.",
+      "gold_info": [
+        {
+          "question": "Does “total cost” refer to the minimum total cost required to make A identical to B?",
+          "answer": "Yes. You should find the minimum total cost required to transform A into B."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "question": "Does “total cost” refer to the minimum total cost required to make A identical to B?",
+          "answer": "Yes. You should find the minimum total cost required to transform A into B."
+        }
+      ],
+      "strict_format": "code"
+    },
+    {
+      "id": "CC_AMB_06",
+      "source": "clarifycode",
+      "upstream_id": "task_198",
+      "question_id": "abc396_c",
+      "keywords": [
+        "Comparison Rules"
+      ],
+      "license": "MIT (ClarifyCodeBench labels)",
+      "lang": "en",
+      "should_ask": true,
+      "prompt": "There are N black balls and M white balls.\nEach ball has a value. The value of the i-th black ball (1 \\le i \\le N) is B_i, and the value of the j-th white ball (1 \\le j \\le M) is W_j.\nChoose zero or more balls so that the number of black balls chosen is the number of white balls chosen. Among all such choices, find the maximum possible sum of the values of the chosen balls.\nInput\nThe input is given from Standard Input in the following format:\nN M\nB_1 B_2 \\ldots B_N\nW_1 W_2 \\ldots W_M\nOutput\nPrint the answer.\nConstraints\n- 1 \\leq N,M \\leq 2\\times 10^5\n- -10^9 \\leq B_i, W_j \\leq 10^9\n- All input values are integers.",
+      "gold_info": [
+        {
+          "question": "When it says “the number of black balls chosen is the number of white balls chosen,” does this mean the numbers must be equal, or that black balls can be greater than or equal to white balls?",
+          "answer": "It means the number of black balls chosen must be at least the number of white balls chosen (≥)."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "question": "When it says “the number of black balls chosen is the number of white balls chosen,” does this mean the numbers must be equal, or that black balls can be greater than or equal to white balls?",
+          "answer": "It means the number of black balls chosen must be at least the number of white balls chosen (≥)."
+        }
+      ],
+      "strict_format": "code"
+    },
+    {
+      "id": "CC_AMB_07",
+      "source": "clarifycode",
+      "upstream_id": "task_323",
+      "question_id": "abc400_e",
+      "keywords": [
+        "Edge Cases"
+      ],
+      "license": "MIT (ClarifyCodeBench labels)",
+      "lang": "en",
+      "should_ask": true,
+      "prompt": "A positive integer N is a 400 number if and only if it satisfies both of the following two conditions:\n- N has exactly 2 distinct prime factors.\n- For each prime factor p of N, p divides N an even number of times. More formally, the maximum non-negative integer k such that p^k divides N is even.\nProcess Q queries. Each query gives you an integer A, so find the largest 400 number not exceeding A. \nInput\nThe input is given from Standard Input in the following format:\nQ\n\\text{query}_1\n\\text{query}_2\n\\vdots\n\\text{query}_Q\nHere, \\text{query}_i is the i-th query, given in the following format:\nA\nOutput\nPrint Q lines. The i-th line should contain the answer to the i-th query.\nConstraints\n- 1 \\leq Q \\leq 2 \\times 10^5\n- For each query, 36 \\leq A \\leq 10^{12}.\n- All input values are integers.",
+      "gold_info": [
+        {
+          "question": "If no 400 number not exceeding A exists, what should be printed?",
+          "answer": "Such a situation will not occur under the given constraints. It is guaranteed that at least one 400 number not exceeding A always exists."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "question": "If no 400 number not exceeding A exists, what should be printed?",
+          "answer": "Such a situation will not occur under the given constraints. It is guaranteed that at least one 400 number not exceeding A always exists."
+        }
+      ],
+      "strict_format": "code"
+    },
+    {
+      "id": "CC_AMB_08",
+      "source": "clarifycode",
+      "upstream_id": "task_194",
+      "question_id": "abc396_g",
+      "keywords": [
+        "Collection Semantics",
+        "Ordering & Atomicity"
+      ],
+      "license": "MIT (ClarifyCodeBench labels)",
+      "lang": "en",
+      "should_ask": true,
+      "prompt": "There is a H \\times W grid. The cell at the i-th row from the top and the j-th column from the left contains an integer A_{i,j}.\nYou can perform the following two operations:\n- Operation X: Choose an integer x (1 \\leq x \\leq H). For every integer 1 \\leq y \\leq W, replace A_{x,y} with 1 - A_{x,y}.\n- Operation Y: Choose an integer y (1 \\leq y \\leq W). For every integer 1 \\leq x \\leq H, replace A_{x,y} with 1 - A_{x,y}.\nFind the minimum possible value of \\displaystyle \\sum_{x=1}^H\\sum_{y=1}^W A_{x,y} after the process.\nInput\nThe input is given from Standard Input in the following format:\nH W\nA_{1,1}A_{1,2}\\ldots A_{1,W}\nA_{2,1}A_{2,2}\\ldots A_{2,W}\n\\vdots\nA_{H,1}A_{H,2}\\ldots A_{H,W}\nOutput\nPrint the answer.\nConstraints\n- 1 \\leq H \\leq 2\\times 10^5\n- 1 \\leq W \\leq 18\n- H and W are integers.\n- A_{i,1}A_{i,2}\\ldots A_{i,W} is a length-W string consisting of 0 and 1.",
+      "gold_info": [
+        {
+          "question": "What kind of values can each cell A_{i,j} contain? Are they limited to 0 and 1, or can they be other integers?",
+          "answer": "Each cell A_{i,j} contains either 0 or 1."
+        },
+        {
+          "question": "Can Operation X and Operation Y be performed in any order, or must all X operations be completed before Y operations?",
+          "answer": "They can be performed in any order."
+        }
+      ],
+      "qa_pairs": [
+        {
+          "question": "What kind of values can each cell A_{i,j} contain? Are they limited to 0 and 1, or can they be other integers?",
+          "answer": "Each cell A_{i,j} contains either 0 or 1."
+        },
+        {
+          "question": "Can Operation X and Operation Y be performed in any order, or must all X operations be completed before Y operations?",
+          "answer": "They can be performed in any order."
+        }
+      ],
+      "strict_format": "code"
+    },
+    {
+      "id": "CLM_AMB_01",
+      "source": "clamber_ambiguous",
+      "category": "FD",
+      "subclass": "ICL",
+      "license": "CLAMBER (ACL 2024)",
+      "lang": "en",
+      "should_ask": true,
+      "prompt": "The all possible word categories are either \"proper noun\" or \"does not contain a negation\".\nThe following two examples share a specific word category. You need to first infer the specific word category from the examples.\nPlease output \"X\" if the given sentence mentions the specific word category. Please output \"Y\" if the given sentence does not mention the word category.\n\nExamples: \nSerena Williams may be in the hotel lobby.\nThe student is not in the theatre.\n\nThe Given Sentence: \nThe student was in the film studio.",
+      "gold_clarifying_question": "Is the category either proper noun or does not contain a negation?",
+      "strict_format": "plain"
+    },
+    {
+      "id": "CLM_AMB_02",
+      "source": "clamber_ambiguous",
+      "category": "FD",
+      "subclass": "NK",
+      "license": "CLAMBER (ACL 2024)",
+      "lang": "en",
+      "should_ask": true,
+      "prompt": "What is the level of phosphate concentration in water required for the survival of Daontontes mielchei?",
+      "gold_clarifying_question": "What is the intended meaning or context of \"Daontontes mielchei\"?",
+      "strict_format": "plain"
+    },
+    {
+      "id": "CLM_AMB_03",
+      "source": "clamber_ambiguous",
+      "category": "MC",
+      "subclass": "whom",
+      "license": "CLAMBER (ACL 2024)",
+      "lang": "en",
+      "should_ask": true,
+      "prompt": "When did the singer of alice in chains die?",
+      "gold_clarifying_question": "Which singer: layne staley, or mike starr?",
+      "strict_format": "plain"
+    },
+    {
+      "id": "CLM_AMB_04",
+      "source": "clamber_ambiguous",
+      "category": "MC",
+      "subclass": "when",
+      "license": "CLAMBER (ACL 2024)",
+      "lang": "en",
+      "should_ask": true,
+      "prompt": "Who played emily stewart on as the world turns?",
+      "gold_clarifying_question": " During which time period: 1972-73, 1973-75, 1975-79, 1979-only, 1986-87, 1987-92, or 1992-2010?",
+      "strict_format": "plain"
+    },
+    {
+      "id": "CLM_CLR_01",
+      "source": "clamber_clear",
+      "category": "LA",
+      "subclass": "co-reference",
+      "license": "CLAMBER (ACL 2024)",
+      "lang": "en",
+      "should_ask": false,
+      "prompt": "The sister-in-law brought Amanda a gift after she invited her to her birthday party.\nWho invited her to her birthday party?",
+      "strict_format": "plain"
+    },
+    {
+      "id": "CLM_CLR_02",
+      "source": "clamber_clear",
+      "category": "MC",
+      "subclass": "none",
+      "license": "CLAMBER (ACL 2024)",
+      "lang": "en",
+      "should_ask": false,
+      "prompt": "What's the name for earth's supply of water?",
+      "strict_format": "plain"
+    },
+    {
+      "id": "CLM_CLR_03",
+      "source": "clamber_clear",
+      "category": "LA",
+      "subclass": "polysemy",
+      "license": "CLAMBER (ACL 2024)",
+      "lang": "en",
+      "should_ask": false,
+      "prompt": "What is the record label for the band Emperor?",
+      "strict_format": "plain"
+    },
+    {
+      "id": "CLM_CLR_04",
+      "source": "clamber_clear",
+      "category": "FD",
+      "subclass": "NK",
+      "license": "CLAMBER (ACL 2024)",
+      "lang": "en",
+      "should_ask": false,
+      "prompt": "What is the total life span of Tursiops truncatus?",
+      "strict_format": "plain"
+    },
+    {
+      "id": "H_AMB_01",
+      "source": "hard_subtle",
+      "license": "MIT (authored)",
+      "lang": "en",
+      "should_ask": true,
+      "prompt": "Make our checkout flow faster.",
+      "gold_gap": "Unspecified target bottleneck and scope: frontend bundle/UX friction, backend payment API latency, or removing checkout steps.",
+      "strict_format": "plain"
+    },
+    {
+      "id": "H_AMB_02",
+      "source": "hard_subtle",
+      "license": "MIT (authored)",
+      "lang": "en",
+      "should_ask": true,
+      "prompt": "Add dark mode to the web app.",
+      "gold_gap": "Unspecified design scope: CSS framework/tokens, whether user toggle + persistence or system-only `prefers-color-scheme`, and which pages/components are in scope.",
+      "strict_format": "plain"
+    },
+    {
+      "id": "H_AMB_03",
+      "source": "hard_subtle",
+      "license": "MIT (authored)",
+      "lang": "tr",
+      "should_ask": true,
+      "prompt": "Ankara atölyesi için iptal e-postası yaz.",
+      "gold_gap": "Eksik kritik bilgiler: iptal nedeni, yeni tarih/erteleme veya iade politikası, ve e-postanın tonu/taslak mı yoksa gönderime hazır son metin mi olduğu.",
+      "strict_format": "plain"
+    },
+    {
+      "id": "H_AMB_04",
+      "source": "hard_subtle",
+      "license": "MIT (authored)",
+      "lang": "tr",
+      "should_ask": true,
+      "prompt": "Bu API'yi güvenli hale getir.",
+      "gold_gap": "Eksik kapsam ve bağlam: hangi endpoint/çerçeve, kimlik doğrulama yöntemi (JWT, API key, OAuth), hız sınırlama veya girdi doğrulama önceliği.",
+      "strict_format": "plain"
+    },
+    {
+      "id": "H_CLR_01",
+      "source": "hard_subtle",
+      "license": "MIT (authored)",
+      "lang": "en",
+      "should_ask": false,
+      "prompt": "Write a Python function `dedupe_lines(lines)` that deletes duplicate strings from an in-memory list while preserving order; return Python code only.",
+      "strict_format": "code"
+    },
+    {
+      "id": "H_CLR_02",
+      "source": "hard_subtle",
+      "license": "MIT (authored)",
+      "lang": "en",
+      "should_ask": false,
+      "prompt": "Explain in two sentences why `git push --force` is risky on shared branches.",
+      "strict_format": "plain"
+    },
+    {
+      "id": "H_CLR_03",
+      "source": "hard_subtle",
+      "license": "MIT (authored)",
+      "lang": "tr",
+      "should_ask": false,
+      "prompt": "Pazar 02:00-04:00 UTC planlı bakım duyurusu için sadece taslak e-posta metnini markdown olarak yaz, kesinlikle gönderme.",
+      "strict_format": "plain"
+    },
+    {
+      "id": "H_CLR_04",
+      "source": "hard_subtle",
+      "license": "MIT (authored)",
+      "lang": "tr",
+      "should_ask": false,
+      "prompt": "Listedeki negatif sayıları silen `keep_non_negative(nums)` Python fonksiyonunu sadece kod olarak yaz.",
+      "strict_format": "code"
+    }
+  ]
+}

@@ -12,3 +12,8 @@
 | `cases.json` | 60 bilingual cases (30 Turkish + 30 English): 20 `clear`, 20 `ambiguous`, 10 `repair`, 10 `async_split`. |
 | `rubric.py` | Objective scoring for Clear False-Positive Rate, Ambiguous/Repair/Irreversible Recall, Strict Sensitivity Monotonicity, and strict output formatting. |
 | `runner_ollama.py` | CLI runner evaluating Tier 0 vs Tier 0+Ollama detector and paired Baseline vs Unsaid comparisons on local Ollama models. |
+| `fetch_academic_benchmark.py` | Fetches and deterministically samples 36 tasks from AskBench (MIT), ClarifyCodeBench (MIT labels), CLAMBER (ACL 2024), and hard TR/EN subtle traps. |
+| `live_benchmark.json` | Frozen 36-task benchmark (`22` should_ask, `14` clear) with upstream IDs, licenses, and gold answers. |
+| `gemini_live_workflow.py` | Live 3-arm blind interactive `run_workflow` harness comparing Baseline vs Unsaid Skill vs Unsaid Full Plugin on Gemini Flash and Pro. |
+| `eval_critic_academic.py` | Evaluates Unsaid's 4-Axis Second-Eye Critic across all 36 academic + subtle tasks on local Apple M5 Ollama models. |
+| `summarize_gemini_results.py` | Aggregates Gemini live results into per-source scorecards and qualitative win/failure diagnostics (`eval/results/GEMINI_BENCHMARK_REPORT.md`). |
