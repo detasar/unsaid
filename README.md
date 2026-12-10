@@ -14,7 +14,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-yellow?style=flat-square" alt="License: MIT"></a>
 </p>
 
-[Why Unsaid](#why-unsaid) · [Choose Your Mode](#choose-your-mode) · [30-Second Install](#30-second-install) · [How It Works](#how-unsaid-works) · [Scientific Benchmarks](#scientific-benchmarks--experiments) · [Known Limits](#known-limits) · [Reproduce](#reproduce-everything-locally)
+[Why Unsaid](#why-unsaid) · [Choose Your Mode](#choose-your-mode) · [30-Second Install](#30-second-install) · [How It Works](#how-unsaid-works) · [Scientific Benchmarks](#scientific-benchmarks--experiments) · [Known Limits](#known-limits) · [Contributing](#contributing) · [Reproduce](#reproduce-everything-locally)
 
 </div>
 
@@ -290,8 +290,22 @@ python3 -m unsaid pilot report --log pilot/simulated_human_pilot.jsonl
 | [`pilot/`](pilot/README.md) | 12-task UX Pilot checklist ([`UX_PILOT_PROTOCOL.md`](pilot/UX_PILOT_PROTOCOL.md)) + simulated pilot report & logs. |
 | [`eval/`](eval/README.md) | 60-case Tier 0 suite, 36-task academic dev set, 50-task 5-benchmark suite ([`literature_50.json`](eval/literature_50.json)), Repair/`MEMORY.md` eval, and raw transcripts. |
 | [`tests/`](tests/README.md) | 29 offline unit & portability tests (`python3 -m unittest discover -s tests`). |
-| [`.github/`](.github/INDEX.md) | GitHub Actions CI ([`ci.yml`](.github/workflows/ci.yml)) verifying Python `3.9`, `3.11`, `3.13` + deterministic `dist/`. |
+| [`.github/`](.github/INDEX.md) | GitHub Actions CI ([`ci.yml`](.github/workflows/ci.yml)) and [PR template](.github/PULL_REQUEST_TEMPLATE.md). |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to contribute, coding rules, evaluation criteria, and mandatory pre-PR checks. |
 | [`PROCESS.md`](PROCESS.md) · [`CHANGELOG.md`](CHANGELOG.md) | Process milestone graph and full chronological changelog. |
+
+---
+
+## Contributing
+
+Contributions are warmly welcomed. Unsaid optimizes for **first-principles architectural improvements** rather than brittle keyword patches:
+
+1. **Zero dependencies & Python 3.9+ safety:** Stdlib only in `unsaid/` and `hooks/`, docstrings everywhere, no runtime `X | Y` unions.
+2. **0-byte clear restraint:** Never raise clear-task false positives or break strict output formats (`code`, JSON, tables).
+3. **Measurable evidence:** Skill/prompt changes must stay `<= 20` lines (synced between `SKILL.md` and `AGENTS.md`) and show `Update (+) > WrongFlip (-)` on paired benchmarks without cherry-picking.
+4. **Full local verification:** Run `python3 -m unittest discover -s tests -v`, `python3 eval/runner_ollama.py --mode detector --tier1 off`, and `python3 scripts/build_dist.py && (cd dist && shasum -a 256 -c SHA256SUMS.txt)` before submitting.
+
+See **[CONTRIBUTING.md](CONTRIBUTING.md)** for full criteria, workflow steps, and PR requirements.
 
 ---
 

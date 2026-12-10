@@ -10,3 +10,4 @@
 | File | Purpose |
 | :--- | :--- |
 | `workflows/ci.yml` | GitHub Actions workflow verifying all offline unit tests on Python 3.9, 3.11, and 3.13, plus `dist/SHA256SUMS.txt` reproducibility. |
+| `PULL_REQUEST_TEMPLATE.md` | Pull Request checklist enforcing Unsaid Python 3.9+, 0-byte clear restraint, and benchmark evidence criteria. |
