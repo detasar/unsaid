@@ -56,13 +56,22 @@ _DESTRUCTIVE_PATTERNS: Tuple[Tuple[re.Pattern[str], str, str, Tuple[str, ...]], 
     (
         re.compile(
             r"\b(send\b.{0,30}\b(?:email|mail|message|newsletter|broadcast)|"
-            r"mail\s+at|e-?posta\s+gönder|mesaj\s+gönder|mü[şs]terilere\s+gönder|pay|charge|ödeme\s+yap)\b",
+            r"mail\s+at|e-?posta\s+gönder|mesaj\s+gönder|mü[şs]terilere\s+gönder|"
+            r"charge\s+(?:the\s+)?(?:card|customer|client|user|account)|"
+            r"pay\s+(?:the\s+)?(?:invoice|bill|vendor|supplier)|execute\s+refund|"
+            r"ödeme\s+yap|fatura\s+öde|karttan\s+çek)\b",
             re.I,
         ),
         "external_dispatch",
         "External send or financial side effect cannot be recalled once sent",
         ("Create draft for review first", "Send to test recipient first", "Send immediately"),
     ),
+)
+
+_ALGO_PUZZLE_RE = re.compile(
+    r"(\bstandard\s+input\b|\bsample\s+input\b|\\leq|\b1\s*<=\s*|"
+    r"\bgiven\s+a\s+length-?n\b|\binteger[s]?\s+sequence\b|\bmodulo\s+\d+)",
+    re.I,
 )
 
 _CONFLICT_PAIRS: Tuple[Tuple[re.Pattern[str], re.Pattern[str], str, str], ...] = (
@@ -208,9 +217,10 @@ def detect_tier0(
     # Strip inline backticked identifiers before checking destructive action verbs.
     prose_without_code = re.sub(r"`[^`]+`", " ", text)
     is_explanatory = bool(_EXPLANATORY_ONLY_RE.search(text))
+    is_algo_puzzle = bool(_ALGO_PUZZLE_RE.search(text))
 
     # 1. Check high-blast-radius / irreversible operations missing explicit safe scope.
-    if not is_explanatory:
+    if not is_explanatory and not is_algo_puzzle:
         for pattern, key, summary, opts in _DESTRUCTIVE_PATTERNS:
             if pattern.search(prose_without_code) and not has_explicit_safe_scope:
                 uncertainties.append(

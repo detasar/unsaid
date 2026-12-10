@@ -173,6 +173,61 @@ class TestHooksAndMCP(unittest.TestCase):
                 with self.assertRaises(Exception):
                     handle_request(ledger, {"jsonrpc": "2.0", "id": 9, "method": "nope"})
 
+    def test_advisory_brief_does_not_poison_with_guessed_defaults(self) -> None:
+        """Brief suppresses guessed defaults under medium sensitivity and surfaces up to 2 gaps neutrally."""
+        from unsaid.brief import format_intent_brief
+        from unsaid.models import AnalysisResult, RepairSignal, Settings, Uncertainty
+        from unsaid.voi import triage_all
+
+        u_soft = Uncertainty(
+            key="pronoun_choice",
+            summary="Ambiguous pronoun",
+            impact="low",
+            ambiguity_prob=0.6,
+            reversibility=0.9,
+            solvable_by="user",
+            question="Who does she refer to?",
+            recommended_default="Sister-in-law",
+            dependent_action="answer",
+        )
+        u_gap1 = Uncertainty(
+            key="missing_modulus",
+            summary="Modulus missing",
+            impact="high",
+            ambiguity_prob=0.9,
+            reversibility=0.2,
+            solvable_by="user",
+            question="What modulus should be used?",
+            dependent_action="compute answer",
+        )
+        u_gap2 = Uncertainty(
+            key="missing_condition",
+            summary="Block condition truncated",
+            impact="high",
+            ambiguity_prob=0.9,
+            reversibility=0.2,
+            solvable_by="user",
+            question="What is the exact block rule?",
+            dependent_action="compute answer",
+        )
+        decisions = triage_all((u_soft, u_gap1, u_gap2), Settings(sensitivity="medium"))
+        res = AnalysisResult(
+            tier_used="tier0+mock",
+            prompt_clear=False,
+            interpretations=(),
+            uncertainties=(u_soft, u_gap1, u_gap2),
+            decisions=decisions,
+            repair_signal=RepairSignal(detected=False),
+            independent_work_hint="Draft logic skeleton.",
+            latency_ms=1.0,
+        )
+        brief = format_intent_brief(res, sensitivity="medium")
+        self.assertIn("Advisory Only", brief)
+        self.assertNotIn("Sister-in-law", brief)
+        self.assertNotIn("proceed using defaults", brief)
+        self.assertIn("missing_modulus", brief)
+        self.assertIn("missing_condition", brief)
+
 
 if __name__ == "__main__":
     unittest.main()

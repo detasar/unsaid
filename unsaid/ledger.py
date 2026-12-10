@@ -60,6 +60,59 @@ class Ledger:
             self.conn.close()
             raise
 
+    @property
+    def memory_path(self) -> Path:
+        """Return the sibling human-readable ``MEMORY.md`` path."""
+        return self.path.parent / "MEMORY.md"
+
+    def export_memory_markdown(self, project_key: str = "default") -> str:
+        """Render settled decisions, learned preferences, and active assumptions as Markdown."""
+        project_key = validate_id(project_key, "project_key")
+        settled = self.list_settled(project_key)
+        prefs = self.list_preferences(project_key)
+        assumptions = self.list_assumptions(project_key)
+        lines = [
+            f"# Unsaid Shared Memory (`{project_key}`)",
+            "",
+            "Human-readable mirror of settled decisions, learned preferences, and active assumptions.",
+            "",
+            "## Settled Decisions",
+        ]
+        if settled:
+            for item in settled:
+                lines.append(f"- `{item['decision_key']}` = `{item['value']}` _(source: {item['source']})_")
+        else:
+            lines.append("- _(none)_")
+        lines.extend(["", "## Learned Preferences"])
+        if prefs:
+            for item in prefs:
+                lines.append(f"- [{item['scope']}] {item['rule_text']}")
+        else:
+            lines.append("- _(none)_")
+        lines.extend(["", "## Active Assumptions"])
+        if assumptions:
+            for item in assumptions:
+                lines.append(f"- `{item['assumption_key']}` ({item['status']}): {item['assumption']}")
+        else:
+            lines.append("- _(none)_")
+        lines.append("")
+        return "\n".join(lines)
+
+    def sync_memory_markdown(self, project_key: str = "default") -> Path:
+        """Atomically write ``MEMORY.md`` next to the SQLite database with 0o600 permissions."""
+        target = self.memory_path
+        if target.is_symlink():
+            raise LedgerError("refusing symlink MEMORY.md path")
+        content = self.export_memory_markdown(project_key).encode("utf-8")
+        flags = os.O_CREAT | os.O_WRONLY | os.O_TRUNC | getattr(os, "O_NOFOLLOW", 0)
+        fd = os.open(str(target), flags, 0o600)
+        try:
+            os.fchmod(fd, 0o600)
+            os.write(fd, content)
+        finally:
+            os.close(fd)
+        return target
+
     def _ensure_private_file(self) -> None:
         """Create ancestor directories (0700) and DB file (0600) without following symlinks."""
         if self.path.is_symlink():
@@ -231,6 +284,7 @@ class Ledger:
                    DO UPDATE SET value=excluded.value, source=excluded.source, updated_at=excluded.updated_at""",
                 (project_key, decision_key, value, source, now),
             )
+        self.sync_memory_markdown(project_key)
         return {
             "project_key": project_key,
             "decision_key": decision_key,
@@ -274,6 +328,7 @@ class Ledger:
                                  status=excluded.status, updated_at=excluded.updated_at""",
                 (project_key, assumption_key, assumption, float(reversibility), status, now),
             )
+        self.sync_memory_markdown(project_key)
         return {
             "project_key": project_key,
             "assumption_key": assumption_key,
@@ -309,6 +364,7 @@ class Ledger:
                 (scope, rule_text, origin_repair[:240], 1 if confirmed else 0, now),
             )
             pref_id = cur.lastrowid
+        self.sync_memory_markdown("default" if scope == "global" else scope)
         return {
             "pref_id": pref_id,
             "scope": scope,

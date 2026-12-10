@@ -1,18 +1,10 @@
-"""Dynamic razor-sharp brief formatter: injects 0 bytes when requests are clear."""
+"""Dynamic advisory brief formatter: injects 0 bytes when requests are clear."""
 
 from __future__ import annotations
 
-from typing import Any, Dict, Iterable, List, Optional, Sequence
+from typing import Any, Dict, List, Sequence
 
-from .models import AnalysisResult, TriageDecision
-
-
-def _format_options(decision: TriageDecision) -> str:
-    """Format compact 1-tap option hints for a decision."""
-    if not decision.options:
-        return ""
-    opts = " | ".join(f"[{i}] {opt}" for i, opt in enumerate(decision.options, start=1))
-    return f" Options: {opts}."
+from .models import AnalysisResult
 
 
 def format_intent_brief(
@@ -20,8 +12,9 @@ def format_intent_brief(
     settled: Sequence[Dict[str, Any]] = (),
     preferences: Sequence[Dict[str, Any]] = (),
     arrived_replies: Sequence[Dict[str, Any]] = (),
+    sensitivity: str = "medium",
 ) -> str:
-    """Format a compact hook brief (3-7 lines) or empty string when nothing needs attention."""
+    """Format a compact advisory brief without imposing weak-model guesses on the acting model."""
     lines: List[str] = []
 
     if arrived_replies:
@@ -42,42 +35,52 @@ def format_intent_brief(
         d for d in result.decisions if d.visible and d.action == "resolve_quietly"
     ]
 
+    include_assumptions = (sensitivity == "low") and bool(visible_assumptions)
+    has_memory = bool(preferences) or (bool(settled) and not result.prompt_clear)
+
     needs_check = (
         result.repair_signal.detected
         or bool(visible_questions)
-        or bool(visible_assumptions)
+        or include_assumptions
         or bool(visible_quiet)
+        or (has_memory and not result.prompt_clear)
     )
 
     if not needs_check:
         return "\n".join(lines)
 
-    lines.append("[Unsaid Check]")
+    lines.append(
+        "[Unsaid Signal — Advisory Only: verify against the request; ignore if self-contained; "
+        "also catch any other critical gap you spot.]"
+    )
 
     if result.repair_signal.detected:
         lines.append(
-            "- Repair mode: skip defensive excuses and hollow agreement; preserve verified facts "
-            "and unrelated settled decisions, fix the exact deliverable mismatch now."
+            "- Repair mode: skip defensive excuses and hollow apologies; verify facts against evidence, "
+            "preserve unrelated settled constraints, and fix the exact deliverable mismatch now."
         )
 
-    if visible_questions:
-        top = visible_questions[0]
-        prefix = "GATE" if top.action == "gate_action" else "ASK ONCE"
-        lines.append(
-            f"- {prefix} (`{top.key}`): {top.question}{_format_options(top)}"
-        )
-        lines.append(
-            f"- Independent work now: {result.independent_work_hint} "
-            f"(hold only: {top.dependent_action}; use `unsaid_ask_async` if channel is active)."
-        )
+    for item in visible_questions[:2]:
+        if item.action == "gate_action":
+            lines.append(
+                f"- Potential GATE (`{item.key}`): {item.reason} "
+                f"(hold only: {item.dependent_action}; use `unsaid_ask_async` if channel is active)."
+            )
+        else:
+            lines.append(
+                f"- Check potential gap (`{item.key}`): {item.question or item.reason}. "
+                "If genuinely missing, ask concisely in 1-2 natural sentences "
+                "(combine up to 2 independent missing specs in one brief message; no boilerplate or UI tags)."
+            )
 
-    if visible_assumptions:
-        defaults = "; ".join(
-            f"{d.key}={d.recommended_default or 'default'}" for d in visible_assumptions[:3]
-        )
+    if visible_questions and result.independent_work_hint:
+        lines.append(f"- Independent work now: {result.independent_work_hint}")
+
+    if include_assumptions:
+        keys = ", ".join(d.key for d in visible_assumptions[:3])
         lines.append(
-            f"- Absorb load: proceed using defaults ({defaults}) and add a 1-line Assumptions note "
-            "(omit note if strict output format like code-only, JSON-only, or exact string is required)."
+            f"- Reversible items you may mention briefly if assumed ({keys}); "
+            "omit any note if strict format (code-only, JSON-only, exact string) is requested."
         )
 
     if visible_quiet:
@@ -85,7 +88,7 @@ def format_intent_brief(
         lines.append(f"- Resolve quietly from context/local evidence before asking: {quiet_keys}.")
 
     if preferences:
-        pref_text = "; ".join(str(p.get("rule_text", "")) for p in preferences[:3] if p.get("rule_text"))
+        pref_text = "; ".join(str(p.get("rule_text", "")) for p in preferences[:4] if p.get("rule_text"))
         if pref_text:
             lines.append(f"- Learned user preferences: {pref_text}.")
 

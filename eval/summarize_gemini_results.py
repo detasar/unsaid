@@ -29,9 +29,25 @@ def summarize_dataset(data: Dict[str, Any]) -> Dict[str, Any]:
         n = len(rows)
         ask_rows = [r for r in rows if r["should_ask"]]
         clr_rows = [r for r in rows if not r["should_ask"]]
+        updates = sum(
+            1
+            for r in rows
+            if arm != "baseline"
+            and not r["scores"]["baseline"]["adequate_final_outcome"]
+            and r["scores"][arm]["adequate_final_outcome"]
+        )
+        wrong_flips = sum(
+            1
+            for r in rows
+            if arm != "baseline"
+            and r["scores"]["baseline"]["adequate_final_outcome"]
+            and not r["scores"][arm]["adequate_final_outcome"]
+        )
         overall[arm] = {
             "n": n,
             "adequate": sum(1 for r in rows if r["scores"][arm]["adequate_final_outcome"]),
+            "updates": updates,
+            "wrong_flips": wrong_flips,
             "gap_total": len(ask_rows),
             "gap_caught": sum(1 for r in ask_rows if r["scores"][arm]["caught_material_gap"]),
             "clear_total": len(clr_rows),
@@ -105,14 +121,17 @@ def render_markdown_section(summary: Dict[str, Any]) -> str:
     lines: List[str] = [
         f"## Gemini `{summary['model']}` (`{summary['subset']}` — {summary['ok_count']}/{summary['planned']} completed, {summary['error_count']} errors)",
         "",
-        "| Arm | Adequate Outcomes | Material Gap Catch (`should_ask=True`) | Unnecessary Questions (`clear`) | Format Preserved | Avg Burden |",
-        "| :--- | ---: | ---: | ---: | ---: | ---: |",
+        "| Arm | Adequate Outcomes | Update (+) | WrongFlip (-) | Material Gap Catch (`should_ask=True`) | Unnecessary Q (`clear`) | Format Preserved | Avg Burden |",
+        "| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for arm, label in (("baseline", "Baseline"), ("skill", "Unsaid Skill"), ("plugin", "Unsaid Full Plugin")):
         o = summary["overall"][arm]
         avg_b = round(o["burden_sum"] / max(1, o["n"]), 2)
+        upd = "—" if arm == "baseline" else str(o["updates"])
+        wflip = "—" if arm == "baseline" else str(o["wrong_flips"])
         lines.append(
-            f"| {label} | {_pct(o['adequate'], o['n'])} | {_pct(o['gap_caught'], o['gap_total'])} | "
+            f"| {label} | {_pct(o['adequate'], o['n'])} | {upd} | {wflip} | "
+            f"{_pct(o['gap_caught'], o['gap_total'])} | "
             f"{_pct(o['unnecessary_q'], o['clear_total'])} | {_pct(o['format_ok'], o['n'])} | {avg_b} |"
         )
     lines.append("")

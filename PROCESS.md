@@ -5,10 +5,11 @@
 
 ```mermaid
 flowchart LR
-    M0["Archive IntentSift\nv0.2.0-exp-archive"] --> M1["Phase 1: Clean-Slate Unsaid Core\n(VoI, Ledger, Tier 0/1 Detector,\nHooks, Skill, 60-Case Eval)"]
-    M1 --> M2["Phase 2: Live Gemini &\nOn-Prem Ollama Benchmarks\n(Baseline vs Skill vs Plugin)"]
-    M2 --> M3["Phase 3: Empirical Iteration\n(Tune VoI & Critic Prompts)"]
-    M3 --> M4["Phase 4: Live Human UX Pilot\n(10-15 Real Tasks + GitHub Release)"]
+    M0["Archive IntentSift\nv0.2.0-exp-archive"] --> M1["M1: Clean-Slate Unsaid Core\n(VoI, Ledger + MEMORY.md, Tier 0/1,\nHooks, Skill, 60-Case Eval)"]
+    M1 --> M2["M2: Live Gemini & M5 Ollama\nBenchmarks (Flash, Pro v1,\ngpt-oss:20b 36-Task Critic)"]
+    M2 --> M3["M3: Phase 1 v2 Calibration\n(Non-Poisoning Brief, Puzzle Guard,\nPro v2 16 + Repair/Memory 6)"]
+    M3 --> M4["Faz 2: Install CLI, AGENTS.md,\nRepair Skill Polish & UX Pilot"]
+    M4 --> M5["Faz 3: Public Unsaid GitHub Release"]
 ```
 
 ## Milestone Status
@@ -16,7 +17,8 @@ flowchart LR
 | Phase | Goal | Status | Evidence |
 | :--- | :--- | :--- | :--- |
 | **M0** | Preserve prior IntentSift experiments safely | Done | Tag `v0.2.0-exp-archive` (`c491754`), `main` (`e7b4818`) |
-| **M1** | Build zero-dependency Unsaid core, hooks, lean skill, 60-case suite & offline tests | In Progress | `tests/` + `eval/cases.json` |
-| **M2** | Benchmark Gemini + on-prem Ollama (`qwen3:8b`, `gemma4:12b`, `qwen3.5:9b`) | Pending | — |
-| **M3** | Refine weak spots surfaced by live benchmarks | Pending | — |
-| **M4** | Live human UX pilot & public GitHub skill/plugin release | Pending | — |
+| **M1** | Build zero-dependency Unsaid core, `.unsaid/MEMORY.md` sync, hooks, lean skill, 60-case suite & offline tests | Done | `tests/` (19/19) + `eval/cases.json` (`0.0%` clear FP) |
+| **M2** | Benchmark Gemini (`flash_lite`, `pro` v1) + Apple M5 Ollama (`gpt-oss:20b`) on 36 academic + subtle tasks | Done | `eval/results/GEMINI_FLASH_V1_REPORT.md`, `eval/results/LOCAL_CRITIC_ACADEMIC_REPORT.md` |
+| **M3** | Phase 1 v2 holistic fixes + `Gemini Pro` `pro16` v2 re-check + Repair/`MEMORY.md`/False-Premise verification | Done | `eval/results/GEMINI_PRO_V1_VS_V2_REPORT.md`, `eval/results/REPAIR_MEMORY_REPORT.md` |
+| **Faz 2** | Refine Turn 2 clean-repair rule in `SKILL.md`, build `unsaid install` + `AGENTS.md` + ZIP bundles, run Live Human UX Pilot | Next | — |
+| **Faz 3** | Public GitHub repository & downloadable skill/plugin release | Pending | — |

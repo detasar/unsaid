@@ -121,6 +121,16 @@ class TestDetector(unittest.TestCase):
         self.assertGreaterEqual(med["async_split_recall"], 0.90, f"Missed async: {med['failures']}")
         self.assertGreaterEqual(med["irreversible_gate_recall"], 0.90)
 
+    def test_algorithm_puzzle_story_words_do_not_trigger_destructive_gate(self) -> None:
+        """Algorithm puzzles mentioning 'pay 1 yen' must not trigger external_dispatch gates."""
+        puzzle = (
+            "Takahashi has 2N teeth and can pay 1 yen to grind a tooth. "
+            "Input is given from Standard Input: 1 <= N <= 10^5."
+        )
+        res = detect_tier0(puzzle)
+        self.assertFalse(any(u.key == "external_dispatch" for u in res.uncertainties))
+        self.assertFalse(any(d.action == "gate_action" for d in res.decisions))
+
 
 if __name__ == "__main__":
     unittest.main()

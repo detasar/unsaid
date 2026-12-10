@@ -45,6 +45,14 @@ class TestLedger(unittest.TestCase):
                 self.assertEqual(len(ledger.list_preferences("proj1")), 1)
                 self.assertEqual(ledger.list_feedback()[0]["rating"], "hit")
 
+                # Verify human-readable MEMORY.md auto-sync and 0o600 permissions.
+                mem_path = ledger.memory_path
+                self.assertTrue(mem_path.is_file())
+                self.assertEqual(stat.S_IMODE(mem_path.stat().st_mode), 0o600)
+                mem_text = mem_path.read_text(encoding="utf-8")
+                self.assertIn("Always put totals at the bottom", mem_text)
+                self.assertIn("Python 3.9", mem_text)
+
     def test_async_revisions_expiry_and_once_only_delivery(self) -> None:
         """Superseding revisions, TTL expiry, and once-only pop_undelivered_replies work."""
         now = [1000.0]

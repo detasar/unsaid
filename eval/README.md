@@ -17,3 +17,6 @@
 | `gemini_live_workflow.py` | Live 3-arm blind interactive `run_workflow` harness comparing Baseline vs Unsaid Skill vs Unsaid Full Plugin on Gemini Flash and Pro. |
 | `eval_critic_academic.py` | Evaluates Unsaid's 4-Axis Second-Eye Critic across all 36 academic + subtle tasks on local Apple M5 Ollama models. |
 | `summarize_gemini_results.py` | Aggregates Gemini live results into per-source scorecards and qualitative win/failure diagnostics (`eval/results/GEMINI_BENCHMARK_REPORT.md`). |
+| `repair_memory_cases.json` | 6 bilingual tasks (`RM_01..03` multi-turn repair + fresh-session `.unsaid/MEMORY.md` retention; `FP_01..03` false-premise / anti-sycophancy traps). |
+| `repair_memory_workflow.py` | Live 2-arm (`baseline` vs `unsaid`) `run_workflow` harness for multi-turn repair, cross-session memory retention, and false-premise checks (`eval/results/REPAIR_MEMORY_REPORT.md`). |
+| `results/` | Timestamped JSON transcripts and Markdown reports from live Gemini (`flash_lite`, `pro`) and local Ollama (`gpt-oss:20b`) runs. |

@@ -36,6 +36,7 @@ def process_event(payload: Dict[str, Any], ledger: Optional[Ledger] = None) -> D
                 settled=active_ledger.list_settled(project_key),
                 preferences=active_ledger.list_preferences(project_key),
                 arrived_replies=arrived,
+                sensitivity=active_ledger.get_settings().sensitivity,
             )
             if not brief:
                 return {}

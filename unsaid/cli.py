@@ -58,6 +58,8 @@ def _build_parser() -> argparse.ArgumentParser:
     ledger_sub = ledger_cmd.add_subparsers(dest="ledger_op", required=True)
     l_show = ledger_sub.add_parser("show")
     l_show.add_argument("--project", default="default")
+    l_mem = ledger_sub.add_parser("memory", help="Print human-readable MEMORY.md view")
+    l_mem.add_argument("--project", default="default")
     l_settle = ledger_sub.add_parser("settle")
     l_settle.add_argument("--project", default="default")
     l_settle.add_argument("--key", required=True)
@@ -129,6 +131,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                     res,
                     settled=ledger.list_settled(args.project),
                     preferences=ledger.list_preferences(args.project),
+                    sensitivity=settings.sensitivity,
                 )
                 print(brief if brief else "[Unsaid] Clear — 0 bytes would be injected.")
             return 0
@@ -157,6 +160,9 @@ def main(argv: Optional[List[str]] = None) -> int:
             return 0
 
         if args.command == "ledger":
+            if args.ledger_op == "memory":
+                print(ledger.export_memory_markdown(args.project))
+                return 0
             if args.ledger_op == "show":
                 out = {
                     "settings": json.loads(ledger.get_settings().to_json()),
