@@ -1,3 +1,3 @@
 1192fb524f14aaade946c5e7f8eaec6327dac6a3b369e55b4fd7424646b95454  unsaid-agents-md.zip
-fa82e8306d43c03e4438aa4cea87d62fb639016f0f2dab3e19979a8aede73abf  unsaid-plugin.zip
+2f72cdc9f08a2811abcc74de4ab4eca830f608d7f05b57e5ccd005fc44dc153e  unsaid-plugin.zip
 79389ed4604bb4e7fbf14154c1385c084d97be9efb105da95689eb4e96a6bbd4  unsaid-skill.zip

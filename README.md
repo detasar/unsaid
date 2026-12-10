@@ -290,7 +290,7 @@ python3 -m unsaid pilot report --log pilot/simulated_human_pilot.jsonl
 | [`pilot/`](pilot/README.md) | 12-task UX Pilot checklist ([`UX_PILOT_PROTOCOL.md`](pilot/UX_PILOT_PROTOCOL.md)) + simulated pilot report & logs. |
 | [`eval/`](eval/README.md) | 60-case Tier 0 suite, 36-task academic dev set, 50-task 5-benchmark suite ([`literature_50.json`](eval/literature_50.json)), Repair/`MEMORY.md` eval, and raw transcripts. |
 | [`tests/`](tests/README.md) | 29 offline unit & portability tests (`python3 -m unittest discover -s tests`). |
-| [`.github/`](.github/README.md) | GitHub Actions CI ([`ci.yml`](.github/workflows/ci.yml)) verifying Python `3.9`, `3.11`, `3.13` + deterministic `dist/`. |
+| [`.github/`](.github/INDEX.md) | GitHub Actions CI ([`ci.yml`](.github/workflows/ci.yml)) verifying Python `3.9`, `3.11`, `3.13` + deterministic `dist/`. |
 | [`PROCESS.md`](PROCESS.md) · [`CHANGELOG.md`](CHANGELOG.md) | Process milestone graph and full chronological changelog. |
 
 ---
