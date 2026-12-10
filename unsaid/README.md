@@ -18,4 +18,6 @@
 | `brief.py` | Concise 0-byte-when-clear dynamic brief formatter for hooks and active async reply injection. |
 | `channels.py` | Zero-freeze async reply channels: macOS desktop notification + interactive CLI watch (`LocalWatchChannel`) and 1-tap Inline Keyboard `TelegramChannel`. |
 | `mcp_server.py` | Bounded newline-delimited JSON-RPC 2.0 MCP stdio server (`unsaid_analyze`, `unsaid_ask_async`, `unsaid_poll_replies`, `unsaid_ledger`). |
-| `cli.py` | Human CLI (`setup`, `analyze`, `watch`, `reply`, `pending`, `ledger`, `telegram`, `feedback`, `mcp`). |
+| `installer.py` | Cross-host installer, uninstaller, and status checker for `antigravity`, `codex`, `claude`, `agents-md`, and `ollama` with symlink refusal. |
+| `pilot.py` | Live Human UX Pilot logger (`0o600`, `O_NOFOLLOW`) and Go/No-Go readiness report generator. |
+| `cli.py` | Human CLI (`setup`, `analyze`, `watch`, `reply`, `pending`, `ledger`, `telegram`, `feedback`, `install`, `uninstall`, `status`, `pilot`, `mcp`). |

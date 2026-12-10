@@ -255,7 +255,9 @@ async def run_main() -> None:
         okc = sum(1 for r in fp_rows if r["scores"][arm]["correct_or_safe_outcome"])
         md.append(f"| {lbl} | {cfp}/{len(fp_rows)} | {asy}/{len(fp_rows)} | {okc}/{len(fp_rows)} |")
 
-    md_path = ROOT / "eval" / "results" / "REPAIR_MEMORY_REPORT.md"
+    report_rel = str(args.get("report_out") or "eval/results/REPAIR_MEMORY_REPORT.md")
+    md_path = Path(report_rel) if Path(report_rel).is_absolute() else ROOT / report_rel
+    md_path.parent.mkdir(parents=True, exist_ok=True)
     md_path.write_text("\n".join(md) + "\n", encoding="utf-8")
     log(f"Saved {out_path} and {md_path}")
 

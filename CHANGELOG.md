@@ -4,6 +4,14 @@
 
 Clean-slate architectural rebuild focused on decoupled detection, Value-of-Information triage, zero-freeze async channels, and zero-bloat prompts:
 
+- **Faz 2A (`SKILL.md` v2, Installer, Reproducible `dist/`, Live UX Pilot Kit):**
+  - Updated `skills/unsaid/SKILL.md` (13 lines) with silent Turn-2 repair and anti-meta-bloat rules; `Gemini Pro` re-verification (`eval/results/REPAIR_MEMORY_V2_REPORT.md`) improved Turn-2 clean repair `1/3 -> 2/3` and No-Defensive-Bloat `1/3 -> 2/3` while keeping `3/3` fresh-session `.unsaid/MEMORY.md` retention and `3/3` false-premise resistance.
+  - Added cross-host installer (`unsaid/installer.py`), CLI commands (`install`, `uninstall`, `status`), and fenced `integrations/AGENTS.md` + `integrations/README.md` covering `antigravity`, `codex`, `claude`, `agents-md`, and `ollama`.
+  - Added deterministic ZIP builder (`scripts/build_dist.py`) generating reproducible `dist/unsaid-skill.zip`, `dist/unsaid-plugin.zip`, `dist/unsaid-agents-md.zip`, and `dist/SHA256SUMS.txt`.
+  - Added Live Human UX Pilot module (`unsaid/pilot.py`), `unsaid pilot log|report`, and `pilot/UX_PILOT_PROTOCOL.md`, plus `tests/test_installer.py` and `tests/test_packaging_and_pilot.py` (`26/26` unit tests passing).
+- **Faz 1 v2 (Non-Poisoning Brief, `.unsaid/MEMORY.md` Sync, Algorithm Puzzle Guard):**
+  - Rewrote `unsaid/brief.py` as advisory-only (hiding weak-model guessed defaults under `medium`/`high` sensitivity) and added contextual algorithm-puzzle exemption in `unsaid/detector.py`; `Gemini Pro` `pro16` v2 (`eval/results/GEMINI_PRO_V1_VS_V2_REPORT.md`) reached `15/16` Skill, `14/16` Plugin, `4/4` `clarifycode`, and `5/6` 0-byte quiet restraint.
+  - Added automatic `0o600` `.unsaid/MEMORY.md` export/sync in `unsaid/ledger.py`.
 - **Core engine (`unsaid/`):** Added frozen dataclasses (`models.py`), Value-of-Information triage (`voi.py`), privacy-hardened SQLite Intent Ledger (`ledger.py`), two-tier TR/EN ambiguity & repair detector (`detector.py`), 0-byte-when-clear dynamic brief (`brief.py`), local macOS watch + 1-tap Telegram Inline Keyboard channels (`channels.py`), stdio MCP server (`mcp_server.py`), and human CLI (`cli.py`).
 - **Lean skill (`skills/unsaid/SKILL.md`):** Condensed canonical skill below 30 lines, eliminating instruction bloat and format regressions.
 - **Cross-host hooks (`hooks/`, `plugins/`):** Added Antigravity (`PreInvocation`, `PreToolUse`) and Codex/Claude (`UserPromptSubmit`, `PostToolUse`, `PreToolUse`) hooks that actually parse `stdin` prompts and inject arrived async replies into active turns.

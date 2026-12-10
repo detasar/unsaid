@@ -8,8 +8,9 @@ flowchart LR
     M0["Archive IntentSift\nv0.2.0-exp-archive"] --> M1["M1: Clean-Slate Unsaid Core\n(VoI, Ledger + MEMORY.md, Tier 0/1,\nHooks, Skill, 60-Case Eval)"]
     M1 --> M2["M2: Live Gemini & M5 Ollama\nBenchmarks (Flash, Pro v1,\ngpt-oss:20b 36-Task Critic)"]
     M2 --> M3["M3: Phase 1 v2 Calibration\n(Non-Poisoning Brief, Puzzle Guard,\nPro v2 16 + Repair/Memory 6)"]
-    M3 --> M4["Faz 2: Install CLI, AGENTS.md,\nRepair Skill Polish & UX Pilot"]
-    M4 --> M5["Faz 3: Public Unsaid GitHub Release"]
+    M3 --> M4A["Faz 2A: Silent Repair v2, Cross-Host\nInstaller, Deterministic dist/ & Pilot Kit"]
+    M4A --> M4B["Faz 2B: Live Human UX Pilot\n(>=10 Real Tasks, >=80% Hit, <=10% Annoying)"]
+    M4B --> M5["Faz 3: Public Unsaid GitHub Release"]
 ```
 
 ## Milestone Status
@@ -20,5 +21,6 @@ flowchart LR
 | **M1** | Build zero-dependency Unsaid core, `.unsaid/MEMORY.md` sync, hooks, lean skill, 60-case suite & offline tests | Done | `tests/` (19/19) + `eval/cases.json` (`0.0%` clear FP) |
 | **M2** | Benchmark Gemini (`flash_lite`, `pro` v1) + Apple M5 Ollama (`gpt-oss:20b`) on 36 academic + subtle tasks | Done | `eval/results/GEMINI_FLASH_V1_REPORT.md`, `eval/results/LOCAL_CRITIC_ACADEMIC_REPORT.md` |
 | **M3** | Phase 1 v2 holistic fixes + `Gemini Pro` `pro16` v2 re-check + Repair/`MEMORY.md`/False-Premise verification | Done | `eval/results/GEMINI_PRO_V1_VS_V2_REPORT.md`, `eval/results/REPAIR_MEMORY_REPORT.md` |
-| **Faz 2** | Refine Turn 2 clean-repair rule in `SKILL.md`, build `unsaid install` + `AGENTS.md` + ZIP bundles, run Live Human UX Pilot | Next | — |
+| **Faz 2A** | Refine Turn 2 silent-repair rule in `SKILL.md` (`REPAIR_MEMORY_V2_REPORT.md`), build `unsaid install` + `integrations/` + deterministic `dist/` ZIPs + `pilot/` UX kit (`26/26` tests) | Done | `eval/results/REPAIR_MEMORY_V2_REPORT.md`, `dist/SHA256SUMS.txt`, `tests/` |
+| **Faz 2B** | Execute 10–12 real-world human UX pilot tasks (`pilot/UX_PILOT_PROTOCOL.md`) | Next | — |
 | **Faz 3** | Public GitHub repository & downloadable skill/plugin release | Pending | — |

@@ -38,16 +38,38 @@ python3 -m unsaid analyze "Clean up old records and deploy the app."
 python3 -m unsaid watch --loop
 ```
 
-### 3. Google Antigravity Plugin
-Point your workspace/plugin config to [`plugins/antigravity/`](plugins/antigravity/plugin.json) (wires `PreInvocation`, `PreToolUse`, and the `unsaid` stdio MCP server).
+### 3. One-Command Cross-Host Installer (`antigravity`, `codex`, `claude`, `agents-md`, `ollama`)
+```sh
+python3 -m unsaid install --host antigravity --dry-run
+python3 -m unsaid install --host antigravity
+python3 -m unsaid install --host codex
+python3 -m unsaid install --host claude
+python3 -m unsaid install --host agents-md
+python3 -m unsaid install --host ollama
+```
+Inspect or remove any host installation cleanly:
+```sh
+python3 -m unsaid status --host antigravity
+python3 -m unsaid uninstall --host antigravity
+```
 
-### 4. Codex CLI / Claude Code Plugin
-Use [`plugins/universal/`](plugins/universal/plugin.json) (`UserPromptSubmit`, `PostToolUse`, `PreToolUse`, and `mcp.json`).
+### 4. Downloadable Reproducible Archives (`dist/`)
+- [`dist/unsaid-skill.zip`](dist/unsaid-skill.zip): Standalone portable skill bundle (`unsaid/SKILL.md`, `unsaid/README.md`, `unsaid/LICENSE`).
+- [`dist/unsaid-plugin.zip`](dist/unsaid-plugin.zip): Complete cross-host plugin bundle (`unsaid/`, `hooks/`, `plugins/`, `skills/`, `integrations/`).
+- [`dist/unsaid-agents-md.zip`](dist/unsaid-agents-md.zip): Repository-wide instruction kit (`AGENTS.md`, `SKILL.md`, `LICENSE`).
+- Verify digests with `(cd dist && shasum -a 256 -c SHA256SUMS.txt)` or rebuild via `python3 scripts/build_dist.py`.
 
 ### 5. Optional 1-Tap Telegram Relay
 ```sh
 export UNSAID_TELEGRAM_TOKEN="123456:your-bot-token"
 python3 -m unsaid telegram --chat-id YOUR_CHAT_ID --sender-id YOUR_USER_ID --loop
+```
+
+### 6. Live Human UX Pilot (`pilot/`)
+Follow [`pilot/UX_PILOT_PROTOCOL.md`](pilot/UX_PILOT_PROTOCOL.md) and log real daily tasks:
+```sh
+python3 -m unsaid pilot log --task-id P04 --task "Metric scope check" --category ambiguous --arm plugin --rating hit --questions 1 --saved-rework yes
+python3 -m unsaid pilot report
 ```
 
 ---
@@ -56,14 +78,18 @@ python3 -m unsaid telegram --chat-id YOUR_CHAT_ID --sender-id YOUR_USER_ID --loo
 
 | Path | Description |
 | :--- | :--- |
-| [`unsaid/`](unsaid/README.md) | Zero-dependency Python 3.9+ core engine, VoI triage, SQLite ledger, channels, MCP server, and CLI. |
-| [`skills/`](skills/README.md) | Model-agnostic <30-line `unsaid` skill (`skills/unsaid/SKILL.md`). |
+| [`unsaid/`](unsaid/README.md) | Zero-dependency Python 3.9+ core engine, VoI triage, SQLite ledger + `MEMORY.md`, channels, MCP server, cross-host installer, pilot logger, and CLI. |
+| [`skills/`](skills/README.md) | Model-agnostic <20-line `unsaid` skill (`skills/unsaid/SKILL.md`). |
+| [`integrations/`](integrations/README.md) | Cross-host templates including fenced `integrations/AGENTS.md` and setup matrix. |
 | [`hooks/`](hooks/README.md) | Cross-host lifecycle hooks (`antigravity_hook.py`, `universal_hook.py`). |
 | [`plugins/`](plugins/README.md) | Host-native plugin bundles for Antigravity and Codex/Claude. |
-| [`eval/`](eval/README.md) | 60-case bilingual benchmark (`cases.json`), rubric, and Ollama runner. |
-| [`tests/`](tests/README.md) | Offline unit tests (`python3 -m unittest discover -s tests`). |
+| [`scripts/`](scripts/README.md) | Deterministic release archive builder (`scripts/build_dist.py`). |
+| [`dist/`](dist/README.md) | Downloadable SHA-256-verified archives (`unsaid-skill.zip`, `unsaid-plugin.zip`, `unsaid-agents-md.zip`). |
+| [`pilot/`](pilot/README.md) | 12-task Live Human UX Pilot protocol and Go/No-Go checklist (`pilot/UX_PILOT_PROTOCOL.md`). |
+| [`eval/`](eval/README.md) | 60-case bilingual suite (`cases.json`), 36-task academic benchmark, Repair/`MEMORY.md` eval, and live Gemini/Ollama reports. |
+| [`tests/`](tests/README.md) | Offline unit & portability tests (`python3 -m unittest discover -s tests`, 26 tests passing). |
 
 ## Status & History
 
-- **Current branch (`unsaid`):** Clean-slate `v0.1.0` architecture; offline unit suite and Tier 0 evaluation verified; live Gemini and on-prem Ollama A/B benchmarking in progress.
+- **Current branch (`unsaid`):** `v0.1.0` core, cross-host installer, deterministic ZIP archives (`dist/`), and Live Human UX Pilot kit complete. Latest live `Gemini Pro` benchmarks: `15/16` Skill / `14/16` Plugin on `pro16` v2 (`5/6` 0-byte clear restraint, `4/4` `clarifycode`), and `3/3` cross-session `.unsaid/MEMORY.md` retention + `3/3` false-premise resistance + `2/3` clean Turn-2 repair (`REPAIR_MEMORY_V2_REPORT.md`). Offline unit suite: `26/26` passing. Next: Live Human UX Pilot before public GitHub release.
 - **Lineage:** Built from lessons learned in archived `IntentSift` (`main` @ `e7b4818` and `v0.2.0-exp-archive` @ `c491754`).

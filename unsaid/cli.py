@@ -7,14 +7,25 @@ import json
 import os
 import sys
 import time
+from pathlib import Path
 from typing import List, Optional
 
 from .brief import format_intent_brief
 from .channels import LocalWatchChannel, TelegramChannel, TelegramTransport
 from .detector import analyze_prompt
+from .installer import HOSTS, host_status, install_host, uninstall_host
 from .ledger import Ledger, default_db_path
 from .mcp_server import serve
 from .models import IMPACTS, OWNERS, SENSITIVITIES, STRATEGIES, Settings
+from .pilot import (
+    PILOT_ARMS,
+    PILOT_CATEGORIES,
+    PILOT_RATINGS,
+    load_pilot_entries,
+    record_pilot_entry,
+    render_pilot_markdown,
+    summarize_pilot,
+)
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -80,6 +91,39 @@ def _build_parser() -> argparse.ArgumentParser:
     fb.add_argument("--rating", required=True, choices=("hit", "annoying", "missed"))
     fb.add_argument("--note", default="")
 
+    inst = sub.add_parser("install", help="Install Unsaid integration for a host agent")
+    inst.add_argument("--host", required=True, choices=HOSTS)
+    inst.add_argument("--target")
+    inst.add_argument("--dry-run", action="store_true")
+    inst.add_argument("--python-bin", default=sys.executable)
+
+    uninst = sub.add_parser("uninstall", help="Uninstall Unsaid integration from a host agent")
+    uninst.add_argument("--host", required=True, choices=HOSTS)
+    uninst.add_argument("--target")
+    uninst.add_argument("--dry-run", action="store_true")
+
+    stat = sub.add_parser("status", help="Inspect Unsaid host installation status")
+    stat.add_argument("--host", required=True, choices=HOSTS)
+    stat.add_argument("--target")
+
+    pilot_cmd = sub.add_parser("pilot", help="Log live human UX pilot tasks or generate report")
+    pilot_sub = pilot_cmd.add_subparsers(dest="pilot_op", required=True)
+    p_log = pilot_sub.add_parser("log", help="Record a live human UX pilot entry")
+    p_log.add_argument("--task", required=True)
+    p_log.add_argument("--category", required=True, choices=PILOT_CATEGORIES)
+    p_log.add_argument("--arm", required=True, choices=PILOT_ARMS)
+    p_log.add_argument("--rating", required=True, choices=PILOT_RATINGS)
+    p_log.add_argument("--questions", type=int, default=0)
+    p_log.add_argument("--saved-rework", choices=("yes", "no"), default="no")
+    p_log.add_argument("--task-id", default="")
+    p_log.add_argument("--note", default="")
+    p_log.add_argument("--log")
+
+    p_rep = pilot_sub.add_parser("report", help="Render Go/No-Go summary from pilot log")
+    p_rep.add_argument("--log")
+    p_rep.add_argument("--out")
+    p_rep.add_argument("--json", action="store_true")
+
     sub.add_parser("mcp", help="Run Unsaid MCP stdio server")
     return parser
 
@@ -91,6 +135,60 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     if args.command == "mcp":
         serve()
+        return 0
+
+    if args.command == "install":
+        res = install_host(
+            args.host,
+            Path(args.target) if args.target else None,
+            dry_run=args.dry_run,
+            python_bin=args.python_bin,
+        )
+        print(json.dumps(res, sort_keys=True, ensure_ascii=False))
+        return 0
+
+    if args.command == "uninstall":
+        res = uninstall_host(
+            args.host,
+            Path(args.target) if args.target else None,
+            dry_run=args.dry_run,
+        )
+        print(json.dumps(res, sort_keys=True, ensure_ascii=False))
+        return 0
+
+    if args.command == "status":
+        res = host_status(args.host, Path(args.target) if args.target else None)
+        print(json.dumps(res, sort_keys=True, ensure_ascii=False))
+        return 0
+
+    if args.command == "pilot":
+        log_path = Path(args.log) if getattr(args, "log", None) else None
+        if args.pilot_op == "log":
+            entry = record_pilot_entry(
+                task=args.task,
+                category=args.category,
+                arm=args.arm,
+                rating=args.rating,
+                questions=args.questions,
+                saved_rework=(args.saved_rework == "yes"),
+                task_id=args.task_id,
+                note=args.note,
+                log_path=log_path,
+            )
+            print(json.dumps(entry, sort_keys=True, ensure_ascii=False))
+            return 0
+        entries = load_pilot_entries(log_path=log_path)
+        if args.json:
+            print(json.dumps(summarize_pilot(entries), sort_keys=True, ensure_ascii=False))
+            return 0
+        md = render_pilot_markdown(entries)
+        if args.out:
+            out_path = Path(args.out)
+            if os.path.islink(out_path):
+                raise ValueError(f"Refusing symlink report path: {out_path}")
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_path.write_text(md, encoding="utf-8")
+        print(md, end="")
         return 0
 
     with Ledger(default_db_path()) as ledger:
