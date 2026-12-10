@@ -77,7 +77,7 @@ Preview any install safely with `--dry-run` before touching files:
 
 ```sh
 python3 -m unsaid install --host antigravity --dry-run
-python3 -m unsaid install --host antigravity   # ~/.gemini/antigravity/plugins/unsaid
+python3 -m unsaid install --host antigravity   # ~/.gemini/config/plugins/unsaid
 python3 -m unsaid install --host codex         # ~/.codex (skill + hooks + MCP + codex_mcp_snippet.toml)
 python3 -m unsaid install --host claude        # ~/.claude (skill + hooks + mcp.json)
 python3 -m unsaid install --host agents-md     # Idempotent <!-- UNSAID:START --> block in ./AGENTS.md

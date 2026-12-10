@@ -63,7 +63,7 @@ def _assert_safe_subpaths(base: Path, rel_parts: Tuple[str, ...]) -> Path:
 def _default_target(host: str) -> Path:
     """Return the default installation directory for ``host``."""
     if host == "antigravity":
-        return Path.home() / ".gemini" / "antigravity" / "plugins" / "unsaid"
+        return Path.home() / ".gemini" / "config" / "plugins" / "unsaid"
     if host == "codex":
         return Path.home() / ".codex"
     if host == "claude":
@@ -198,6 +198,7 @@ def _universal_plugin_files(
 def _antigravity_files(root: Path, base: Path, *, python_bin: str) -> List[Tuple[Path, str]]:
     """Build file mappings for Google Antigravity plugin installation."""
     skill_text = (root / "skills" / "unsaid" / "SKILL.md").read_text(encoding="utf-8")
+    rules_text = _render_agents_block(root)
     hook_path = root / "hooks" / "antigravity_hook.py"
     hook_cmd = f"{shlex.quote(python_bin)} -B {shlex.quote(str(hook_path))}"
     env_map = {"PYTHONPATH": str(root)}
@@ -209,7 +210,6 @@ def _antigravity_files(root: Path, base: Path, *, python_bin: str) -> List[Tuple
                     "type": "command",
                     "command": hook_cmd,
                     "timeout": 15,
-                    "env": env_map,
                 }
             ],
             "PreToolUse": [
@@ -220,7 +220,6 @@ def _antigravity_files(root: Path, base: Path, *, python_bin: str) -> List[Tuple
                             "type": "command",
                             "command": hook_cmd,
                             "timeout": 5,
-                            "env": env_map,
                         }
                     ],
                 }
@@ -232,13 +231,13 @@ def _antigravity_files(root: Path, base: Path, *, python_bin: str) -> List[Tuple
             "unsaid": {
                 "command": python_bin,
                 "args": ["-B", "-m", "unsaid", "mcp"],
-                "cwd": str(root),
                 "env": env_map,
             }
         }
     }
     return [
         (_assert_safe_subpaths(base, ("skills", "unsaid", "SKILL.md")), skill_text),
+        (_assert_safe_subpaths(base, ("rules", "AGENTS.md")), rules_text),
         (_assert_safe_subpaths(base, ("plugin.json",)), json.dumps(_plugin_manifest(), indent=2) + "\n"),
         (_assert_safe_subpaths(base, ("hooks.json",)), json.dumps(hooks_payload, indent=2) + "\n"),
         (_assert_safe_subpaths(base, ("mcp_config.json",)), json.dumps(mcp_payload, indent=2) + "\n"),
@@ -348,11 +347,12 @@ def uninstall_host(
     if host == "antigravity":
         rel_files = [
             ("skills", "unsaid", "SKILL.md"),
+            ("rules", "AGENTS.md"),
             ("plugin.json",),
             ("hooks.json",),
             ("mcp_config.json",),
         ]
-        prune_dirs = [dest / "skills" / "unsaid", dest / "skills", dest]
+        prune_dirs = [dest / "skills" / "unsaid", dest / "skills", dest / "rules", dest]
     elif host in ("codex", "claude"):
         rel_files = [
             ("skills", "unsaid", "SKILL.md"),
@@ -420,6 +420,7 @@ def host_status(host: str, target: Optional[Path] = None) -> Dict[str, Any]:
     if host == "antigravity":
         candidates = [
             ("skills", "unsaid", "SKILL.md"),
+            ("rules", "AGENTS.md"),
             ("plugin.json",),
             ("hooks.json",),
             ("mcp_config.json",),
