@@ -1,0 +1,23 @@
+{
+  "unsaid": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 -B ../../hooks/antigravity_hook.py",
+        "timeout": 8
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "run_command|write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B ../../hooks/antigravity_hook.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

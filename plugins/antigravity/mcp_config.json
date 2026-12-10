@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "unsaid": {
+      "command": "python3",
+      "args": ["-B", "-m", "unsaid", "mcp"],
+      "cwd": "../.."
+    }
+  }
+}
