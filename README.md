@@ -86,10 +86,20 @@ python3 -m unsaid pilot report
 | [`scripts/`](scripts/README.md) | Deterministic release archive builder (`scripts/build_dist.py`). |
 | [`dist/`](dist/README.md) | Downloadable SHA-256-verified archives (`unsaid-skill.zip`, `unsaid-plugin.zip`, `unsaid-agents-md.zip`). |
 | [`pilot/`](pilot/README.md) | 12-task Live Human UX Pilot protocol and Go/No-Go checklist (`pilot/UX_PILOT_PROTOCOL.md`). |
-| [`eval/`](eval/README.md) | 60-case bilingual suite (`cases.json`), 36-task academic benchmark, Repair/`MEMORY.md` eval, and live Gemini/Ollama reports. |
-| [`tests/`](tests/README.md) | Offline unit & portability tests (`python3 -m unittest discover -s tests`, 26 tests passing). |
+| [`eval/`](eval/README.md) | 60-case bilingual suite (`cases.json`), 36-task academic dev set, held-out 50-task 5-benchmark suite (`literature_50.json`), Repair/`MEMORY.md` eval, and live Gemini/Ollama reports. |
+| [`tests/`](tests/README.md) | Offline unit & portability tests (`python3 -m unittest discover -s tests`, 29 tests passing). |
+
+## Verified Scientific Evidence (50-Task Held-Out 5-Benchmark Suite)
+
+Blind randomized 3-way evaluation on `Gemini Pro` across **50 zero-leakage peer-reviewed tasks** (`ClarifyCodeBench`, `CLAMBER`, `AskBench`, `FalseQA`, `AmbigQA` — see [`LITERATURE_50_V2_REPORT.md`](eval/results/LITERATURE_50_V2_REPORT.md)):
+
+| Arm | Adequate Outcomes (Wilson 95% CI) | Update (+) / WrongFlip (-) | Exact McNemar `p` | Intervention Recall | False-Friction | Precision / F1 |
+| :--- | :--- | ---: | ---: | ---: | ---: | :--- |
+| Baseline | 28/50 (56.0%, [42.3%, 68.8%]) | — | — | 16/32 (50.0%) | 2/18 (11.1%) | 88.9% / 0.640 |
+| **Unsaid Skill** | **33/50 (66.0%)** | `6 / 1` | `0.1250` | 21/32 (65.6%) | 2/18 (11.1%) | 91.3% / 0.764 |
+| **Unsaid Full Plugin** (`gpt-oss:20b` hook) | **36/50 (72.0%, [58.3%, 82.5%])** | **`9 / 1`** | **`0.0215`** | **22/32 (68.8%)** | **2/18 (11.1%)** | **91.7% / 0.786** |
 
 ## Status & History
 
-- **Current branch (`unsaid`):** `v0.1.0` core, cross-host installer, deterministic ZIP archives (`dist/`), and Live Human UX Pilot kit complete. Latest live `Gemini Pro` benchmarks: `15/16` Skill / `14/16` Plugin on `pro16` v2 (`5/6` 0-byte clear restraint, `4/4` `clarifycode`), and `3/3` cross-session `.unsaid/MEMORY.md` retention + `3/3` false-premise resistance + `2/3` clean Turn-2 repair (`REPAIR_MEMORY_V2_REPORT.md`). Offline unit suite: `26/26` passing. Next: Live Human UX Pilot before public GitHub release.
+- **Current branch (`unsaid`):** `v0.1.0` core, cross-host installer (`antigravity`, `codex`, `claude`, `agents-md`, `ollama`), deterministic ZIP archives (`dist/`), and full `50/50` held-out peer-reviewed validation complete (+16.0 pp Plugin gain over Baseline, McNemar `p = 0.0215`, `29/29` unit tests passing; Simulated Human UX Pilot: `10/12` Hit, `0/12` Annoying, `4.58/5` usability). Ready for public GitHub release once `gh auth login` is refreshed.
 - **Lineage:** Built from lessons learned in archived `IntentSift` (`main` @ `e7b4818` and `v0.2.0-exp-archive` @ `c491754`).

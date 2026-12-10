@@ -171,6 +171,25 @@ class TestPackagingAndPilot(unittest.TestCase):
             self.assertFalse(s11["go_no_go"]["passed"])
             self.assertIn("exceeds 10.0% ceiling", render_pilot_markdown(load_pilot_entries(log_file)))
 
+    def test_literature_50_fixture_integrity(self) -> None:
+        """Held-out 50-task literature suite has 10 tasks per benchmark and zero leakage from dev sets."""
+        repo_root = Path(__file__).resolve().parent.parent
+        lit = json.loads((repo_root / "eval" / "literature_50.json").read_text(encoding="utf-8"))
+        tasks = lit["tasks"]
+        self.assertEqual(len(tasks), 50)
+        self.assertEqual(len({t["id"] for t in tasks}), 50)
+        counts: dict = {}
+        for t in tasks:
+            counts[t["benchmark"]] = counts.get(t["benchmark"], 0) + 1
+        self.assertEqual(
+            counts,
+            {"clarifycode": 10, "clamber": 10, "askbench": 10, "falseqa": 10, "ambigqa": 10},
+        )
+        live = json.loads((repo_root / "eval" / "live_benchmark.json").read_text(encoding="utf-8"))
+        dev_prompts = {str(x.get("prompt") or "").strip() for x in live.get("tasks", [])}
+        for t in tasks:
+            self.assertNotIn(str(t["prompt"]).strip(), dev_prompts)
+
     def test_simulated_ux_fixture_integrity(self) -> None:
         """Simulated 12-task UX pilot fixture covers all P01..P12 IDs and valid pilot categories."""
         repo_root = Path(__file__).resolve().parent.parent

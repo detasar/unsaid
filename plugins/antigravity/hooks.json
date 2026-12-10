@@ -4,7 +4,7 @@
       {
         "type": "command",
         "command": "python3 -B ../../hooks/antigravity_hook.py",
-        "timeout": 8
+        "timeout": 15
       }
     ],
     "PreToolUse": [

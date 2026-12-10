@@ -20,4 +20,8 @@
 | `repair_memory_cases.json` | 6 bilingual tasks (`RM_01..03` multi-turn repair + fresh-session `.unsaid/MEMORY.md` retention; `FP_01..03` false-premise / anti-sycophancy traps). |
 | `repair_memory_workflow.py` | Live 2-arm (`baseline` vs `unsaid`) `run_workflow` harness for multi-turn repair, cross-session memory retention, and false-premise checks (`REPAIR_MEMORY_REPORT.md` / `REPAIR_MEMORY_V2_REPORT.md`). |
 | `simulate_ux_pilot_workflow.py` | Paired Baseline vs Unsaid Full Plugin **Simulated Human UX Pilot** runner (`Gemini Pro` + M5 `gpt-oss:20b` hook) outputting `pilot/SIMULATED_UX_PILOT_REPORT.md`. |
+| `fetch_literature_50.py` | Fetches and freezes a zero-leakage 50-task held-out suite across ClarifyCodeBench, CLAMBER, AskBench, FalseQA, and AmbigQA. |
+| `literature_50.json` | Frozen 50-task held-out scientific benchmark (`10` per source; `32` `should_intervene=True`, `18` `direct`). |
+| `literature_50_workflow.py` | Resumable 3-arm (`Baseline` vs `Skill` vs `Plugin`) interactive evaluator across `literature_50.json`. |
+| `summarize_lit50.py` | Computes Wilson 95% CI, exact two-sided McNemar `p`, Recall, False-Friction, Precision/F1, and diagnostic root-cause breakdowns. |
 | `results/` | Timestamped JSON transcripts and Markdown reports from live Gemini (`flash_lite`, `pro`) and local Ollama (`gpt-oss:20b`) runs. |

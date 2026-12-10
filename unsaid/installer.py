@@ -208,7 +208,7 @@ def _antigravity_files(root: Path, base: Path, *, python_bin: str) -> List[Tuple
                 {
                     "type": "command",
                     "command": hook_cmd,
-                    "timeout": 8,
+                    "timeout": 15,
                     "env": env_map,
                 }
             ],

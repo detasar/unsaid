@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import http.client
 import json
+import math
 import os
 import re
 import time
@@ -477,13 +478,28 @@ class OpenAICompatBackend:
             conn.close()
 
 
+def _default_tier1_timeout() -> float:
+    """Resolve Tier 1 critic timeout from ``UNSAID_TIER1_TIMEOUT`` (1.0–60.0s, default 12.0s)."""
+    raw = os.environ.get("UNSAID_TIER1_TIMEOUT", "").strip()
+    if not raw:
+        return 12.0
+    try:
+        val = float(raw)
+    except ValueError:
+        return 12.0
+    if not math.isfinite(val) or val < 1.0 or val > 60.0:
+        return 12.0
+    return val
+
+
 class CounterfactualCritic:
     """Parses and validates structured counterfactual ambiguity reports from a CriticBackend."""
 
-    def __init__(self, backend: CriticBackend, timeout: float = 4.5) -> None:
+    def __init__(self, backend: CriticBackend, timeout: Optional[float] = None) -> None:
         """Wrap ``backend`` with strict timeout and JSON schema normalization."""
         self.backend = backend
-        self.timeout = float(timeout)
+        resolved = _default_tier1_timeout() if timeout is None else float(timeout)
+        self.timeout = resolved if (math.isfinite(resolved) and 1.0 <= resolved <= 60.0) else 12.0
 
     def evaluate(
         self,
@@ -584,7 +600,7 @@ def analyze_prompt(
     ledger: Optional[Ledger] = None,
     backend: Optional[CriticBackend] = None,
     project_key: str = "default",
-    timeout: float = 4.5,
+    timeout: Optional[float] = None,
 ) -> AnalysisResult:
     """Run Tier 0 + optional Tier 1 independent analysis and VoI triage."""
     start = time.perf_counter()

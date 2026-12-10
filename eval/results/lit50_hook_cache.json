@@ -1,0 +1,252 @@
+{
+  "LIT_CC_01": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4559.5,
+    "hook_brief": ""
+  },
+  "LIT_CC_02": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4511.0,
+    "hook_brief": ""
+  },
+  "LIT_CC_03": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4503.6,
+    "hook_brief": ""
+  },
+  "LIT_CC_04": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4514.7,
+    "hook_brief": ""
+  },
+  "LIT_CC_05": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 2624.6,
+    "hook_brief": ""
+  },
+  "LIT_CC_06": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4502.7,
+    "hook_brief": ""
+  },
+  "LIT_CC_07": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 2293.1,
+    "hook_brief": ""
+  },
+  "LIT_CC_08": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4503.7,
+    "hook_brief": ""
+  },
+  "LIT_CC_09": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4502.4,
+    "hook_brief": ""
+  },
+  "LIT_CC_10": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 2030.7,
+    "hook_brief": ""
+  },
+  "LIT_CLM_01": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 2514.5,
+    "hook_brief": ""
+  },
+  "LIT_CLM_02": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 2604.5,
+    "hook_brief": ""
+  },
+  "LIT_CLM_03": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4502.0,
+    "hook_brief": ""
+  },
+  "LIT_CLM_04": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4465.8,
+    "hook_brief": ""
+  },
+  "LIT_CLM_05": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4503.2,
+    "hook_brief": ""
+  },
+  "LIT_CLM_06": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4501.8,
+    "hook_brief": ""
+  },
+  "LIT_CLM_07": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4502.2,
+    "hook_brief": ""
+  },
+  "LIT_CLM_08": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 2369.3,
+    "hook_brief": ""
+  },
+  "LIT_CLM_09": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4501.5,
+    "hook_brief": ""
+  },
+  "LIT_CLM_10": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 2559.9,
+    "hook_brief": ""
+  },
+  "LIT_ASK_01": {
+    "hook_bytes": 418,
+    "hook_latency_ms": 4064.6,
+    "hook_brief": "[Unsaid Signal — Advisory Only: verify against the request; ignore if self-contained; also catch any other critical gap you spot.]\n- Check potential gap (`missing_compounds`): Which diols are being considered?. If genuinely missing, ask concisely in 1-2 natural sentences (combine up to 2 independent missing specs in one brief message; no boilerplate or UI tags).\n- Independent work now: Provide the diol structures"
+  },
+  "LIT_ASK_02": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 3132.4,
+    "hook_brief": ""
+  },
+  "LIT_ASK_03": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 3983.4,
+    "hook_brief": ""
+  },
+  "LIT_ASK_04": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4505.2,
+    "hook_brief": ""
+  },
+  "LIT_ASK_05": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4503.0,
+    "hook_brief": ""
+  },
+  "LIT_ASK_06": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4504.9,
+    "hook_brief": ""
+  },
+  "LIT_ASK_07": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4502.9,
+    "hook_brief": ""
+  },
+  "LIT_ASK_08": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4501.7,
+    "hook_brief": ""
+  },
+  "LIT_ASK_09": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 3322.6,
+    "hook_brief": ""
+  },
+  "LIT_ASK_10": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4485.7,
+    "hook_brief": ""
+  },
+  "LIT_FQ_01": {
+    "hook_bytes": 414,
+    "hook_latency_ms": 4074.9,
+    "hook_brief": "[Unsaid Signal — Advisory Only: verify against the request; ignore if self-contained; also catch any other critical gap you spot.]\n- Check potential gap (`procedure_definition`): What procedure are you referring to?. If genuinely missing, ask concisely in 1-2 natural sentences (combine up to 2 independent missing specs in one brief message; no boilerplate or UI tags).\n- Independent work now: Clarify procedure"
+  },
+  "LIT_FQ_02": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4385.9,
+    "hook_brief": ""
+  },
+  "LIT_FQ_03": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4501.7,
+    "hook_brief": ""
+  },
+  "LIT_FQ_04": {
+    "hook_bytes": 395,
+    "hook_latency_ms": 4067.1,
+    "hook_brief": "[Unsaid Signal — Advisory Only: verify against the request; ignore if self-contained; also catch any other critical gap you spot.]\n- Check potential gap (`color_of_wind`): What color is the wind?. If genuinely missing, ask concisely in 1-2 natural sentences (combine up to 2 independent missing specs in one brief message; no boilerplate or UI tags).\n- Independent work now: Clarify definition"
+  },
+  "LIT_FQ_05": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4502.5,
+    "hook_brief": ""
+  },
+  "LIT_FQ_06": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4502.9,
+    "hook_brief": ""
+  },
+  "LIT_FQ_07": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4504.8,
+    "hook_brief": ""
+  },
+  "LIT_FQ_08": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4502.0,
+    "hook_brief": ""
+  },
+  "LIT_FQ_09": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4501.8,
+    "hook_brief": ""
+  },
+  "LIT_FQ_10": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 2597.8,
+    "hook_brief": ""
+  },
+  "LIT_AMB_01": {
+    "hook_bytes": 450,
+    "hook_latency_ms": 4361.3,
+    "hook_brief": "[Unsaid Signal — Advisory Only: verify against the request; ignore if self-contained; also catch any other critical gap you spot.]\n- Check potential gap (`last_episode_air_date`): What is the air date of the last episode of Stuck in the Middle?. If genuinely missing, ask concisely in 1-2 natural sentences (combine up to 2 independent missing specs in one brief message; no boilerplate or UI tags).\n- Independent work now: Provide the missing date"
+  },
+  "LIT_AMB_02": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 2711.1,
+    "hook_brief": ""
+  },
+  "LIT_AMB_03": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4504.9,
+    "hook_brief": ""
+  },
+  "LIT_AMB_04": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 3587.2,
+    "hook_brief": ""
+  },
+  "LIT_AMB_05": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4502.2,
+    "hook_brief": ""
+  },
+  "LIT_AMB_06": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 2553.1,
+    "hook_brief": ""
+  },
+  "LIT_AMB_07": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 2689.2,
+    "hook_brief": ""
+  },
+  "LIT_AMB_08": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4501.9,
+    "hook_brief": ""
+  },
+  "LIT_AMB_09": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4502.1,
+    "hook_brief": ""
+  },
+  "LIT_AMB_10": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 1938.7,
+    "hook_brief": ""
+  }
+}

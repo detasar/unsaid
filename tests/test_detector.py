@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
 
 from eval.rubric import load_cases, score_detector_run
-from unsaid.detector import analyze_prompt, detect_tier0
+from unsaid.detector import _default_tier1_timeout, analyze_prompt, detect_tier0
 from unsaid.ledger import Ledger
 from unsaid.models import Settings
 
@@ -130,6 +131,22 @@ class TestDetector(unittest.TestCase):
         res = detect_tier0(puzzle)
         self.assertFalse(any(u.key == "external_dispatch" for u in res.uncertainties))
         self.assertFalse(any(d.action == "gate_action" for d in res.decisions))
+
+    def test_tier1_timeout_env_default_and_validation(self) -> None:
+        """Tier 1 timeout defaults to 12.0s, honors UNSAID_TIER1_TIMEOUT, and rejects invalid values."""
+        prev = os.environ.pop("UNSAID_TIER1_TIMEOUT", None)
+        try:
+            self.assertEqual(_default_tier1_timeout(), 12.0)
+            os.environ["UNSAID_TIER1_TIMEOUT"] = "18.5"
+            self.assertEqual(_default_tier1_timeout(), 18.5)
+            for bad in ("not-a-number", "nan", "inf", "-2", "120"):
+                os.environ["UNSAID_TIER1_TIMEOUT"] = bad
+                self.assertEqual(_default_tier1_timeout(), 12.0)
+        finally:
+            if prev is None:
+                os.environ.pop("UNSAID_TIER1_TIMEOUT", None)
+            else:
+                os.environ["UNSAID_TIER1_TIMEOUT"] = prev
 
 
 if __name__ == "__main__":

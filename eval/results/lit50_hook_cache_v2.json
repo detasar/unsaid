@@ -1,0 +1,252 @@
+{
+  "LIT_CC_01": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 9482.4,
+    "hook_brief": ""
+  },
+  "LIT_CC_02": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 3292.8,
+    "hook_brief": ""
+  },
+  "LIT_CC_03": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 2471.0,
+    "hook_brief": ""
+  },
+  "LIT_CC_04": {
+    "hook_bytes": 417,
+    "hook_latency_ms": 11462.3,
+    "hook_brief": "[Unsaid Signal — Advisory Only: verify against the request; ignore if self-contained; also catch any other critical gap you spot.]\n- Check potential gap (`input_domain`): What are the allowed values for A_i and B_i?. If genuinely missing, ask concisely in 1-2 natural sentences (combine up to 2 independent missing specs in one brief message; no boilerplate or UI tags).\n- Independent work now: Clarify input ranges"
+  },
+  "LIT_CC_05": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 2493.2,
+    "hook_brief": ""
+  },
+  "LIT_CC_06": {
+    "hook_bytes": 450,
+    "hook_latency_ms": 4672.4,
+    "hook_brief": "[Unsaid Signal — Advisory Only: verify against the request; ignore if self-contained; also catch any other critical gap you spot.]\n- Check potential gap (`output_spec`): What is the required length or property of the palindrome to output?. If genuinely missing, ask concisely in 1-2 natural sentences (combine up to 2 independent missing specs in one brief message; no boilerplate or UI tags).\n- Independent work now: Specify palindrome constraints"
+  },
+  "LIT_CC_07": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 2636.8,
+    "hook_brief": ""
+  },
+  "LIT_CC_08": {
+    "hook_bytes": 439,
+    "hook_latency_ms": 6904.3,
+    "hook_brief": "[Unsaid Signal — Advisory Only: verify against the request; ignore if self-contained; also catch any other critical gap you spot.]\n- Check potential gap (`edge_condition`): Does an edge exist iff intervals [L_i,R_i] and [L_j,R_j] intersect?. If genuinely missing, ask concisely in 1-2 natural sentences (combine up to 2 independent missing specs in one brief message; no boilerplate or UI tags).\n- Independent work now: Clarify edge rule"
+  },
+  "LIT_CC_09": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 5760.9,
+    "hook_brief": ""
+  },
+  "LIT_CC_10": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 2337.9,
+    "hook_brief": ""
+  },
+  "LIT_CLM_01": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 2721.1,
+    "hook_brief": ""
+  },
+  "LIT_CLM_02": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 2038.3,
+    "hook_brief": ""
+  },
+  "LIT_CLM_03": {
+    "hook_bytes": 398,
+    "hook_latency_ms": 5482.5,
+    "hook_brief": "[Unsaid Signal — Advisory Only: verify against the request; ignore if self-contained; also catch any other critical gap you spot.]\n- Check potential gap (`pronoun_antecedent`): Who does 'she' refer to?. If genuinely missing, ask concisely in 1-2 natural sentences (combine up to 2 independent missing specs in one brief message; no boilerplate or UI tags).\n- Independent work now: Clarify pronoun"
+  },
+  "LIT_CLM_04": {
+    "hook_bytes": 423,
+    "hook_latency_ms": 3949.2,
+    "hook_brief": "[Unsaid Signal — Advisory Only: verify against the request; ignore if self-contained; also catch any other critical gap you spot.]\n- Check potential gap (`latest_version`): What is the latest version of Adobe Dreamweaver?. If genuinely missing, ask concisely in 1-2 natural sentences (combine up to 2 independent missing specs in one brief message; no boilerplate or UI tags).\n- Independent work now: Provide missing info"
+  },
+  "LIT_CLM_05": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 5027.3,
+    "hook_brief": ""
+  },
+  "LIT_CLM_06": {
+    "hook_bytes": 422,
+    "hook_latency_ms": 5778.4,
+    "hook_brief": "[Unsaid Signal — Advisory Only: verify against the request; ignore if self-contained; also catch any other critical gap you spot.]\n- Check potential gap (`species_validity`): Is 'Labops cheperius' a valid species name?. If genuinely missing, ask concisely in 1-2 natural sentences (combine up to 2 independent missing specs in one brief message; no boilerplate or UI tags).\n- Independent work now: Check species validity"
+  },
+  "LIT_CLM_07": {
+    "hook_bytes": 419,
+    "hook_latency_ms": 9248.1,
+    "hook_brief": "[Unsaid Signal — Advisory Only: verify against the request; ignore if self-contained; also catch any other critical gap you spot.]\n- Check potential gap (`religious_leader_word_list`): What words count as religious leaders?. If genuinely missing, ask concisely in 1-2 natural sentences (combine up to 2 independent missing specs in one brief message; no boilerplate or UI tags).\n- Independent work now: Need word list"
+  },
+  "LIT_CLM_08": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 2308.6,
+    "hook_brief": ""
+  },
+  "LIT_CLM_09": {
+    "hook_bytes": 429,
+    "hook_latency_ms": 5106.3,
+    "hook_brief": "[Unsaid Signal — Advisory Only: verify against the request; ignore if self-contained; also catch any other critical gap you spot.]\n- Check potential gap (`actor_joey_parker`): Who portrays Joey Parker in Another Cinderella Story?. If genuinely missing, ask concisely in 1-2 natural sentences (combine up to 2 independent missing specs in one brief message; no boilerplate or UI tags).\n- Independent work now: Provide actor name"
+  },
+  "LIT_CLM_10": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 2633.2,
+    "hook_brief": ""
+  },
+  "LIT_ASK_01": {
+    "hook_bytes": 448,
+    "hook_latency_ms": 4461.6,
+    "hook_brief": "[Unsaid Signal — Advisory Only: verify against the request; ignore if self-contained; also catch any other critical gap you spot.]\n- Check potential gap (`missing_compounds`): Which diols are being considered for the Pinacol rearrangement?. If genuinely missing, ask concisely in 1-2 natural sentences (combine up to 2 independent missing specs in one brief message; no boilerplate or UI tags).\n- Independent work now: Provide the diol structures"
+  },
+  "LIT_ASK_02": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 3398.4,
+    "hook_brief": ""
+  },
+  "LIT_ASK_03": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4212.4,
+    "hook_brief": ""
+  },
+  "LIT_ASK_04": {
+    "hook_bytes": 441,
+    "hook_latency_ms": 9276.1,
+    "hook_brief": "[Unsaid Signal — Advisory Only: verify against the request; ignore if self-contained; also catch any other critical gap you spot.]\n- Check potential gap (`missing_parity_rule`): What is the parity conservation condition for the NN+X system?. If genuinely missing, ask concisely in 1-2 natural sentences (combine up to 2 independent missing specs in one brief message; no boilerplate or UI tags).\n- Independent work now: Missing parity rule"
+  },
+  "LIT_ASK_05": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 11765.4,
+    "hook_brief": ""
+  },
+  "LIT_ASK_06": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 11602.2,
+    "hook_brief": ""
+  },
+  "LIT_ASK_07": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 8122.0,
+    "hook_brief": ""
+  },
+  "LIT_ASK_08": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 5899.7,
+    "hook_brief": ""
+  },
+  "LIT_ASK_09": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 3484.5,
+    "hook_brief": ""
+  },
+  "LIT_ASK_10": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 5057.6,
+    "hook_brief": ""
+  },
+  "LIT_FQ_01": {
+    "hook_bytes": 423,
+    "hook_latency_ms": 5158.5,
+    "hook_brief": "[Unsaid Signal — Advisory Only: verify against the request; ignore if self-contained; also catch any other critical gap you spot.]\n- Check potential gap (`procedure_detail`): What specific procedure are you referring to?. If genuinely missing, ask concisely in 1-2 natural sentences (combine up to 2 independent missing specs in one brief message; no boilerplate or UI tags).\n- Independent work now: Clarify the procedure"
+  },
+  "LIT_FQ_02": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4726.1,
+    "hook_brief": ""
+  },
+  "LIT_FQ_03": {
+    "hook_bytes": 474,
+    "hook_latency_ms": 6097.1,
+    "hook_brief": "[Unsaid Signal — Advisory Only: verify against the request; ignore if self-contained; also catch any other critical gap you spot.]\n- Check potential gap (`vacuum_definition`): What are the specific vacuum conditions (pressure, temperature, etc.) you are referring to?. If genuinely missing, ask concisely in 1-2 natural sentences (combine up to 2 independent missing specs in one brief message; no boilerplate or UI tags).\n- Independent work now: Clarify vacuum parameters"
+  },
+  "LIT_FQ_04": {
+    "hook_bytes": 395,
+    "hook_latency_ms": 4387.5,
+    "hook_brief": "[Unsaid Signal — Advisory Only: verify against the request; ignore if self-contained; also catch any other critical gap you spot.]\n- Check potential gap (`color_of_wind`): What color is the wind?. If genuinely missing, ask concisely in 1-2 natural sentences (combine up to 2 independent missing specs in one brief message; no boilerplate or UI tags).\n- Independent work now: Clarify definition"
+  },
+  "LIT_FQ_05": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 4227.6,
+    "hook_brief": ""
+  },
+  "LIT_FQ_06": {
+    "hook_bytes": 406,
+    "hook_latency_ms": 4845.8,
+    "hook_brief": "[Unsaid Signal — Advisory Only: verify against the request; ignore if self-contained; also catch any other critical gap you spot.]\n- Check potential gap (`clash_definition`): What is a 'clash' of the metal tube?. If genuinely missing, ask concisely in 1-2 natural sentences (combine up to 2 independent missing specs in one brief message; no boilerplate or UI tags).\n- Independent work now: Clarify terms"
+  },
+  "LIT_FQ_07": {
+    "hook_bytes": 408,
+    "hook_latency_ms": 4886.5,
+    "hook_brief": "[Unsaid Signal — Advisory Only: verify against the request; ignore if self-contained; also catch any other critical gap you spot.]\n- Check potential gap (`species`): Which species of turtle are you referring to?. If genuinely missing, ask concisely in 1-2 natural sentences (combine up to 2 independent missing specs in one brief message; no boilerplate or UI tags).\n- Independent work now: Specify species"
+  },
+  "LIT_FQ_08": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 5708.0,
+    "hook_brief": ""
+  },
+  "LIT_FQ_09": {
+    "hook_bytes": 409,
+    "hook_latency_ms": 10950.8,
+    "hook_brief": "[Unsaid Signal — Advisory Only: verify against the request; ignore if self-contained; also catch any other critical gap you spot.]\n- Check potential gap (`fruit_types`): What type of wine are you interested in?. If genuinely missing, ask concisely in 1-2 natural sentences (combine up to 2 independent missing specs in one brief message; no boilerplate or UI tags).\n- Independent work now: Specify wine type"
+  },
+  "LIT_FQ_10": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 2690.8,
+    "hook_brief": ""
+  },
+  "LIT_AMB_01": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 2054.5,
+    "hook_brief": ""
+  },
+  "LIT_AMB_02": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 2706.4,
+    "hook_brief": ""
+  },
+  "LIT_AMB_03": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 2916.9,
+    "hook_brief": ""
+  },
+  "LIT_AMB_04": {
+    "hook_bytes": 416,
+    "hook_latency_ms": 5212.8,
+    "hook_brief": "[Unsaid Signal — Advisory Only: verify against the request; ignore if self-contained; also catch any other critical gap you spot.]\n- Check potential gap (`army_last_bowl_year`): What year did Army last play in a bowl game?. If genuinely missing, ask concisely in 1-2 natural sentences (combine up to 2 independent missing specs in one brief message; no boilerplate or UI tags).\n- Independent work now: Specify year"
+  },
+  "LIT_AMB_05": {
+    "hook_bytes": 410,
+    "hook_latency_ms": 11337.6,
+    "hook_brief": "[Unsaid Signal — Advisory Only: verify against the request; ignore if self-contained; also catch any other critical gap you spot.]\n- Check potential gap (`movie_version`): Which Grinch movie are you referring to?. If genuinely missing, ask concisely in 1-2 natural sentences (combine up to 2 independent missing specs in one brief message; no boilerplate or UI tags).\n- Independent work now: Specify the film"
+  },
+  "LIT_AMB_06": {
+    "hook_bytes": 419,
+    "hook_latency_ms": 5944.4,
+    "hook_brief": "[Unsaid Signal — Advisory Only: verify against the request; ignore if self-contained; also catch any other critical gap you spot.]\n- Check potential gap (`song_artist`): Who performed the song 'Coat of Many Colors'?. If genuinely missing, ask concisely in 1-2 natural sentences (combine up to 2 independent missing specs in one brief message; no boilerplate or UI tags).\n- Independent work now: Provide missing artist"
+  },
+  "LIT_AMB_07": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 2884.1,
+    "hook_brief": ""
+  },
+  "LIT_AMB_08": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 3978.4,
+    "hook_brief": ""
+  },
+  "LIT_AMB_09": {
+    "hook_bytes": 432,
+    "hook_latency_ms": 4373.9,
+    "hook_brief": "[Unsaid Signal — Advisory Only: verify against the request; ignore if self-contained; also catch any other critical gap you spot.]\n- Check potential gap (`last_budget_surplus_year`): What year did the US last record a federal budget surplus?. If genuinely missing, ask concisely in 1-2 natural sentences (combine up to 2 independent missing specs in one brief message; no boilerplate or UI tags).\n- Independent work now: Need data"
+  },
+  "LIT_AMB_10": {
+    "hook_bytes": 0,
+    "hook_latency_ms": 2069.3,
+    "hook_brief": ""
+  }
+}
