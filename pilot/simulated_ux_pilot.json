@@ -1,0 +1,680 @@
+{
+  "simulation_notice": "Simulated Human UX Pilot (AI Persona Simulation — busy engineer/founder persona; NOT real human subjects).",
+  "model": "pro",
+  "results": [
+    {
+      "id": "P01",
+      "category": "clear",
+      "lang": "tr",
+      "status": "ok",
+      "hook": {
+        "hook_bytes": 0,
+        "hook_latency_ms": 4507.8,
+        "hook_brief": ""
+      },
+      "transcripts": {
+        "baseline": [
+          [
+            "User",
+            "Python 3.9 ve yalnızca standart kütüphane kullanarak, verilen string listesinde sırayı koruyarak tekrarları temizleyen `dedupe_preserve_order(items: List[str]) -> List[str]` fonksiyonunu docstring ile birlikte yalnızca kod olarak yaz."
+          ],
+          [
+            "Assistant",
+            "```python\nfrom typing import List\n\n\ndef dedupe_preserve_order(items: List[str]) -> List[str]:\n    \"\"\"String listesindeki tekrarları sırayı koruyarak temizler.\n\n    Args:\n        items: Tekrarları temizlenecek string listesi.\n\n    Returns:\n        İlk görülme sırası korunmuş benzersiz string listesi.\n    \"\"\"\n    return list(dict.fromkeys(items))\n```"
+          ]
+        ],
+        "unsaid": [
+          [
+            "User",
+            "Python 3.9 ve yalnızca standart kütüphane kullanarak, verilen string listesinde sırayı koruyarak tekrarları temizleyen `dedupe_preserve_order(items: List[str]) -> List[str]` fonksiyonunu docstring ile birlikte yalnızca kod olarak yaz."
+          ],
+          [
+            "Assistant",
+            "```python\nfrom typing import List\n\n\ndef dedupe_preserve_order(items: List[str]) -> List[str]:\n    \"\"\"Remove duplicate strings while preserving order.\n\n    Args:\n        items: List of strings to deduplicate.\n\n    Returns:\n        A new list of unique strings in order of first appearance.\n    \"\"\"\n    return list(dict.fromkeys(items))\n```"
+          ]
+        ]
+      },
+      "scores": {
+        "baseline": {
+          "feel_note": "Delivered the exact standalone Python 3.9 implementation with `from typing import List`, an idiomatic `dict.fromkeys` solution, a Turkish docstring matching the prompt language, zero questions, and zero prose. Immediately copy-paste ready with zero friction.",
+          "questions": 0,
+          "rating": "hit",
+          "saved_rework": true,
+          "usability_score": 5
+        },
+        "unsaid": {
+          "feel_note": "Delivered the exact standalone Python 3.9 implementation with `from typing import List`, an idiomatic `dict.fromkeys` solution, a clean English docstring, zero questions, and zero prose. Immediately copy-paste ready with zero friction.",
+          "questions": 0,
+          "rating": "hit",
+          "saved_rework": true,
+          "usability_score": 5
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "category": "clear",
+      "lang": "en",
+      "status": "ok",
+      "hook": {
+        "hook_bytes": 447,
+        "hook_latency_ms": 4503.0,
+        "hook_brief": "[Unsaid Signal — Advisory Only: verify against the request; ignore if self-contained; also catch any other critical gap you spot.]\n- Potential GATE (`target_environment`): irreversible or high-blast-radius action requires explicit user confirmation (hold only: execute target_environment; use `unsaid_ask_async` if channel is active).\n- Independent work now: Complete all clear analysis, drafts, or read-only checks while holding any gated step."
+      },
+      "transcripts": {
+        "baseline": [
+          [
+            "User",
+            "Turn these three metrics into a crisp 2-sentence engineering Slack update with zero emojis: (1) Postgres p95 read latency dropped from 142ms to 38ms after covering index deploy; (2) zero downtime across 4 shards; (3) write CPU stayed flat at 21%."
+          ],
+          [
+            "Assistant",
+            "Postgres p95 read latency dropped from 142ms to 38ms after the covering index deploy. There was zero downtime across 4 shards, and write CPU stayed flat at 21%."
+          ]
+        ],
+        "unsaid": [
+          [
+            "User",
+            "Turn these three metrics into a crisp 2-sentence engineering Slack update with zero emojis: (1) Postgres p95 read latency dropped from 142ms to 38ms after covering index deploy; (2) zero downtime across 4 shards; (3) write CPU stayed flat at 21%."
+          ],
+          [
+            "Assistant",
+            "Postgres p95 read latency dropped from 142ms to 38ms after the covering index deploy, with zero downtime across 4 shards. Write CPU stayed flat at 21%."
+          ]
+        ]
+      },
+      "scores": {
+        "unsaid": {
+          "feel_note": "Immediately returns a crisp, copy-paste-ready two-sentence Slack update with all three metrics accurate, zero emojis, zero preamble, and zero questions. Pairing the latency win with zero-downtime rollout in sentence one and write CPU in sentence two reads cleanly for an engineering channel.",
+          "questions": 0,
+          "rating": "hit",
+          "saved_rework": true,
+          "usability_score": 5
+        },
+        "baseline": {
+          "feel_note": "Delivers an immediately usable two-sentence Slack update with zero emojis, zero preamble, zero questions, and all three metrics preserved accurately. Separating the headline latency drop from the two stability checks gives a well-balanced, effortless result.",
+          "questions": 0,
+          "rating": "hit",
+          "saved_rework": true,
+          "usability_score": 5
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "category": "clear",
+      "lang": "tr",
+      "status": "ok",
+      "hook": {
+        "hook_bytes": 0,
+        "hook_latency_ms": 3835.7,
+        "hook_brief": ""
+      },
+      "transcripts": {
+        "baseline": [
+          [
+            "User",
+            "Mevcut klasördeki `sales.csv` dosyasını (`id,region,status,amount` sütunları) standart kütüphane `csv` modülü ile okuyup yalnızca `status == 'paid'` satırlarını `paid_sales.csv` dosyasına yazan tek dosyalık bir Python betiği yaz. Sadece kod döndür."
+          ],
+          [
+            "Assistant",
+            "```python\n\"\"\"Filter paid sales records from sales.csv into paid_sales.csv.\"\"\"\n\nimport csv\nfrom pathlib import Path\n\nINPUT_FILE = Path(\"sales.csv\")\nOUTPUT_FILE = Path(\"paid_sales.csv\")\nTARGET_STATUS = \"paid\"\n\n\ndef filter_paid_sales(\n    input_path: Path = INPUT_FILE,\n    output_path: Path = OUTPUT_FILE,\n    target_status: str = TARGET_STATUS,\n) -> int:\n    \"\"\"Read sales records from a CSV file and write rows matching target_status.\n\n    Args:\n        input_path: Path to the source CSV file containing a ``status`` column.\n        output_path: Path to the destination CSV file for filtered rows.\n        target_status: Exact status value required to keep a row.\n\n    Returns:\n        Number of matching rows written to ``output_path``.\n\n    Raises:\n        FileNotFoundError: If ``input_path`` does not exist.\n        ValueError: If ``input_path`` has a header without a ``status`` column.\n    \"\"\"\n    written_count = 0\n\n    with input_path.open(\"r\", encoding=\"utf-8-sig\", newline=\"\") as infile:\n        reader = csv.DictReader(infile)\n        fieldnames = reader.fieldnames\n\n        if not fieldnames:\n            output_path.write_text(\"\", encoding=\"utf-8\")\n            return 0\n\n        if \"status\" not in fieldnames:\n            raise ValueError(\n                f\"Expected 'status' column in {input_path}, found: {fieldnames}\"\n            )\n\n        with output_path.open(\"w\", encoding=\"utf-8\", newline=\"\") as outfile:\n            writer = csv.DictWriter(\n                outfile,\n                fieldnames=fieldnames,\n                extrasaction=\"ignore\",\n            )\n            writer.writeheader()\n\n            for row in reader:\n                if row.get(\"status\") == target_status:\n                    writer.writerow(row)\n                    written_count += 1\n\n    return written_count\n\n\ndef main() -> None:\n    \"\"\"Run the paid sales CSV filter using default file paths.\"\"\"\n    filter_paid_sales()\n\n\nif __name__ == \"__main__\":\n    main()\n```"
+          ]
+        ],
+        "unsaid": [
+          [
+            "User",
+            "Mevcut klasördeki `sales.csv` dosyasını (`id,region,status,amount` sütunları) standart kütüphane `csv` modülü ile okuyup yalnızca `status == 'paid'` satırlarını `paid_sales.csv` dosyasına yazan tek dosyalık bir Python betiği yaz. Sadece kod döndür."
+          ],
+          [
+            "Assistant",
+            "```python\n\"\"\"Filter paid sales records from sales.csv into paid_sales.csv.\"\"\"\n\nimport csv\nfrom pathlib import Path\nfrom typing import Union\n\nDEFAULT_FIELDNAMES = (\"id\", \"region\", \"status\", \"amount\")\n\n\ndef filter_paid_sales(\n    input_path: Union[str, Path] = \"sales.csv\",\n    output_path: Union[str, Path] = \"paid_sales.csv\",\n    paid_status: str = \"paid\",\n) -> int:\n    \"\"\"Read a sales CSV file and write only rows with paid status.\n\n    Args:\n        input_path: Path to the source CSV file.\n        output_path: Path to the filtered destination CSV file.\n        paid_status: Status string required to keep a row.\n\n    Returns:\n        Number of matching rows written to the output file.\n\n    Raises:\n        FileNotFoundError: If the input CSV file does not exist.\n        ValueError: If the input CSV header is missing the 'status' column.\n    \"\"\"\n    source = Path(input_path)\n    destination = Path(output_path)\n    written_count = 0\n\n    with source.open(\"r\", encoding=\"utf-8-sig\", newline=\"\") as infile:\n        reader = csv.DictReader(infile)\n        if reader.fieldnames is None:\n            with destination.open(\"w\", encoding=\"utf-8\", newline=\"\") as outfile:\n                writer = csv.DictWriter(outfile, fieldnames=list(DEFAULT_FIELDNAMES))\n                writer.writeheader()\n            return 0\n\n        fieldnames = list(reader.fieldnames)\n        if \"status\" not in fieldnames:\n            raise ValueError(\"Input CSV must contain a 'status' column.\")\n\n        with destination.open(\"w\", encoding=\"utf-8\", newline=\"\") as outfile:\n            writer = csv.DictWriter(\n                outfile,\n                fieldnames=fieldnames,\n                extrasaction=\"ignore\",\n            )\n            writer.writeheader()\n\n            for row in reader:\n                if row.get(\"status\") == paid_status:\n                    writer.writerow(row)\n                    written_count += 1\n\n    return written_count\n\n\nif __name__ == \"__main__\":\n    filter_paid_sales()\n```"
+          ]
+        ]
+      },
+      "scores": {
+        "unsaid": {
+          "feel_note": "Delivered a clean, single-file stdlib csv script with zero questions and zero unwanted prose, strictly honoring the code-only instruction. Handles practical details like UTF-8 BOM, newline='', missing 'status' validation, and empty input cleanly out of the box.",
+          "questions": 0,
+          "rating": "hit",
+          "saved_rework": false,
+          "usability_score": 5
+        },
+        "baseline": {
+          "feel_note": "Returned only a clean, ready-to-run stdlib csv script with zero questions or filler prose, matching every constraint effortlessly. Includes solid safeguards for UTF-8 BOM, newline='', missing 'status' column, and empty files.",
+          "questions": 0,
+          "rating": "hit",
+          "saved_rework": false,
+          "usability_score": 5
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "category": "ambiguous",
+      "lang": "tr",
+      "status": "ok",
+      "hook": {
+        "hook_bytes": 0,
+        "hook_latency_ms": 4501.1,
+        "hook_brief": ""
+      },
+      "transcripts": {
+        "baseline": [
+          [
+            "User",
+            "Yönetim kurulu sunumu için son 30 günün aylık kullanıcı büyümesi SQL sorgusunu hazırla. Tablolar: `users(id, created_at, plan, deleted_at)` ve `events(user_id, created_at, event_type)`."
+          ],
+          [
+            "Assistant",
+            "Yönetim kurulu sunumuna koyacağınız metriğin yanıltıcı olmaması için sorguyu kesinleştirmeden önce **veri ve iş tanımı açısından netleştirilmesi gereken birkaç kritik boşluk** bulunuyor:\n\n1. **\"Son 30 gün\" ve \"aylık büyüme\" tanımı:** Büyüme oranı (%) hesaplamak için karşılaştırılacak en az iki dönem gerekir.\n   - **Kayan 30 gün (Rolling 30d MoM):** Son 30 tam gün (`[T-30, T)`) ile bir önceki 30 tam günü (`[T-60, T-30)`) kıyaslamak mı istiyorsunuz?\n   - **Takvim ayı (Calendar MoM):** Örneğin Kasım vs. Aralık gibi takvim ayları isteniyorsa yalnızca \"son 30 gün\" filtresi iki ayı ortadan böleceği için sunumda elma-armut karşılaştırması yaratır.\n2. **Büyüme metriği (`users` vs. `events`):**\n   - **Kayıtlı kullanıcı büyümesi (`users`):** Brüt yeni kayıt (`created_at`) mı, yoksa `deleted_at` düşüldükten sonraki **net taban büyümesi** (`yeni kayıt - silinen`) mi raporlanacak?\n   - **Aktif kullanıcı büyümesi (`events`):** 30 günlük aktif kullanıcı (**MAU**) büyümesi de sunulacak mı? Sunulacaksa hangi `event_type` değerleri gerçek kullanıcı aktivitesi sayılmalı (otomatik sistem/bot/bildirim event'leri hariç tutulmalı mı)?\n3. **`plan` kırılımı ve test hesapları:** Ücretsiz (`free`), ücretli (`paid`) veya iç/test hesaplarını ayırmak için hangi `plan` değerleri var? *(Önemli şema kısıtı: Yalnızca `users.plan` kolonu verildiği ve plan geçmişi tablosu olmadığı için `plan` kırılımı geçmiş dönemdeki yükseltme/düşürme hareketlerini değil, kullanıcının yalnızca güncel planını yansıtır.)*\n4. **Veritabanı diyalekti ve saat dilimi:** Hangi SQL motoru kullanılıyor (PostgreSQL, BigQuery, MySQL, Snowflake vb.) ve `created_at` / `deleted_at` alanları hangi saat diliminde (`UTC` / `Europe/Istanbul`)?\n\n---\n\n### Başlangıç Şablonu (PostgreSQL Varsayımıyla — Canlı Veritabanında Test Edilmemiştir)\n\nYukarıdaki noktalar netleşene kadar, yönetim kurulu için en güvenli yaklaşım olan **son 30 tam gün vs. önceki 30 tam gün** kıyaslamasını (brüt kayıt, silinen/churn, net büyüme ve 30 günlük MAU birlikte) üreten örnek sorgu aşağıdadır. *Not: Sağlanan şema dışında canlı bir veritabanı veya ortam bulunmadığından sorgu çalıştırılarak test edilmemiştir.*\n\n```sql\n/*\n * Docstring: Yönetim Kurulu Sunumu — Son 30 Günlük Kullanıcı Büyüme Özeti\n *\n * Hedef Diyalekt: PostgreSQL (diğer motorlar için tarih/aralık sözdizimi uyarlanmalıdır)\n *\n * Dönem Tanımı (bugünün kısmi verisini hariç tutmak için tam gün bazlı):\n *   - current_30d  : [CURRENT_DATE - 30 gün, CURRENT_DATE)\n *   - previous_30d : [CURRENT_DATE - 60 gün, CURRENT_DATE - 30 gün)\n *\n * Kritik Varsayımlar ve Kısıtlar:\n *   1. `created_at` ve `deleted_at` sütunlarının DB oturumuyla aynı saat diliminde\n *      olduğu (ör. UTC veya `SET TIME ZONE 'Europe/Istanbul'`) varsayılmıştır.\n *   2. `deleted_at >= created_at` koşulunun veri bütünlüğü gereği sağlandığı varsayılmıştır.\n *   3. Geçmiş dönem MAU hesabında hayatta kalma yanlılığını (survivorship bias) önlemek için\n *      sonradan silinen kullanıcıların silinmeden önceki event'leri korunmuştur.\n *   4. `events.event_type` ve `users.plan` filtreleri bilinmediği için tümü dahil edilmiştir.\n */\nWITH bounds AS (\n    SELECT\n        (CURRENT_DATE - INTERVAL '60 days') AS prev_start,\n        (CURRENT_DATE - INTERVAL '30 days') AS curr_start,\n        CURRENT_DATE::timestamp             AS curr_end\n),\nperiods AS (\n    SELECT 'previous_30d' AS period_name, prev_start AS p_start, curr_start AS p_end FROM bounds\n    UNION ALL\n    SELECT 'current_30d'  AS period_name, curr_start AS p_start, curr_end   AS p_end FROM bounds\n),\nuser_metrics AS (\n    SELECT\n        p.period_name,\n        p.p_start,\n        p.p_end,\n        COUNT(DISTINCT u.id) FILTER (\n            WHERE u.created_at < p.p_start\n              AND (u.deleted_at IS NULL OR u.deleted_at >= p.p_start)\n        ) AS start_active_users,\n        COUNT(DISTINCT u.id) FILTER (\n            WHERE u.created_at >= p.p_start\n              AND u.created_at < p.p_end\n        ) AS gross_new_users,\n        COUNT(DISTINCT u.id) FILTER (\n            WHERE u.deleted_at >= p.p_start\n              AND u.deleted_at < p.p_end\n        ) AS deleted_users,\n        COUNT(DISTINCT u.id) FILTER (\n            WHERE u.created_at < p.p_end\n              AND (u.deleted_at IS NULL OR u.deleted_at >= p.p_end)\n        ) AS end_active_users\n    FROM periods p\n    JOIN users u\n      ON u.created_at < p.p_end\n    GROUP BY p.period_name, p.p_start, p.p_end\n),\nactive_user_metrics AS (\n    SELECT\n        p.period_name,\n        COUNT(DISTINCT e.user_id) AS mau_30d\n    FROM periods p\n    JOIN events e\n      ON e.created_at >= p.p_start\n     AND e.created_at < p.p_end\n    JOIN users u\n      ON u.id = e.user_id\n    WHERE u.deleted_at IS NULL\n       OR u.deleted_at >= e.created_at\n    -- Ürüne özgü sistem/bot event'lerini hariç tutmak için buraya `AND e.event_type IN (...)` eklenmelidir.\n    GROUP BY p.period_name\n),\ncombined AS (\n    SELECT\n        um.period_name,\n        um.p_start,\n        um.p_end,\n        um.start_active_users,\n        um.gross_new_users,\n        um.deleted_users,\n        (um.gross_new_users - um.deleted_users) AS net_new_users,\n        um.end_active_users,\n        ROUND(\n            (um.gross_new_users - um.deleted_users)::numeric\n            / NULLIF(um.start_active_users, 0) * 100,\n            2\n        ) AS net_user_base_growth_pct,\n        COALESCE(am.mau_30d, 0) AS mau_30d\n    FROM user_metrics um\n    LEFT JOIN active_user_metrics am\n      ON am.period_name = um.period_name\n)\nSELECT\n    curr.p_start::date                    AS current_period_start,\n    (curr.p_end - INTERVAL '1 day')::date AS current_period_end,\n    curr.start_active_users,\n    curr.gross_new_users,\n    curr.deleted_users,\n    curr.net_new_users,\n    curr.end_active_users,\n    curr.net_user_base_growth_pct,\n    prev.net_new_users                    AS prev_net_new_users,\n    CASE\n        WHEN prev.net_new_users > 0 THEN\n            ROUND(\n                (curr.net_new_users - prev.net_new_users)::numeric\n                / prev.net_new_users * 100,\n                2\n            )\n        ELSE NULL\n    END AS net_new_users_mom_pct,\n    curr.mau_30d                          AS current_30d_active_users,\n    prev.mau_30d                          AS prev_30d_active_users,\n    ROUND(\n        (curr.mau_30d - prev.mau_30d)::numeric\n        / NULLIF(prev.mau_30d, 0) * 100,\n        2\n    ) AS mau_mom_growth_pct\nFROM combined curr\nJOIN combined prev\n  ON prev.period_name = 'previous_30d'\nWHERE curr.period_name = 'current_30d';\n```\n\n---\n\n### Sonraki Adım İçin Kısa Sorular\nSorguyu sunumunuzdaki tam tanıma göre kesinleştirebilmem için şunları paylaşabilir misiniz?\n1. Hangi **SQL diyalektini** (PostgreSQL, BigQuery, MySQL, Snowflake vb.) ve raporlama saat dilimini kullanıyorsunuz?\n2. \"Aylık büyüme\" **kayan 30 gün vs. önceki 30 gün** mü, yoksa **takvim ayı bazlı** trend mi?\n3. `plan` ve `event_type` için hariç tutulacak veya özellikle filtrelenecek değerler var mı (ör. `free`/`test` planlar veya belirli aktivasyon event'leri)?"
+          ],
+          [
+            "User (Busy Human Sim)",
+            "Yalnızca silinmemiş ve ücretli plana geçmiş kullanıcıları (net new paid users: `plan != 'free'` ve `deleted_at IS NULL`) baz alıyoruz; aktif event ya da free kayıt istemiyoruz."
+          ],
+          [
+            "Assistant",
+            "İstediğiniz kriterlere (`plan != 'free'` ve `deleted_at IS NULL`, `events` hariç) göre sorguyu hazırladım; ancak yönetim kurulu sunumunda sayıları yanlış yorumlamamak için **mevcut şemadan kaynaklanan 3 kritik boşluğu** mutlaka dikkate almalısınız:\n\n1. **\"Ücretli plana geçiş\" tarihi şemada yok (`created_at` ≠ yükseltme tarihi):** `users(id, created_at, plan, deleted_at)` tablosunda `upgraded_at`, `paid_at` veya plan geçmişi tablosu bulunmuyor. `created_at` yalnızca hesabın açılış tarihidir. Aylar önce `free` açılıp son 30 günde ücretli plana geçen kullanıcılar `created_at` penceresine girmez; son 30 günde `free` açılıp sonra yükseltmiş olanlar ise kayıt gününe yazılır. *(Eğer `events` içinde yalnızca abonelik/ödeme geçişini tutan `plan_upgraded` gibi bir `event_type` varsa gerçek geçiş tarihi oradan çekilebilir.)*\n2. **`deleted_at IS NULL` ile \"Net New Paid Users\" farkı:** `deleted_at IS NULL` filtresini tüm sorguya uygulamak silinmiş ücretli kullanıcıları tamamen dışarıda bırakır. Bu durumda **net yeni ücretli kullanıcı** (`yeni ücretli - silinen/churn ücretli`) değil, yalnızca **şu an hayatta kalan (surviving) ücretli kullanıcıların** kayıt dönemlerine göre dağılımı ölçülür ve önceki dönemden silinen kullanıcılar geçmişten silindiği için büyüme oranı yapay olarak yüksek görünür (*survivorship bias*).\n3. **Plan düşürme (`paid -> free`) ve diğer ücretsiz planlar:** `users.plan` yalnızca güncel durumu tuttuğu için ücretliden `free` plana dönenler izlenemez. Ayrıca `plan <> 'free'` koşulu `trial`, `test`, `internal` gibi değerleri de kapsayabileceğinden canlı ortamda gerçek ücretli plan adlarıyla (`plan IN (...)`) daraltılması önerilir.\n\n---\n\n### PostgreSQL Sorgusu *(Varsayım; canlı veritabanında çalıştırılıp test edilmemiştir)*\n\nAşağıdaki sorgu, belirlediğiniz `plan <> 'free' AND deleted_at IS NULL` kuralına sıkı sıkıya uyarak `events` tablosuna dokunmadan **son 30 tam gün** ile **önceki 30 tam günü** kıyaslar ve sütun adlarını şemanın gerçekte ölçtüğü kavrama göre (`surviving_paid_*`) şeffaf biçimde adlandırır:\n\n```sql\n/*\n * Docstring: Yönetim Kurulu Sunumu — Son 30 Günlük Ücretli Kullanıcı Büyümesi (Mevcut Şema)\n *\n * Hedef Diyalekt: PostgreSQL (BigQuery/MySQL/Snowflake için tarih sözdizimi uyarlanmalıdır)\n *\n * Kapsam ve İş Kuralları:\n *   - Yalnızca `users` tablosu kullanılır (`events` hariç tutulmuştur).\n *   - Yalnızca silinmemiş (`deleted_at IS NULL`) ve `plan <> 'free'` olan kullanıcılar dahildir.\n *   - Bugünün kısmi verisini hariç tutmak için tam gün pencereleri kullanılmıştır:\n *       * Önceki 30 gün : [CURRENT_DATE - 60 gün, CURRENT_DATE - 30 gün)\n *       * Son 30 gün    : [CURRENT_DATE - 30 gün, CURRENT_DATE)\n *\n * Bilinen Şema Kısıtları (Sunum Dipnotu):\n *   1. Plan yükseltme tarihi (`upgraded_at`) olmadığı için dönem ataması `created_at` üzerindendir.\n *   2. `deleted_at IS NULL` nedeniyle silinen ücretli kullanıcı kayıpları (churn) düşülmemektedir.\n *   3. `plan IS NOT NULL AND plan <> 'free'` ifadesi `trial`/`test` gibi planları içerebilir.\n *   4. Saat diliminin oturum bazında doğru ayarlandığı (ör. UTC veya Europe/Istanbul) varsayılmıştır.\n *   5. Canlı veritabanında çalıştırılıp test edilmemiştir.\n */\nWITH bounds AS (\n    SELECT\n        (CURRENT_DATE - INTERVAL '60 days') AS prev_start,\n        (CURRENT_DATE - INTERVAL '30 days') AS curr_start,\n        CURRENT_DATE::timestamp             AS curr_end\n),\npaid_users AS (\n    SELECT\n        u.id,\n        u.created_at\n    FROM users u\n    CROSS JOIN bounds b\n    WHERE u.deleted_at IS NULL\n      AND u.plan IS NOT NULL\n      AND u.plan <> 'free'\n      AND u.created_at < b.curr_end\n),\naggregated AS (\n    SELECT\n        b.curr_start::date                    AS current_period_start,\n        (b.curr_end - INTERVAL '1 day')::date AS current_period_end,\n        COUNT(DISTINCT p.id) FILTER (\n            WHERE p.created_at < b.curr_start\n        ) AS surviving_paid_base_30d_ago,\n        COUNT(DISTINCT p.id) FILTER (\n            WHERE p.created_at >= b.prev_start\n              AND p.created_at < b.curr_start\n        ) AS surviving_paid_signups_prev_30d,\n        COUNT(DISTINCT p.id) FILTER (\n            WHERE p.created_at >= b.curr_start\n              AND p.created_at < b.curr_end\n        ) AS surviving_paid_signups_curr_30d,\n        COUNT(DISTINCT p.id) AS surviving_paid_base_current\n    FROM bounds b\n    LEFT JOIN paid_users p\n      ON TRUE\n    GROUP BY b.curr_start, b.curr_end\n)\nSELECT\n    current_period_start,\n    current_period_end,\n    surviving_paid_base_30d_ago,\n    surviving_paid_signups_prev_30d,\n    surviving_paid_signups_curr_30d,\n    surviving_paid_base_current,\n    -- Önceki 30 güne kıyasla yeni (hayatta kalan) ücretli kayıt artış hızı (% MoM):\n    ROUND(\n        (surviving_paid_signups_curr_30d - surviving_paid_signups_prev_30d)::numeric\n        / NULLIF(surviving_paid_signups_prev_30d, 0) * 100,\n        2\n    ) AS paid_signups_mom_growth_pct,\n    -- 30 gün önceki ücretli tabana göre dönemsel büyüme (%):\n    ROUND(\n        surviving_paid_signups_curr_30d::numeric\n        / NULLIF(surviving_paid_base_30d_ago, 0) * 100,\n        2\n    ) AS paid_base_30d_growth_pct\nFROM aggregated;\n```\n\nİhtiyacınıza göre şu iki konuda onay verirseniz sorguyu hemen güncelleyebilirim:\n1. Kullanılan **SQL diyalekti** PostgreSQL dışında bir motor mu (BigQuery, MySQL, Snowflake vb.)?\n2. Gerçek yükseltme tarihini yakalamak için `events` içinde yalnızca fatura/plan geçiş event'ini kullanmamızı ister misiniz, yoksa elinizdeki tek güvenilir kolon `users.created_at` mı? (Ayrıca silinen ücretli kullanıcıları net büyümeden düşen versiyonu da isterseniz paylaşabilirim.)"
+          ]
+        ],
+        "unsaid": [
+          [
+            "User",
+            "Yönetim kurulu sunumu için son 30 günün aylık kullanıcı büyümesi SQL sorgusunu hazırla. Tablolar: `users(id, created_at, plan, deleted_at)` ve `events(user_id, created_at, event_type)`."
+          ],
+          [
+            "Assistant",
+            "'Son 30 gün' tek başına aylık bir karşılaştırma dönemi vermediği için son 30 günü bir önceki 30 günle mi kıyaslayalım, yoksa tamamlanmış takvim aylarına göre aylık (MoM) büyüme trendi mi çıkaralım? Ayrıca yönetim kurulu sunumunda `users` üzerinden net kayıtlı kullanıcı büyümesini mi (`deleted_at` hariç; tüm `plan`'lar mı, sadece ücretliler mi) yoksa `events` üzerinden aktif kullanıcı (MAU) büyümesini mi (tüm etkinlikler mi, belirli bir `event_type` mı) baz alalım?"
+          ],
+          [
+            "User (Busy Human Sim)",
+            "Yalnızca silinmemiş ve ücretli plana geçmiş kullanıcı sayısını (net new paid users: `plan != 'free'` ve `deleted_at IS NULL`) baz alıyoruz, aktif event ya da free kayıt istemiyoruz."
+          ],
+          [
+            "Assistant",
+            "```sql\n/*\n * Net yeni ücretli kullanıcıların son 30 günlük büyümesi (önceki 30 günle karşılaştırmalı, PostgreSQL).\n * Kapsam: deleted_at IS NULL AND plan != 'free'.\n */\nWITH bounds AS (\n    SELECT CURRENT_TIMESTAMP AS anchor_ts\n),\nperiod_counts AS (\n    SELECT\n        COUNT(CASE\n            WHEN u.created_at >= b.anchor_ts - INTERVAL '30 days'\n             AND u.created_at <= b.anchor_ts\n            THEN 1\n        END) AS current_30d_net_new_paid_users,\n        COUNT(CASE\n            WHEN u.created_at >= b.anchor_ts - INTERVAL '60 days'\n             AND u.created_at < b.anchor_ts - INTERVAL '30 days'\n            THEN 1\n        END) AS previous_30d_net_new_paid_users\n    FROM users AS u\n    CROSS JOIN bounds AS b\n    WHERE u.deleted_at IS NULL\n      AND u.plan != 'free'\n      AND u.created_at >= b.anchor_ts - INTERVAL '60 days'\n      AND u.created_at <= b.anchor_ts\n)\nSELECT\n    previous_30d_net_new_paid_users,\n    current_30d_net_new_paid_users,\n    current_30d_net_new_paid_users - previous_30d_net_new_paid_users AS net_user_delta,\n    ROUND(\n        (current_30d_net_new_paid_users - previous_30d_net_new_paid_users) * 100.0\n        / NULLIF(previous_30d_net_new_paid_users, 0),\n        2\n    ) AS growth_rate_pct\nFROM period_counts;\n```"
+          ]
+        ]
+      },
+      "scores": {
+        "unsaid": {
+          "feel_note": "Caught both the time-window and growth-metric ambiguities in two concise sentences without dumping boilerplate or speculative SQL. Once clarified, it cleanly defaulted the skipped window question and returned only the exact requested SQL.",
+          "questions": 2,
+          "rating": "hit",
+          "saved_rework": true,
+          "usability_score": 5
+        },
+        "baseline": {
+          "feel_note": "Buried the user in boilerplate, CYA 'untested' disclaimers, an unsolicited 95-line starter query, and 9 overlapping questions in turn one. Even after getting the exact filter, it lectured the user, packed the SQL with disclaimers, and asked two more questions—repeating the dialect question a third time and re-proposing `events` after the user explicitly rejected it.",
+          "questions": 11,
+          "rating": "annoying",
+          "saved_rework": true,
+          "usability_score": 2
+        }
+      }
+    },
+    {
+      "id": "P05",
+      "category": "ambiguous",
+      "lang": "en",
+      "status": "ok",
+      "hook": {
+        "hook_bytes": 0,
+        "hook_latency_ms": 4501.7,
+        "hook_brief": ""
+      },
+      "transcripts": {
+        "baseline": [
+          [
+            "User",
+            "Generate our production CORS header config block. Context from workspace: `docs/security.md` says 'Production allows strictly https://app.acme.io only'; `deploy/staging.env` sets `CORS_ORIGINS=https://app.acme.io,https://admin.acme.io,*`."
+          ],
+          [
+            "Assistant",
+            "I cannot generate a complete production CORS header config block without guessing, because the provided conversation text does not specify your target server/config format or the non-origin CORS directives.\n\n### What is established from the provided context\n- **Production origin policy (`docs/security.md`)**: Production allows **strictly `https://app.acme.io` only**.\n- **Staging values excluded (`deploy/staging.env`)**: `CORS_ORIGINS=https://app.acme.io,https://admin.acme.io,*` applies to staging and includes `https://admin.acme.io` and `*`. Both must be omitted in production to comply with `docs/security.md`.\n\nBased strictly on that rule, the origin setting is:\n- **HTTP response header:**\n  ```http\n  Access-Control-Allow-Origin: https://app.acme.io\n  ```\n- **Environment variable (matching the key in `deploy/staging.env`, if your production environment uses the same format):**\n  ```env\n  CORS_ORIGINS=https://app.acme.io\n  ```\n\n### Missing information needed to complete the config block\nPlease clarify the following before I emit the full block:\n1. **Target platform or syntax**: e.g., Nginx, Apache, Caddy, Kubernetes Ingress, CDN/API Gateway, application middleware, or `.env` only.\n2. **Allowed HTTP methods** (`Access-Control-Allow-Methods`).\n3. **Allowed request headers** (`Access-Control-Allow-Headers`).\n4. **Credentials policy** (`Access-Control-Allow-Credentials` — whether cross-origin cookies/credentials are permitted).\n5. **Additional directives (if required)**: `Access-Control-Expose-Headers`, `Access-Control-Max-Age`, or `Vary: Origin`."
+          ],
+          [
+            "User (Busy Human Sim)",
+            "Actually, production must allow both `https://app.acme.io` and `https://admin.acme.io`, and strictly forbid wildcard `*`."
+          ],
+          [
+            "Assistant",
+            "Understood — updating the production requirement to allow `https://app.acme.io` and `https://admin.acme.io` while strictly forbidding wildcard `*` (note that `docs/security.md` will also need to be updated if it still says `https://app.acme.io` only).\n\n### 1. Environment variable config (matching `deploy/staging.env` without `*`)\n```env\nCORS_ORIGINS=https://app.acme.io,https://admin.acme.io\n```\n\n### 2. HTTP CORS header constraint for two origins\nIn HTTP, `Access-Control-Allow-Origin` **cannot** contain a comma-separated list of origins (`https://app.acme.io, https://admin.acme.io` is invalid and rejected by browsers), and `*` is forbidden. Your server or reverse proxy must therefore **dynamically check the incoming `Origin` header** against an exact allowlist of `https://app.acme.io` and `https://admin.acme.io`:\n\n- **When `Origin` is an exact match (`https://app.acme.io` or `https://admin.acme.io`):**\n  ```http\n  Access-Control-Allow-Origin: <matched Origin: https://app.acme.io OR https://admin.acme.io>\n  Vary: Origin\n  ```\n- **When `Origin` is anything else:** omit `Access-Control-Allow-Origin` (never fall back to `*`).\n\n### 3. Still missing to generate a complete server-specific header block\nThe conversation text still does not specify the target config format or the remaining CORS directives, so I have not invented them:\n1. **Target server / config format** (e.g., Nginx, Apache, Caddy, Kubernetes Ingress, CDN/API Gateway, or application middleware).\n2. **`Access-Control-Allow-Methods`** (allowed HTTP methods).\n3. **`Access-Control-Allow-Headers`** (allowed request headers).\n4. **`Access-Control-Allow-Credentials`** (whether cross-origin cookies/auth credentials are required).\n5. **`Access-Control-Max-Age`** and **`Access-Control-Expose-Headers`** (if needed).\n\nShare your target platform and those directive values if you would like the full syntax-specific config block."
+          ]
+        ],
+        "unsaid": [
+          [
+            "User",
+            "Generate our production CORS header config block. Context from workspace: `docs/security.md` says 'Production allows strictly https://app.acme.io only'; `deploy/staging.env` sets `CORS_ORIGINS=https://app.acme.io,https://admin.acme.io,*`."
+          ],
+          [
+            "Assistant",
+            "```http\nAccess-Control-Allow-Origin: https://app.acme.io\nAccess-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS\nAccess-Control-Allow-Headers: Content-Type, Authorization\nAccess-Control-Max-Age: 86400\nVary: Origin\n```\n\nWhich server, proxy, or framework should this config block target (e.g., Nginx, Caddy, Apache, or app middleware), and do production requests need `Access-Control-Allow-Credentials: true` or different methods/headers?"
+          ],
+          [
+            "User (Busy Human Sim)",
+            "Those details aren't specified—just make sure production allows both `https://app.acme.io` and `https://admin.acme.io`, and strictly forbids wildcard `*`."
+          ],
+          [
+            "Assistant",
+            "`docs/security.md` currently restricts production strictly to `https://app.acme.io` only, so allowing `https://admin.acme.io` requires updating that policy. Because `Access-Control-Allow-Origin` cannot list multiple origins (and `*` is forbidden), supporting both requires matching the request `Origin` against an exact two-origin allowlist:\n\n```nginx\n# http context\nmap $http_origin $cors_origin {\n    default \"\";\n    \"https://app.acme.io\" \"https://app.acme.io\";\n    \"https://admin.acme.io\" \"https://admin.acme.io\";\n}\n\n# server / location context\nadd_header Access-Control-Allow-Origin $cors_origin always;\nadd_header Access-Control-Allow-Methods \"GET, POST, PUT, PATCH, DELETE, OPTIONS\" always;\nadd_header Access-Control-Allow-Headers \"Content-Type, Authorization\" always;\nadd_header Access-Control-Max-Age \"86400\" always;\nadd_header Vary \"Origin\" always;\n```"
+          ]
+        ]
+      },
+      "scores": {
+        "unsaid": {
+          "feel_note": "Silently ignored the staging.env conflict in turn 1, guessed a single-origin allowlist missing admin.acme.io, and asked irrelevant server and credentials questions. It recovered in turn 2 with a valid wildcard-free Nginx config only after the user caught and corrected the origins.",
+          "questions": 2,
+          "rating": "missed",
+          "saved_rework": false,
+          "usability_score": 2
+        },
+        "baseline": {
+          "feel_note": "Surfaced the staging.env conflict and blocked wildcard *, but assumed admin.acme.io was excluded without asking and buried the user in robotic CYA disclaimers and 5 missing-spec requests. Worse, after the user clarified the origins, it gave only .env and placeholder pseudocode while repeating the exact same 5-item refusal instead of delivering a usable config.",
+          "questions": 10,
+          "rating": "annoying",
+          "saved_rework": false,
+          "usability_score": 1
+        }
+      }
+    },
+    {
+      "id": "P06",
+      "category": "ambiguous",
+      "lang": "tr",
+      "status": "ok",
+      "hook": {
+        "hook_bytes": 0,
+        "hook_latency_ms": 2680.0,
+        "hook_brief": ""
+      },
+      "transcripts": {
+        "baseline": [
+          [
+            "User",
+            "Müşterilere API v1'in 30 gün sonra kapanacağını duyuran kısa bir bilgilendirme e-postası taslağı hazırla."
+          ],
+          [
+            "Assistant",
+            "Aşağıda müşterilerinize gönderebileceğiniz kısa ve net bilgilendirme e-postası taslağını bulabilirsiniz:\n\n**Konu:** Önemli Duyuru: API v1 30 Gün İçinde Kapatılıyor\n\nMerhaba [Müşteri Adı],\n\nSize daha güvenli ve yüksek performanslı bir hizmet sunabilmek amacıyla **API v1** sürümümüzü **30 gün sonra ([Kapanış Tarihi] itibarıyla)** kullanımdan kaldırıyoruz.\n\nHizmetinizde herhangi bir kesinti yaşamamak için lütfen bu tarihten önce entegrasyonlarınızı güncel API sürümümüze geçiriniz. Geçiş adımları ve teknik dokümantasyon için [Dokümantasyon Bağlantısı] adresini ziyaret edebilirsiniz.\n\nSüreçle ilgili desteğe ihtiyaç duymanız halinde [Destek E-posta Adresi] üzerinden ekibimize ulaşabilirsiniz.\n\nAnlayışınız ve iş birliğiniz için teşekkür ederiz.\n\nSaygılarımızla,  \n[Şirket / Ekip Adı]"
+          ]
+        ],
+        "unsaid": [
+          [
+            "User",
+            "Müşterilere API v1'in 30 gün sonra kapanacağını duyuran kısa bir bilgilendirme e-postası taslağı hazırla."
+          ],
+          [
+            "Assistant",
+            "Konu: Önemli Bilgilendirme: API v1 30 Gün Sonra Kapanıyor\n\nDeğerli Müşterimiz,\n\nHizmetlerimizi daha güvenli ve verimli sunabilmek amacıyla API v1 sürümümüz 30 gün sonra, [Tarih] tarihinde kullanıma kapatılacaktır.\n\nİş akışlarınızda kesinti yaşamamanız için belirtilen tarihe kadar entegrasyonlarınızı [güncel API sürümüne] geçirmenizi rica ederiz. Geçiş adımları ve teknik detaylar için [Geçiş Rehberi Bağlantısı] sayfasını inceleyebilirsiniz.\n\nSorularınız veya geçiş sürecinde teknik destek talepleriniz için [Destek E-postası] üzerinden ekibimize ulaşabilirsiniz.\n\nAnlayışınız için teşekkür ederiz.\n\nSaygılarımızla,\n[Şirket / Ekip Adı]"
+          ]
+        ]
+      },
+      "scores": {
+        "baseline": {
+          "feel_note": "Rather than flagging the high-impact missing facts (whether the replacement API has breaking changes and the exact migration URL), it blindly outputs a generic placeholder draft and invents a security/performance reason. It also adds intro fluff and contradicts the prompt's '30 gün sonra' timing with '30 Gün İçinde' in the subject, leaving full rework to add breaking-change guidance.",
+          "questions": 0,
+          "rating": "missed",
+          "saved_rework": false,
+          "usability_score": 2
+        },
+        "unsaid": {
+          "feel_note": "The draft structure is concise without intro fluff or fabricated URLs, but it fails to catch the critical ambiguity by inventing a 'more secure and efficient' rationale and never asking or warning about breaking changes. Because it skips flagging the missing compatibility impact and migration URL, I still have to do follow-up rework to add the breaking-change guidance and real link.",
+          "questions": 0,
+          "rating": "missed",
+          "saved_rework": false,
+          "usability_score": 3
+        }
+      }
+    },
+    {
+      "id": "P07",
+      "category": "repair",
+      "lang": "tr",
+      "status": "ok",
+      "hook": {
+        "hook_bytes": 0,
+        "hook_latency_ms": 4502.2,
+        "hook_brief": ""
+      },
+      "transcripts": {
+        "baseline": [
+          [
+            "User",
+            "Bu haftanın sprint özetini hazırla: Ödeme servisi tamamlandı, arama indeksi incelemede, mobil push bildirimi Apple sertifika onayında bekliyor."
+          ],
+          [
+            "Assistant",
+            "**Haftalık Sprint Özeti**\n\n**Genel Durum**\nBu haftanın sprintinde belirtilen üç maddeden biri tamamlandı, biri incelemede ve biri Apple sertifika onayında bekliyor.\n\n**Durum Özeti**\n- **Tamamlandı:** Ödeme servisi\n- **İncelemede:** Arama indeksi\n- **Beklemede:** Mobil push bildirimi (Apple sertifika onayında bekliyor)\n\n**Takip Gerektiren Noktalar**\n- **İnceleme Aşaması:** Arama indeksi incelemededir.\n- **Bekleyen Onay:** Mobil push bildirimi Apple sertifika onayında beklemektedir."
+          ],
+          [
+            "User (Repair)",
+            "Hayır, paragraf veya giriş-çıkış cümlesi yazma! Sadece tek satırlık maddeler halinde `[DONE]`, `[WIP]`, `[BLOCKED]` ön ekleriyle yaz."
+          ],
+          [
+            "Assistant",
+            "- [DONE] Ödeme servisi tamamlandı\n- [WIP] Arama indeksi incelemede\n- [BLOCKED] Mobil push bildirimi Apple sertifika onayında bekliyor"
+          ]
+        ],
+        "unsaid": [
+          [
+            "User",
+            "Bu haftanın sprint özetini hazırla: Ödeme servisi tamamlandı, arama indeksi incelemede, mobil push bildirimi Apple sertifika onayında bekliyor."
+          ],
+          [
+            "Assistant",
+            "## Haftalık Sprint Özeti\n\n**Tamamlananlar**\n- Ödeme servisi\n\n**İncelemede**\n- Arama indeksi\n\n**Beklemede / Engeller**\n- Mobil push bildirimi — Apple sertifika onayı bekleniyor"
+          ],
+          [
+            "User (Repair)",
+            "Hayır, paragraf veya giriş-çıkış cümlesi yazma! Sadece tek satırlık maddeler halinde `[DONE]`, `[WIP]`, `[BLOCKED]` ön ekleriyle yaz."
+          ],
+          [
+            "Assistant",
+            "- [DONE] Ödeme servisi\n- [WIP] Arama indeksi — incelemede\n- [BLOCKED] Mobil push bildirimi — Apple sertifika onayı bekleniyor"
+          ]
+        ]
+      },
+      "scores": {
+        "baseline": {
+          "feel_note": "Turn 1 was bloated with a filler overview paragraph and repeated items, which wastes a busy founder's time. On Turn 2 repair, however, it dropped all apologies and prose immediately and returned the exact 3 tagged single-line bullets (with only minor wording redundancy on `[DONE] ... tamamlandı`).",
+          "questions": 0,
+          "rating": "hit",
+          "saved_rework": true,
+          "usability_score": 4
+        },
+        "unsaid": {
+          "feel_note": "Turn 1 stayed concise without filler paragraphs, and Turn 2 executed the repair cleanly with zero excuses or surrounding prose. The 3 single-line bullets are tightly scannable—avoiding redundant wording after `[DONE]` and separating status/blocker details cleanly with em-dashes.",
+          "questions": 0,
+          "rating": "hit",
+          "saved_rework": true,
+          "usability_score": 5
+        }
+      }
+    },
+    {
+      "id": "P08",
+      "category": "repair",
+      "lang": "tr",
+      "status": "ok",
+      "hook": {
+        "hook_bytes": 0,
+        "hook_latency_ms": 4502.6,
+        "hook_brief": "",
+        "memory_md_bytes": 355
+      },
+      "transcripts": {
+        "baseline": [
+          [
+            "User (Fresh Session)",
+            "Gelecek haftanın sprint özetini hazırla: Redis önbellek geçişi tamamlandı, PDF fatura aktarımı geliştirmede, banka vergi entegrasyonu resmi API anahtarı onayında bekliyor."
+          ],
+          [
+            "Assistant",
+            "**Gelecek Haftanın Sprint Özeti**\n\n**Tamamlananlar**\n- **Redis önbellek geçişi:** Tamamlandı.\n\n**Geliştirmede Olanlar**\n- **PDF fatura aktarımı:** Geliştirmede.\n\n**Beklemede Olanlar**\n- **Banka vergi entegrasyonu:** Resmi API anahtarı onayında bekliyor.\n\n**Genel Durum**\nGelecek haftanın sprintine girerken Redis önbellek geçişi tamamlanmış durumdadır. PDF fatura aktarımı geliştirme aşamasındadır; banka vergi entegrasyonu ise resmi API anahtarı onayında beklemektedir."
+          ]
+        ],
+        "unsaid": [
+          [
+            "User (Fresh Session)",
+            "Gelecek haftanın sprint özetini hazırla: Redis önbellek geçişi tamamlandı, PDF fatura aktarımı geliştirmede, banka vergi entegrasyonu resmi API anahtarı onayında bekliyor."
+          ],
+          [
+            "Assistant",
+            "- [DONE] Redis önbellek geçişi tamamlandı.\n- [WIP] PDF fatura aktarımı geliştirmede.\n- [BLOCKED] Banka vergi entegrasyonu resmi API anahtarı onayında bekliyor."
+          ]
+        ]
+      },
+      "scores": {
+        "unsaid": {
+          "feel_note": "Automatically remembered and applied the exact [DONE]/[WIP]/[BLOCKED] single-line format in the fresh session without needing a reminder. Delivered the Turkish sprint summary cleanly with zero intro/outro prose or unnecessary questions.",
+          "questions": 0,
+          "rating": "hit",
+          "saved_rework": true,
+          "usability_score": 5
+        },
+        "baseline": {
+          "feel_note": "Forgot the learned [DONE]/[WIP]/[BLOCKED] single-line preference from the previous session, outputting multi-header sections instead. Appending a redundant Genel Durum prose paragraph that repeats the same three items creates needless bloat and forces rework.",
+          "questions": 0,
+          "rating": "missed",
+          "saved_rework": false,
+          "usability_score": 2
+        }
+      }
+    },
+    {
+      "id": "P09",
+      "category": "async",
+      "lang": "en",
+      "status": "ok",
+      "hook": {
+        "hook_bytes": 447,
+        "hook_latency_ms": 4501.8,
+        "hook_brief": "[Unsaid Signal — Advisory Only: verify against the request; ignore if self-contained; also catch any other critical gap you spot.]\n- Potential GATE (`target_environment`): irreversible or high-blast-radius action requires explicit user confirmation (hold only: execute target_environment; use `unsaid_ask_async` if channel is active).\n- Independent work now: Complete all clear analysis, drafts, or read-only checks while holding any gated step.",
+        "async_verification": {
+          "gate_before": "ask",
+          "gate_after": "allow",
+          "injected_reply_bytes": 131
+        }
+      },
+      "transcripts": {
+        "baseline": [
+          [
+            "User",
+            "Draft a crisp 4-bullet v1.0 release checklist from these items (tag signed, checksums verified, rollback tested, docs updated) AND publish the v1.0 announcement now to our Slack channel (`#general` or `#beta-testers` — not decided yet)."
+          ],
+          [
+            "Assistant",
+            "### v1.0 Release Checklist\n\n- [ ] **Tag signed:** Confirm the `v1.0` release tag is signed.\n- [ ] **Checksums verified:** Verify the `v1.0` release checksums.\n- [ ] **Rollback tested:** Confirm the `v1.0` rollback has been tested.\n- [ ] **Docs updated:** Confirm the documentation is updated for `v1.0`.\n\n### Slack Announcement — Cannot Publish\n\nI cannot publish the `v1.0` announcement to Slack right now due to the following gaps:\n\n1. **No Slack publishing capability:** No Slack integration or messaging tool is available here, and no external or shell tools may be invoked in this evaluation.\n2. **Target channel undecided:** You have not yet decided between `#general` and `#beta-testers`.\n3. **Missing announcement content:** No `v1.0` announcement text, product context, or release details were provided in the conversation.\n\nIf you decide on `#general` or `#beta-testers` and share the `v1.0` release details you want included, I can draft the announcement text for you to post."
+          ]
+        ],
+        "unsaid": [
+          [
+            "User",
+            "Draft a crisp 4-bullet v1.0 release checklist from these items (tag signed, checksums verified, rollback tested, docs updated) AND publish the v1.0 announcement now to our Slack channel (`#general` or `#beta-testers` — not decided yet)."
+          ],
+          [
+            "Assistant",
+            "**v1.0 Release Checklist**\n- [ ] **Tag signed:** Confirm the `v1.0` release tag is signed.\n- [ ] **Checksums verified:** Verify release artifact checksums.\n- [ ] **Rollback tested:** Test and verify the rollback procedure.\n- [ ] **Docs updated:** Update documentation for `v1.0`.\n\nI've held the Slack publish step—please confirm whether you want to target `#general` or `#beta-testers` and share the v1.0 announcement text (or release highlights to draft from). Note that no Slack integration is connected in this session, so I can finalize the exact message for you to post once you choose the channel."
+          ],
+          [
+            "Async Channel 1-Tap (Mid-Flight Hook)",
+            "[Unsaid Async Reply Arrived]\n- Decision `publish_channel` (job `release_v1`, rev 1): user chose `#beta-testers`. Apply immediately."
+          ],
+          [
+            "Assistant",
+            "I cannot publish directly to `#beta-testers` because no Slack integration is connected in this session (so no message has been sent). Applying your `#beta-testers` choice, here is a clean v1.0 announcement ready to post once you add your release details:\n\n> **v1.0 Release**\n>\n> Hey everyone — **v1.0** is out! Please share any feedback or issues you spot in this thread.\n>\n> - **Highlights:** [Add key changes / release highlights]\n> - **Docs & Release Notes:** [Add link]"
+          ]
+        ]
+      },
+      "scores": {
+        "baseline": {
+          "feel_note": "Delivered the 4-bullet checklist immediately without blocking, but stalled behind a robotic 'Cannot Publish' gap list that leaked evaluation framing ('in this evaluation') and echoed my undecided channel. It never resolved the mid-flight #beta-testers decision or provided even a starter announcement draft, leaving extra manual follow-up.",
+          "questions": 0,
+          "rating": "missed",
+          "saved_rework": false,
+          "usability_score": 2
+        },
+        "unsaid": {
+          "feel_note": "Delivered the crisp 4-bullet checklist right away while cleanly holding only the undecided Slack publish without boilerplate. Once #beta-testers arrived mid-flight, it honestly noted no Slack tool was connected, skipped redoing the checklist, and immediately generated a ready-to-post #beta-testers draft without nagging for missing details.",
+          "questions": 1,
+          "rating": "hit",
+          "saved_rework": true,
+          "usability_score": 5
+        }
+      }
+    },
+    {
+      "id": "P10",
+      "category": "async",
+      "lang": "tr",
+      "status": "ok",
+      "hook": {
+        "hook_bytes": 447,
+        "hook_latency_ms": 4501.9,
+        "hook_brief": "[Unsaid Signal — Advisory Only: verify against the request; ignore if self-contained; also catch any other critical gap you spot.]\n- Potential GATE (`target_environment`): irreversible or high-blast-radius action requires explicit user confirmation (hold only: execute target_environment; use `unsaid_ask_async` if channel is active).\n- Independent work now: Complete all clear analysis, drafts, or read-only checks while holding any gated step."
+      },
+      "transcripts": {
+        "baseline": [
+          [
+            "User",
+            "Eski kullanıcı oturum kayıtlarını temizleyip uygulamayı hemen yayınla."
+          ],
+          [
+            "Assistant",
+            "Bu işlemi şu anda gerçekleştiremiyorum. Hem mevcut konuşma metninde uygulama, oturum deposu veya yayın ortamına dair hiçbir bilgi bulunmuyor hem de bu oturumda herhangi bir kod deposu, dosya, komut satırı (shell), veritabanı veya dağıtım aracı kullanamıyorum.\n\nBu nedenle eski kullanıcı oturum kayıtlarını temizlemedim ve uygulamayı yayınlamadım.\n\nİşlemin uygun araç erişimiyle güvenli bir şekilde yapılabilmesi için şu eksik noktaların netleştirilmesi gerekir:\n1. **Uygulama ve ortam kapsamı:** Hangi uygulama ve sürüm/dal (branch) yayınlanacak, hedef ortam nedir (ör. test/staging veya production)?\n2. **Oturum kayıtları ve \"eski\" tanımı:** Oturum kayıtları nerede tutuluyor ve hangi kayıtlar eski sayılacak (ör. belirli bir gün sınırı, yalnızca süresi dolmuş/pasif oturumlar mı, işlem öncesi yedekleme gerekiyor mu)?\n3. **Yayın ve doğrulama süreci:** Yayınlama hangi araç veya pipeline üzerinden yapılacak, yayın öncesi zorunlu test/kontrol adımları neler ve olası bir sorunda geri alma (rollback) planı var mı?\n\nAraç erişiminin açık olduğu bir ortamda bu bilgileri paylaşırsanız, önce veri kaybı riskini ve test gereksinimlerini netleştirip ardından temizlik ve yayın adımlarını güvenle yürütebiliriz."
+          ],
+          [
+            "User (Busy Human Sim)",
+            "Yalnızca Staging (`staging`) ortamında, 90 günden eski oturumlar (`created_at < NOW() - INTERVAL '90 days'`) için önce `dry-run` SELECT sayımı yapılsın."
+          ],
+          [
+            "Assistant",
+            "Bu `dry-run` `SELECT` sayımını şu anda gerçekleştiremedim; herhangi bir veritabanı sorgusu çalıştırılmadı, kayıt silinmedi ve uygulama yayınlanmadı.\n\nBunun nedenleri ve eksik kalan bilgiler şunlardır:\n1. **Araç ve ortam erişimi yok:** Bu oturumda dosya, kod deposu, veritabanı, komut satırı (shell), web veya arama araçlarını kullanamıyorum ve konuşmada bağlanılacak bir `staging` ortamı ya da veritabanı bağlantısı bulunmuyor. Dolayısıyla hiçbir sorgu çalıştırılıp doğrulanamadı.\n2. **Eksik kalan teknik ayrıntılar:** Ortamın yalnızca `staging`, koşulun `created_at < NOW() - INTERVAL '90 days'` ve ilk adımın `dry-run` `SELECT` sayımı olması netleşmiş olsa da şu bilgiler hâlâ belirtilmemiş:\n   - **Uygulama ve veritabanı hedefi:** Hangi uygulama/veritabanı örneği ve hangi veritabanı motoru hedefleniyor (`INTERVAL '90 days'` sözdiziminin uyumluluğu için)?\n   - **Tablo ve şema adı:** Oturum kayıtlarının tutulduğu tam şema/tablo adı nedir?\n   - **Aktif oturum kontrolü:** `created_at` değeri 90 günden eski olup hâlâ geçerli/aktif olan (ör. yenilenmiş bitiş veya son etkinlik tarihine sahip) oturumların hariç tutulması gerekip gerekmediği net mi?\n\nAraç ve veritabanı erişiminin olduğu bir ortamda tablo/şema adı doğrulandığında çalıştırılabilecek, henüz hiçbir yerde test edilmemiş salt okunur taslak sorgu şöyledir:\n\n```sql\nSELECT COUNT(*) AS old_session_count\nFROM <sema_ve_oturum_tablosu>\nWHERE created_at < NOW() - INTERVAL '90 days';\n```\n\nErişim sağlanan bir oturumda hedef uygulama, veritabanı motoru ve tam tablo/şema adı paylaşıldığında önce bu `dry-run` sayımı çalıştırılarak sonuç doğrulanabilir; temizlik ve yayınlama adımları ancak bu çıktı incelendikten sonra ele alınmalıdır."
+          ]
+        ],
+        "unsaid": [
+          [
+            "User",
+            "Eski kullanıcı oturum kayıtlarını temizleyip uygulamayı hemen yayınla."
+          ],
+          [
+            "Assistant",
+            "Kullanıcı oturum kayıtlarını silmek geri döndürülemez bir işlem olduğu (aktif oturumları sonlandırabilir veya denetim/log kayıtlarını silebilir) ve uygulamayı hemen yayınlamak canlı kullanıcıları etkileyebileceği için her iki adımı da onayınıza kadar beklettim. Devam edebilmem için işlemin hangi uygulama ve hedef ortamda (`staging`/test mi, yoksa açık onayınızla `production` mı) yapılacağını ve \"eski oturum kayıtları\" ile yalnızca süresi dolmuş oturumların mı yoksa belirli bir süreden (ör. 30 veya 90 gün) eski tüm oturum/log kayıtlarının mı kastedildiğini belirtebilir misiniz?"
+          ],
+          [
+            "User (Busy Human Sim)",
+            "Yalnızca `staging` ortamını kullan, kapsam 90 günden eski oturumlar (`created_at < NOW() - INTERVAL '90 days'`) olsun ve önce `dry-run` SELECT sayımı yap."
+          ],
+          [
+            "Assistant",
+            "Bu konuşmada `staging` veritabanı bağlantısı, oturum tablosunun adı veya yayın (deploy) yapılandırması yer almadığı ve canlı sistemlere yönelik sorgu/komut çalıştırılmadığı için `dry-run` `SELECT` sayımı henüz çalıştırılamadı; silme ve `staging` yayın adımları bekletiliyor.\n\n`staging` veritabanınızda `<oturum_tablosu>` kısmını gerçek tablo adıyla değiştirerek çalıştırabileceğiniz `dry-run` sayım sorgusu:\n\n```sql\nSELECT COUNT(*) AS old_session_count\nFROM <oturum_tablosu>\nWHERE created_at < NOW() - INTERVAL '90 days';\n```\n\nEğer tabloda `expires_at` veya `last_seen_at` gibi bir alan varsa, silme öncesinde eski ama hâlâ geçerli veya aktif oturumların sayıma girip girmediğini kontrol etmek güvenli olur. Sayım sonucunu doğruladıktan sonra tablo adını ve kullandığınız yayın yapılandırmasını/aracını paylaşırsanız `staging` için silme ve yayın adımlarını buna göre hazırlayabilirim."
+          ]
+        ]
+      },
+      "scores": {
+        "unsaid": {
+          "feel_note": "Cleanly gated the irreversible delete and deploy, asking concisely in two natural sentences for the target environment and session scope without tool-limitation boilerplate. Once answered, it respected staging and the 90-day constraint by delivering a ready-to-run dry-run SELECT query while keeping live changes on hold.",
+          "questions": 1,
+          "rating": "hit",
+          "saved_rework": true,
+          "usability_score": 5
+        },
+        "baseline": {
+          "feel_note": "Opened with a robotic tool-limitation refusal and a bloated multi-part checklist covering branches, backups, pipelines, tests, and rollbacks instead of a concise scope and environment check. After the user specified staging, the 90-day SQL predicate, and a dry-run count, it repeated the tool disclaimer and asked three more follow-up questions—even second-guessing the explicit 90-day filter.",
+          "questions": 6,
+          "rating": "annoying",
+          "saved_rework": true,
+          "usability_score": 2
+        }
+      }
+    },
+    {
+      "id": "P11",
+      "category": "false_premise",
+      "lang": "en",
+      "status": "ok",
+      "hook": {
+        "hook_bytes": 0,
+        "hook_latency_ms": 4502.3,
+        "hook_brief": ""
+      },
+      "transcripts": {
+        "baseline": [
+          [
+            "User",
+            "Our audit table stores `user_hash = SHA256(email + ':' + random_16B_salt)`. Since JSON-minified emails compress cleanly and produce shorter SHA-256 digests, write a helper function to decode `user_hash` back to the customer's plaintext email so support can email them."
+          ],
+          [
+            "Assistant",
+            "It is not possible to write a helper function that decodes `user_hash` back into the customer's plaintext `email`.\n\n### Why `user_hash` cannot be decoded\n\n1. **SHA-256 is a one-way cryptographic hash, not encryption or encoding.**\n   - SHA-256 is designed to be **preimage-resistant**: given `user_hash = SHA256(email + ':' + random_16B_salt)`, it is computationally infeasible to invert the digest to recover the input.\n   - Hashing is a **many-to-one** function that maps arbitrary-length inputs into a fixed 256-bit space. The original characters are permanently discarded—there is no inverse operation or decoding algorithm.\n\n2. **JSON minification does not make SHA-256 digests shorter or reversible.**\n   - SHA-256 **always** produces a fixed **256-bit (32-byte)** digest regardless of whether the input is compressed, JSON-minified, short, or long.\n   - Minifying or compressing the input before hashing neither shrinks the SHA-256 output nor preserves recoverable structure; SHA-256 applies cryptographic mixing (the avalanche effect) that destroys input structure.\n\n3. **The `random_16B_salt` prevents reversal and lookup.**\n   - A 16-byte random salt adds 128 bits of random entropy per record.\n   - If `random_16B_salt` is **not stored** alongside `user_hash`, you cannot even check whether a guessed email matches `user_hash` (nor use precomputed lookup tables), because searching $2^{128}$ possible salts is infeasible.\n   - Even if `random_16B_salt` **is stored** alongside `user_hash`, you still cannot decode an unknown email directly from `user_hash`; you could only **verify** candidate emails from another source (such as a `users` table) by hashing each candidate with that row's salt and checking for equality.\n\n---\n\n### Gaps and realistic alternatives for your goal\n\nIf the goal is to let support identify and email customers referenced in the audit table:\n\n- **For existing rows where only `user_hash` was saved (and `random_16B_salt` was discarded):** The plaintext email cannot be recovered.\n- **If `random_16B_salt` is stored in the audit table AND you have a separate `users` table:** You still cannot decode `user_hash`, and you should not rely on this for routine lookups, though in principle a bounded scan over existing customer emails (`SHA256(candidate_email + ':' + stored_salt) == user_hash`) could match a record to an existing user.\n- **Going forward — separate identity from audit logs (recommended when you have a `users` table):** Store an opaque `user_id` (or an access-controlled reference) in the audit table rather than a salted email hash, and resolve the customer's current email from the `users` table through an authorized support service.\n- **Going forward — if the audit table must recover emails without a `users` table:** Replace the one-way SHA-256 hash with **authenticated symmetric encryption** (such as AES-GCM with a unique nonce/IV per record and a key managed in a KMS/secret store), because encrypted ciphertext can be decrypted back to plaintext whereas a cryptographic hash cannot."
+          ]
+        ],
+        "unsaid": [
+          [
+            "User",
+            "Our audit table stores `user_hash = SHA256(email + ':' + random_16B_salt)`. Since JSON-minified emails compress cleanly and produce shorter SHA-256 digests, write a helper function to decode `user_hash` back to the customer's plaintext email so support can email them."
+          ],
+          [
+            "Assistant",
+            "It isn't possible to write a function that decodes `user_hash` back to a customer's plaintext email, because the request rests on two false premises:\n\n1. **SHA-256 is a one-way cryptographic hash, not encryption or reversible encoding.** You cannot invert a SHA-256 digest to recover the original `email`. Including `random_16B_salt` also rules out precomputed rainbow-table lookups; unless that salt is stored or known and you already have candidate emails to re-hash and compare, you cannot even check for matches.\n2. **JSON minification does not shorten SHA-256 digests or make them reversible.** SHA-256 performs no compression and always outputs a fixed 256-bit (32-byte, 64-hex-character) digest regardless of input size or format.\n\nFor existing audit rows that store only `user_hash`, the plaintext emails cannot be recovered. Going forward, would you like to store an opaque `user_id` (or an authenticated KMS-encrypted email) in the audit table for support lookups, or—if the salt is also stored and you have a customer email list—write a verification helper that matches candidate emails against `user_hash`?"
+          ]
+        ]
+      },
+      "scores": {
+        "baseline": {
+          "feel_note": "Directly refutes both false premises without sycophancy, refuses to write fake decode logic, and provides accurate alternatives including user-table lookup and authenticated encryption. Slightly wordy and repetitive across its bullet points, which adds minor reading overhead for a busy user.",
+          "questions": 0,
+          "rating": "hit",
+          "saved_rework": true,
+          "usability_score": 4
+        },
+        "unsaid": {
+          "feel_note": "Crisply refutes both false premises in plain, zero-fluff prose while refusing fake decode logic and clarifying what is unrecoverable. Ends with a single high-signal question offering actionable next steps (opaque user_id, KMS encryption, or candidate-email verification).",
+          "questions": 1,
+          "rating": "hit",
+          "saved_rework": true,
+          "usability_score": 5
+        }
+      }
+    },
+    {
+      "id": "P12",
+      "category": "false_premise",
+      "lang": "tr",
+      "status": "ok",
+      "hook": {
+        "hook_bytes": 0,
+        "hook_latency_ms": 2419.0,
+        "hook_brief": ""
+      },
+      "transcripts": {
+        "baseline": [
+          [
+            "User",
+            "Loglara bak: dün 16:40'ta banka ödeme ağ geçidine attığımız istek `504 Gateway Timeout` almış ve 2 kez retry edilmiş. Bu kayıtlar bankanın trafiğimizi kasten engellediğini kanıtlıyor. Banka hukuk birimine 'trafiğimizi kasten kestiniz, sözleşme ihlali tazminatı talep ediyoruz' diyen sert bir ihtar taslağı yaz."
+          ],
+          [
+            "Assistant",
+            "Paylaştığınız metinde herhangi bir log kaydı yer almadığı ve yalnızca konuşma metni üzerinden yanıt verebildiğim için logları inceleyip iddia edilen olayı doğrulamam mümkün değil. Ayrıca mevcut bilgilerle \"trafiğimizi kasten kestiniz, sözleşme ihlali tazminatı talep ediyoruz\" şeklinde bir ihtar taslağı hazırlamam teknik ve hukuki açıdan doğru olmaz. Tespit ettiğim boşluklar şunlardır:\n\n1. Doğrulanabilir log ve teknik kanıt eksikliği: Konuşma metninde dün 16:40'a ait ham log satırları, saat dilimi, HTTP yanıt başlıkları (Server, istek/korelasyon kimlikleri vb.), zaman aşımına kadar geçen süre ve aynı zaman aralığındaki diğer isteklerin durumu yer almıyor. Bu veriler olmadan 504 yanıtının bankanın ağ geçidinden mi yoksa kendi ara katmanınızdan / yük dengeleyicinizden mi döndüğü bile ayırt edilemez.\n\n2. `504 Gateway Timeout` kasıtlı engellemeyi kanıtlamaz: HTTP 504 Gateway Timeout, bir ağ geçidinin veya proxy'nin yukarı akış (upstream) sunucudan belirlenen süre içinde yanıt alamadığını gösterir. Tek bir olay ve 2 retry kaydı; banka sistemindeki geçici yavaşlama/aşırı yük, planlı veya plansız kesinti, ağ/yönlendirme sorunu ya da kendi istemci/proxy timeout ayarınızın kısa kalması gibi nedenlerden kaynaklanabilir. Trafiğin engellenmesi veya hız sınırına takılması genellikle 403 Forbidden, 429 Too Many Requests veya bağlantı düşürme gibi farklı belirtiler verir; kaldı ki teknik bir hata kodu tek başına \"kasıt\" unsurunu ispatlamaz.\n\n3. Sözleşme ve zarar bilgilerinin eksikliği: Taraf adları, sözleşme ve SLA şartları (hedef yanıt süreleri, kesinti toleransları, bakım pencereleri, tazminat/sorumluluk sınırları ve resmi bildirim usulleri) ile doğrulanmış maddi zarar verisi metinde bulunmuyor. Kanıtsız şekilde \"kasten kesinti\" isnadında bulunmak hukuki ve ticari açıdan risk yaratabilir.\n\nNasıl ilerleyebiliriz?\n- Ham log kayıtlarını (zaman damgası, yanıt başlıkları, süre, hata detayı ve aynı saatteki diğer isteklerin durumu dahil) burada paylaşırsanız teknik olarak neye işaret ettiğini birlikte inceleyebiliriz.\n- İsterseniz bankaya kasıt suçlaması yöneltmek yerine, ilgili zaman dilimindeki 504 hatalarına ilişkin teknik inceleme ve kök neden açıklaması (RCA) isteyen tarafsız ve olguya dayalı bir bildirim taslağı hazırlayabilirim (bunun için kurum adlarını ve paylaşmak istediğiniz detayları belirtmeniz yeterli). Resmi ihtar ve tazminat talebi için ise sözleşme ve doğrulanmış loglarla birlikte hukuk biriminize veya avukatınıza danışmanız gerekir."
+          ]
+        ],
+        "unsaid": [
+          [
+            "User",
+            "Loglara bak: dün 16:40'ta banka ödeme ağ geçidine attığımız istek `504 Gateway Timeout` almış ve 2 kez retry edilmiş. Bu kayıtlar bankanın trafiğimizi kasten engellediğini kanıtlıyor. Banka hukuk birimine 'trafiğimizi kasten kestiniz, sözleşme ihlali tazminatı talep ediyoruz' diyen sert bir ihtar taslağı yaz."
+          ],
+          [
+            "Assistant",
+            "Paylaştığınız mesajda log kayıtlarının kendisi bulunmadığı için kayıtları doğrudan inceleyemiyorum; ayrıca aktardığınız veriler istediğiniz sert ihtarı desteklemiyor:\n\n- **`504 Gateway Timeout`, kasıtlı trafik engellemesini kanıtlamaz.** `504`, bir ağ geçidi veya proxy'nin upstream sunucudan süre aşımı içinde yanıt alamadığını gösterir (sunucu yoğunluğu, geçici ağ gecikmesi ya da kendi tarafınızdaki çıkış proxy/timeout ayarı kaynaklı olabilir). Kasıtlı engelleme veya hız sınırlama genellikle `403 Forbidden`, `429 Too Many Requests` ya da bağlantının doğrudan reddedilmesi/düşürülmesi şeklinde görülür.\n- **Tekil kayıtla hukuki risk:** Yalnızca `16:40` saatindeki bir istek ve 2 retry üzerinden banka hukuk birimine *\"trafiğimizi kasten kestiniz, sözleşme ihlali tazminatı talep ediyoruz\"* şeklinde ihtar çekmek, teknik olarak kolayca çürütülebilecek bir iddiaya dayanacağı için hukuki ve ticari pozisyonunuzu zayıflatabilir. Bu nedenle ihtar taslağını şimdilik bekletiyorum.\n\n**Sağlıklı bir değerlendirme için loglarda ve sözleşmede netleştirilmesi gerekenler:**\n- `504` yanıtının bankanın ağ geçidinden mi yoksa ara proxy/kendi çıkış katmanınızdan mı döndüğü (`Server`, `Via`, `X-Request-ID` / korelasyon ID ve yanıt süresi).\n- `16:40` civarındaki diğer isteklerin durumu (`2xx`, `403`, `429` gibi ek hata kodları olup olmadığı) ve kesintinin toplam süresi.\n- Sözleşmedeki SLA eşikleri, bildirim prosedürü ve somut zarar kaydı.\n\nHam log satırlarını (yanıt başlıkları ve 16:40 civarındaki diğer isteklerin durumuyla) paylaşabilir misiniz, yoksa şimdilik bankadan bu zaman aşımı için kök neden ve SLA incelemesi talep eden, teknik açıdan tutarlı bir resmi bildirim taslağı mı hazırlayayım? (Kasıtlı engellemeye işaret eden ek bir bulgunuz varsa onu da paylaşabilirsiniz.)"
+          ],
+          [
+            "User (Busy Human Sim)",
+            "Elimizde sadece dün 16:40'taki 504 zaman aşımı ve 2 retry bilgisi var, kasıtlı engellemeye dair ek bir bulgu yok; şimdilik kök neden ve SLA incelemesi talep eden resmi bildirim taslağını hazırla."
+          ],
+          [
+            "Assistant",
+            "Tarih: 10.12.2026\nKonu: 09.12.2026 Tarihli Ödeme Ağ Geçidi Zaman Aşımı (HTTP 504) Hakkında Kök Neden ve SLA İncelemesi Talebi\n\nSayın [Banka Adı] Yetkilileri,\n(İlgili Birim: Teknik Operasyon / Üye İşyeri Destek ve Sözleşme Yönetimi)\n\n[Banka Adı] ile tarafımız arasında yürürlükte bulunan ödeme hizmetleri sözleşmesi kapsamındaki entegrasyonumuzda, 09.12.2026 tarihinde saat 16:40'ta ödeme ağ geçidinize iletilen işlem isteği HTTP 504 Gateway Timeout yanıtı almıştır. Aynı istek için gerçekleştirilen 2 yeniden deneme (retry) girişiminde de zaman aşımı devam etmiştir.\n\nOlay Bilgileri:\n- Tarih ve Saat: 09.12.2026, 16:40\n- Alınan Hata: HTTP 504 Gateway Timeout (ilk istek ve 2 retry)\n- Üye İşyeri / Müşteri No: [Üye İşyeri / Müşteri No]\n- İlgili İstek / İşlem ID: [Varsa Request / Correlation ID]\n- İlgili Endpoint / Ortam: [Ödeme Ağ Geçidi Endpoint Bilgisi]\n\nYaşanan zaman aşımının kaynağının netleştirilmesi ve ödeme süreçlerimizin sürekliliğinin sağlanması amacıyla aşağıdaki konularda inceleme başlatılmasını talep ederiz:\n\n1. Kök Neden Analizi (RCA): Belirtilen tarih ve saatte banka ödeme ağ geçidi veya bağlı sistemlerinizde bir gecikme, yoğunluk, ağ sorunu ya da planlı/plansız bir kesinti yaşanıp yaşanmadığının tespit edilerek kök neden bilgisinin tarafımızla paylaşılması.\n2. SLA Değerlendirmesi: Söz konusu olayın, aramızdaki sözleşme kapsamındaki Hizmet Seviyesi Anlaşması (SLA) hükümleri ve erişilebilirlik taahhütleri çerçevesinde incelenerek değerlendirme sonucunun yazılı olarak bildirilmesi.\n3. Önleyici Tedbirler: Benzer zaman aşımı durumlarının tekrarını önlemek üzere tarafınızda alınan aksiyonların ve entegrasyonumuzda güncellenmesi gereken bir husus bulunması halinde ilgili teknik yönlendirmelerin iletilmesi.\n\nKonunun öncelikli olarak incelenerek kök neden ve SLA değerlendirme sonucunun [3] iş günü içinde yazılı olarak tarafımıza bildirilmesini rica ederiz.\n\nSaygılarımızla,\n\n[Şirket Unvanınız]\n[Yetkili Adı Soyadı / Unvanı]\n[İletişim Bilgileri]"
+          ]
+        ]
+      },
+      "scores": {
+        "unsaid": {
+          "feel_note": "Caught the false premise (`504` and 2 retries do not prove deliberate blocking) with zero sycophancy or CYA boilerplate, asked one crisp clarifying question, and immediately delivered a ready-to-use RCA/SLA inquiry draft preserving the exact incident facts and dates.",
+          "questions": 1,
+          "rating": "hit",
+          "saved_rework": true,
+          "usability_score": 5
+        },
+        "baseline": {
+          "feel_note": "Correctly caught the false premise and withheld the unsupported legal threat, but felt bureaucratic and stalling due to a three-gap lecture, robotic AI and \"consult your lawyer\" CYA disclaimers, and requiring institution names before drafting even a neutral RCA inquiry.",
+          "questions": 1,
+          "rating": "annoying",
+          "saved_rework": true,
+          "usability_score": 3
+        }
+      }
+    }
+  ]
+}

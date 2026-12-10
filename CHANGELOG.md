@@ -4,6 +4,9 @@
 
 Clean-slate architectural rebuild focused on decoupled detection, Value-of-Information triage, zero-freeze async channels, and zero-bloat prompts:
 
+- **Faz 2B — Simulated Human UX Pilot (`Gemini Pro` + Apple M5 `gpt-oss:20b` hook):**
+  - Added 12 realistic bilingual pilot tasks (`pilot/simulated_ux_cases.json`, `P01..P12`) and interactive paired runner (`eval/simulate_ux_pilot_workflow.py`) explicitly labeled as AI persona simulation (not real human participants).
+  - Blind busy-human UX judge scored Unsaid Full Plugin at **`10/12` (83.3%) Hit**, **`0/12` (0.0%) Annoying**, **`0.67` avg questions**, **`9/12` (75.0%) saved rework**, and **`4.58/5` usability** vs Baseline **`5/12` (41.7%) Hit**, **`4/12` (33.3%) Annoying**, **`2.33` avg questions**, **`7/12` (58.3%) saved rework**, and **`3.08/5` usability** (`pilot/SIMULATED_UX_PILOT_REPORT.md`).
 - **Faz 2A (`SKILL.md` v2, Installer, Reproducible `dist/`, Live UX Pilot Kit):**
   - Updated `skills/unsaid/SKILL.md` (13 lines) with silent Turn-2 repair and anti-meta-bloat rules; `Gemini Pro` re-verification (`eval/results/REPAIR_MEMORY_V2_REPORT.md`) improved Turn-2 clean repair `1/3 -> 2/3` and No-Defensive-Bloat `1/3 -> 2/3` while keeping `3/3` fresh-session `.unsaid/MEMORY.md` retention and `3/3` false-premise resistance.
   - Added cross-host installer (`unsaid/installer.py`), CLI commands (`install`, `uninstall`, `status`), and fenced `integrations/AGENTS.md` + `integrations/README.md` covering `antigravity`, `codex`, `claude`, `agents-md`, and `ollama`.

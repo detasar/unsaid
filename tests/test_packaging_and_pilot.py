@@ -14,7 +14,7 @@ from pathlib import Path
 
 from scripts.build_dist import build_all
 from unsaid import cli
-from unsaid.pilot import load_pilot_entries, record_pilot_entry, render_pilot_markdown, summarize_pilot
+from unsaid.pilot import PILOT_CATEGORIES, load_pilot_entries, record_pilot_entry, render_pilot_markdown, summarize_pilot
 
 
 class TestPackagingAndPilot(unittest.TestCase):
@@ -170,3 +170,14 @@ class TestPackagingAndPilot(unittest.TestCase):
             s11 = summarize_pilot(load_pilot_entries(log_file))
             self.assertFalse(s11["go_no_go"]["passed"])
             self.assertIn("exceeds 10.0% ceiling", render_pilot_markdown(load_pilot_entries(log_file)))
+
+    def test_simulated_ux_fixture_integrity(self) -> None:
+        """Simulated 12-task UX pilot fixture covers all P01..P12 IDs and valid pilot categories."""
+        repo_root = Path(__file__).resolve().parent.parent
+        fixture = json.loads((repo_root / "pilot" / "simulated_ux_cases.json").read_text(encoding="utf-8"))
+        cases = fixture["cases"]
+        self.assertEqual(len(cases), 12)
+        ids = [c["id"] for c in cases]
+        self.assertEqual(ids, [f"P{i:02d}" for i in range(1, 13)])
+        self.assertTrue(all(c["category"] in PILOT_CATEGORIES for c in cases))
+        self.assertIn("Simulated Human UX Pilot", fixture["simulation_notice"])

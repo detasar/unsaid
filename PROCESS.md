@@ -9,7 +9,7 @@ flowchart LR
     M1 --> M2["M2: Live Gemini & M5 Ollama\nBenchmarks (Flash, Pro v1,\ngpt-oss:20b 36-Task Critic)"]
     M2 --> M3["M3: Phase 1 v2 Calibration\n(Non-Poisoning Brief, Puzzle Guard,\nPro v2 16 + Repair/Memory 6)"]
     M3 --> M4A["Faz 2A: Silent Repair v2, Cross-Host\nInstaller, Deterministic dist/ & Pilot Kit"]
-    M4A --> M4B["Faz 2B: Live Human UX Pilot\n(>=10 Real Tasks, >=80% Hit, <=10% Annoying)"]
+    M4A --> M4B["Faz 2B: Simulated Human UX Pilot (Done)\n& Optional Real Human Check"]
     M4B --> M5["Faz 3: Public Unsaid GitHub Release"]
 ```
 
@@ -22,5 +22,5 @@ flowchart LR
 | **M2** | Benchmark Gemini (`flash_lite`, `pro` v1) + Apple M5 Ollama (`gpt-oss:20b`) on 36 academic + subtle tasks | Done | `eval/results/GEMINI_FLASH_V1_REPORT.md`, `eval/results/LOCAL_CRITIC_ACADEMIC_REPORT.md` |
 | **M3** | Phase 1 v2 holistic fixes + `Gemini Pro` `pro16` v2 re-check + Repair/`MEMORY.md`/False-Premise verification | Done | `eval/results/GEMINI_PRO_V1_VS_V2_REPORT.md`, `eval/results/REPAIR_MEMORY_REPORT.md` |
 | **Faz 2A** | Refine Turn 2 silent-repair rule in `SKILL.md` (`REPAIR_MEMORY_V2_REPORT.md`), build `unsaid install` + `integrations/` + deterministic `dist/` ZIPs + `pilot/` UX kit (`26/26` tests) | Done | `eval/results/REPAIR_MEMORY_V2_REPORT.md`, `dist/SHA256SUMS.txt`, `tests/` |
-| **Faz 2B** | Execute 10–12 real-world human UX pilot tasks (`pilot/UX_PILOT_PROTOCOL.md`) | Next | — |
-| **Faz 3** | Public GitHub repository & downloadable skill/plugin release | Pending | — |
+| **Faz 2B (Simulated)** | Run 12-task **Simulated Human UX Pilot** (Baseline vs Unsaid Full Plugin on `Gemini Pro` + `gpt-oss:20b` hook) | Done (AI Simulation) | `pilot/SIMULATED_UX_PILOT_REPORT.md` (`10/12` Hit `83.3%`, `0/12` Annoying, `4.58/5` usability; Baseline `5/12` Hit, `4/12` Annoying, `3.08/5`) |
+| **Faz 3** | Public GitHub repository & downloadable skill/plugin release (optional real-human spot check / `P05`–`P06` conflict-recall polish) | Pending | — |
