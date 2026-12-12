@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 HOSTS: Tuple[str, ...] = ("antigravity", "codex", "claude", "agents-md", "ollama")
 
 _START_MARKER = "<!-- UNSAID:START -->"
@@ -35,13 +35,8 @@ def _strip_frontmatter(skill_text: str) -> str:
 def _render_agents_block(root: Optional[Path] = None) -> str:
     """Return the canonical fenced Unsaid block for ``AGENTS.md``."""
     base = root or _package_root()
-    agents_src = base / "integrations" / "AGENTS.md"
-    if agents_src.exists():
-        text = agents_src.read_text(encoding="utf-8").strip()
-        if _START_MARKER in text and _END_MARKER in text:
-            return text + "\n"
     skill_body = _strip_frontmatter((base / "skills" / "unsaid" / "SKILL.md").read_text(encoding="utf-8"))
-    return f"{_START_MARKER}\n## Unsaid Protocol\n\n{skill_body.strip()}\n{_END_MARKER}\n"
+    return f"{_START_MARKER}\n{skill_body.strip()}\n{_END_MARKER}\n"
 
 
 def _assert_not_symlink(path: Path) -> None:

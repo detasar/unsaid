@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.2.0 — experimental release candidate (2026-12-12)
+
+- Prefer complete regional action matches over wildcard coverage across conjunctions, preserving independent sends and recipient-list identity.
+- Reject explicitly invalid MCP reply-poll job IDs; order contextual host questions by dependency within priority tiers while retaining every local obligation and gate precedence.
+- Share recognized risk-action spans across coordination and scope assignment, preserving local holds before optional host extensions.
+- Add bounded optional contextual `host_gaps` to MCP analysis under the existing human stage policy, with whole-batch validation and provenance.
+- Route both hook consumers by validated top-level job/decision tags, including replies; malformed scope never falls through to other jobs.
+- Compare the full normalized question/action contract on revision replay, reject stale enqueues and notify only newly inserted pending questions with strict boolean flags.
+
+- Prepare versioned, uncompressed deterministic archives in `dist/v0.2.0/` and preserve legacy bytes. Pin CI to Ubuntu 24.04 and supported Python 3.9, 3.11 and 3.13.
+- Document phase profiles (schema version 1), decision-scoped replies, host activation boundaries and real channel requirements.
+- Preserve distinct consequential action holds across detection, CLI/MCP and hook briefs with bounded overflow. Keep one visible question at a time.
+- Skip automatic critic work when the host owns or blocks SIGALRM and retain the caller's mask. Make simulated SQLite commit-failure recovery portable to Python 3.9.
+- IntentSift is the deprecated predecessor. Earlier measured figures below are historical Unsaid 0.1.0-era evidence, not measurements of this candidate. AI-simulated UX is not a human study.
+- Link the release diagnostics, frozen experimental observations, chart and companion preprint. Keep historical benchmark scores labeled by version.
+
+
 ## Unsaid `0.1.0` — 2026-12-10 (`unsaid` orphan branch)
 
 Clean-slate architectural rebuild focused on decoupled detection, Value-of-Information triage, zero-freeze async channels, and zero-bloat prompts:

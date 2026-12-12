@@ -1,7 +1,7 @@
 # `eval/results/` — Live & Local Evaluation Artifacts
 
-- **Version:** `0.1.0`
-- **Timestamp:** `2026-12-10`
+- **Version:** `0.2.0`
+- **Timestamp:** `2026-12-12`
 - **Branch:** `unsaid`
 - **Rollback:** `git checkout v0.2.0-exp-archive` or `git checkout main`
 
@@ -27,3 +27,18 @@
 | `gemini_pro_lit50.json` | Raw v1 50-task JSON checkpoint (`24/50` ok before HTTP 429). |
 | `gemini_pro_lit50_v2.json` | Full v2 **`50/50` ok** raw transcripts and blind 3-way judge scores across all 5 benchmarks. |
 | `local_critic_academic_36.json` | Raw per-task 4-axis JSON critic predictions and latencies on Apple M5 Ollama (`gpt-oss:20b`). |
+
+## 0.2.0 experimental release
+
+Read the diagnostics alongside the frozen cases, observations and protocol. The companion note is a preprint and is not arXiv-submitted or peer reviewed. Historical figures above belong to Unsaid 0.1.0-era experiments.
+
+| File | Purpose |
+| --- | --- |
+| [UNSAID_020_DIAGNOSTICS.md](UNSAID_020_DIAGNOSTICS.md) | Release diagnostics |
+| [unsaid-020-cases.json](unsaid-020-cases.json) | Release cases |
+| [unsaid-020-confirmation.json](unsaid-020-confirmation.json) | Confirmation observations |
+| [unsaid-020-observations.json](unsaid-020-observations.json) | Experimental observations |
+| [unsaid-020.pdf](unsaid-020.pdf) | Companion preprint, not arXiv-submitted |
+| [unsaid-020.tex](unsaid-020.tex) | Preprint LaTeX source |
+| [unsaid-020-chart.png](unsaid-020-chart.png) | Companion chart |
+| [unsaid-020-protocol.md](unsaid-020-protocol.md) | Frozen protocol |

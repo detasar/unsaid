@@ -1,7 +1,7 @@
 # `scripts/` — Build & Release Automation
 
-- **Version:** `0.1.0`
-- **Timestamp:** `2026-12-10`
+- **Version:** `0.2.0`
+- **Timestamp:** `2026-12-12`
 - **Branch:** `unsaid`
 - **Rollback:** `git checkout v0.2.0-exp-archive` or `git checkout main`
 
@@ -10,4 +10,4 @@
 | File | Purpose |
 | :--- | :--- |
 | `__init__.py` | Marks `scripts` as an importable Python package for tests and automation. |
-| `build_dist.py` | Deterministic builder generating `dist/unsaid-skill.zip`, `dist/unsaid-plugin.zip`, `dist/unsaid-agents-md.zip`, and `dist/SHA256SUMS.txt`. |
+| `build_dist.py` | Deterministic builder generating `dist/v0.2.0/unsaid-skill.zip`, `dist/v0.2.0/unsaid-plugin.zip`, `dist/v0.2.0/unsaid-agents-md.zip`, and `dist/v0.2.0/SHA256SUMS.txt`. |

@@ -1,3 +1,29 @@
+# Unsaid development and release process
+
+Version: 0.2.0 experimental candidate
+Last updated: 2026-12-12
+
+1. Define a focused change and preserve existing work, historical data and release bytes.
+2. Implement the smallest complete change. Keep the measured skill and AGENTS.md frozen for this release.
+3. Run offline acceptance checks on Python 3.9, 3.11 and 3.13. Record actual exit codes and investigate failures.
+4. Have an independent reviewer check the same source candidate and test evidence. Correct findings before release.
+5. Build all three deterministic ZIPs and SHA256SUMS.txt in `dist/v0.2.0/` from the reviewed source. Verify exact checksums before distributing the archives. Use a temporary output directory while developing.
+6. Keep the release diagnostics, frozen observations and companion preprint together. AI-simulated interactions are not human-trial evidence.
+
+Python 3.9+ with the standard library is supported. Profile schema stays at version 1. Saved profiles apply until changed. Hook events and MCP registration depend on the host. Files on disk do not prove activation. Runtime paths reference the retained unzipped plugin directory. Policy-only installations rely on the host following the rules. IntentSift is the deprecated predecessor. Legacy downloads remain unchanged.
+
+## Scoped handoff candidate
+
+This follow-up keeps version 0.2.0, profile schema 1, the measured skill, integration rules and historical assets unchanged. It connects the existing local detector to optional host observations, preserves required decisions and isolates tagged hook work and reply delivery. Revision replay compares the complete normalized choice/action contract; MCP notification depends on transaction-local insertion status.
+
+Targeted offline regression checks support implementation debugging. Full multi-version acceptance and an independent review of the exact candidate remain connector/coordinator responsibilities. No new benchmark or automatic semantic-checking claim follows from these changes; release archives have not been rebuilt by this task.
+
+Correction 1 addresses wildcard coverage of independent coordinated actions, explicit invalid MCP poll routing, and contextual question ordering. Regional and spanning action recognition use the same grammar over bounded passes. Host ordering changes presentation only: local gates remain first, all local decisions retain their triage, and host dependencies retain input order within tiers. No-host and invalid-batch ordering stays unchanged.
+
+## Historical Unsaid 0.1.0-era process (retained)
+
+The measurements below predate 0.2.0 and are not release acceptance evidence.
+
 # Unsaid Process Graph
 
 - **Version:** `0.1.0`

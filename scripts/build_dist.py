@@ -11,34 +11,45 @@ from typing import Dict, Iterable, List, Optional, Tuple
 
 FIXED_ZIP_TIME: Tuple[int, int, int, int, int, int] = (2026, 12, 10, 0, 0, 0)
 
-_SKILL_STANDALONE_README = """# Unsaid Standalone Skill (v0.1.0)
+_SKILL_STANDALONE_README = """# Unsaid Standalone Skill (v0.2.0 experimental release)
 
-**Catch what was left unsaid — without freezing your flow or burying you in questions.**
-
-## Quick Install
-- **ChatGPT / Claude / Custom GPTs:** Upload this archive (or paste `unsaid/SKILL.md` into your skill / custom instructions directory).
-- **Google Antigravity / Codex CLI:** Copy `unsaid/` into your host skills directory (or run `python3 -m unsaid install --host <antigravity|codex|claude>` from the full plugin bundle).
+Copy `unsaid/SKILL.md` into a host-supported skill directory, or paste its
+contents into custom instructions. This archive contains instructions only.
+No Python detector, ledger, MCP server, hooks or external notifications run.
+See https://github.com/detasar/unsaid for full-plugin setup and limitations.
 """
+
+# Explicit release inventory: never sweep arbitrary files from a checkout.
+PACKAGE_FILES = (
+    "unsaid/__init__.py", "unsaid/__main__.py", "unsaid/brief.py",
+    "unsaid/channels.py", "unsaid/cli.py", "unsaid/detector.py",
+    "unsaid/installer.py", "unsaid/ledger.py", "unsaid/mcp_server.py",
+    "unsaid/models.py", "unsaid/pilot.py", "unsaid/preferences.py", "unsaid/voi.py",
+    "unsaid/README.md", "hooks/antigravity_hook.py", "hooks/universal_hook.py",
+    "hooks/README.md", "plugins/README.md", "plugins/antigravity/plugin.json",
+    "plugins/antigravity/hooks.json", "plugins/antigravity/mcp_config.json",
+    "plugins/universal/plugin.json", "plugins/universal/hooks.json",
+    "plugins/universal/mcp.json", "skills/README.md", "skills/unsaid/SKILL.md",
+    "integrations/README.md", "integrations/AGENTS.md", "README.md", "LICENSE",
+)
+
+
+def _source(root: Path, relative: str) -> Path:
+    """Refuse symlinks at every component of an intended source path."""
+    path = root
+    for part in Path(relative).parts:
+        path = path / part
+        if path.is_symlink():
+            raise ValueError("Refusing symlink package source: " + str(path))
+    if not path.is_file():
+        raise ValueError("Missing package source: " + str(path))
+    return path
 
 
 def _iter_tree_files(base: Path, rel_root: Path) -> List[Tuple[str, Path]]:
     """Collect sorted relative archive paths under ``base``, excluding build/cache/DB noise."""
-    collected: List[Tuple[str, Path]] = []
-    if not base.exists():
-        return collected
-    for cur_root, dirnames, filenames in os.walk(base):
-        dirnames[:] = sorted(
-            d for d in dirnames if d not in ("__pycache__", ".git", ".unsaid", "eval", "dist")
-        )
-        for fname in sorted(filenames):
-            if fname.endswith((".pyc", ".pyo", ".sqlite3", ".sqlite3-wal", ".sqlite3-shm")):
-                continue
-            full = Path(cur_root) / fname
-            if os.path.islink(full):
-                continue
-            rel = full.relative_to(rel_root).as_posix()
-            collected.append((rel, full))
-    return sorted(collected, key=lambda item: item[0])
+    return [(name, _source(rel_root, name)) for name in PACKAGE_FILES
+            if name.startswith(base.relative_to(rel_root).as_posix() + "/")]
 
 
 def _write_deterministic_zip(out_zip: Path, entries: Iterable[Tuple[str, bytes]]) -> str:
@@ -48,10 +59,10 @@ def _write_deterministic_zip(out_zip: Path, entries: Iterable[Tuple[str, bytes]]
     out_zip.parent.mkdir(parents=True, exist_ok=True)
     sorted_entries = sorted(entries, key=lambda item: item[0])
 
-    with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+    with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_STORED) as zf:
         for arcname, payload in sorted_entries:
             info = zipfile.ZipInfo(filename=arcname, date_time=FIXED_ZIP_TIME)
-            info.compress_type = zipfile.ZIP_DEFLATED
+            info.compress_type = zipfile.ZIP_STORED
             info.create_system = 3  # Unix
             is_exec = arcname.startswith("hooks/") and arcname.endswith(".py")
             mode = 0o100755 if is_exec else 0o100644
@@ -61,17 +72,31 @@ def _write_deterministic_zip(out_zip: Path, entries: Iterable[Tuple[str, bytes]]
     return hashlib.sha256(out_zip.read_bytes()).hexdigest()
 
 
+def _validate_output_path(path: Path) -> None:
+    """Reject traversal and symlinks before any output directories are created."""
+    if ".." in path.parts:
+        raise ValueError("Refusing parent traversal in output path: " + str(path))
+    absolute = path if path.is_absolute() else Path.cwd() / path
+    current = Path(absolute.anchor)
+    for part in absolute.parts[1:]:
+        current = current / part
+        if current.is_symlink():
+            raise ValueError("Refusing symlink output path: " + str(current))
+
+
 def build_all(root: Path, out_dir: Path) -> Dict[str, str]:
     """Build all three downloadable Unsaid ZIP archives and ``SHA256SUMS.txt``."""
     root = Path(root).resolve()
     out_dir = Path(out_dir)
-    if os.path.islink(out_dir):
-        raise ValueError(f"Refusing symlink output directory: {out_dir}")
+    # Validate every destination before creating or overwriting any output.
+    for path in (out_dir, *(out_dir / name for name in (
+            "unsaid-skill.zip", "unsaid-plugin.zip", "unsaid-agents-md.zip", "SHA256SUMS.txt"))):
+        _validate_output_path(path)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    skill_bytes = (root / "skills" / "unsaid" / "SKILL.md").read_bytes()
-    agents_bytes = (root / "integrations" / "AGENTS.md").read_bytes()
-    license_bytes = (root / "LICENSE").read_bytes()
+    skill_bytes = _source(root, "skills/unsaid/SKILL.md").read_bytes()
+    agents_bytes = _source(root, "integrations/AGENTS.md").read_bytes()
+    license_bytes = _source(root, "LICENSE").read_bytes()
 
     # 1. unsaid-skill.zip
     skill_entries = [
@@ -85,7 +110,7 @@ def build_all(root: Path, out_dir: Path) -> Dict[str, str]:
     for folder in ("unsaid", "hooks", "plugins", "skills", "integrations"):
         plugin_pairs.extend(_iter_tree_files(root / folder, root))
     for top_name in ("README.md", "LICENSE"):
-        top_path = root / top_name
+        top_path = _source(root, top_name)
         if top_path.exists() and not os.path.islink(top_path):
             plugin_pairs.append((top_name, top_path))
     seen = set()
@@ -121,9 +146,9 @@ def build_all(root: Path, out_dir: Path) -> Dict[str, str]:
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    """CLI entrypoint for building reproducible release archives in ``dist/``."""
+    """CLI entrypoint for building reproducible release archives in ``dist/v0.2.0/``."""
     repo_root = Path(__file__).resolve().parent.parent
-    out_dir = Path(argv[0]) if argv else (repo_root / "dist")
+    out_dir = Path(argv[0]) if argv else (repo_root / "dist" / "v0.2.0")
     checksums = build_all(repo_root, out_dir)
     for name in sorted(checksums):
         print(f"{checksums[name]}  {name}")

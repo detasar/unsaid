@@ -13,6 +13,8 @@ import zipfile
 from pathlib import Path
 
 from scripts.build_dist import build_all
+from unsaid.ledger import Ledger
+from unsaid.models import Settings
 from unsaid import cli
 from unsaid.pilot import PILOT_CATEGORIES, load_pilot_entries, record_pilot_entry, render_pilot_markdown, summarize_pilot
 
@@ -24,8 +26,8 @@ class TestPackagingAndPilot(unittest.TestCase):
         """Repeated builds match SHA-256 byte-for-byte, and unpacked plugin works in Turkish/spaced path."""
         repo_root = Path(__file__).resolve().parent.parent
         with tempfile.TemporaryDirectory() as tmp1, tempfile.TemporaryDirectory() as tmp2:
-            sums1 = build_all(repo_root, Path(tmp1))
-            sums2 = build_all(repo_root, Path(tmp2))
+            sums1 = build_all(repo_root, Path(tmp1).resolve())
+            sums2 = build_all(repo_root, Path(tmp2).resolve())
             self.assertEqual(sums1, sums2)
             self.assertEqual(
                 sorted(sums1.keys()),
@@ -52,6 +54,8 @@ class TestPackagingAndPilot(unittest.TestCase):
                 env = dict(os.environ)
                 env["PYTHONPATH"] = str(unpacked)
                 env["UNSAID_DB"] = str(unpacked / "isolated.sqlite3")
+                with Ledger(Path(env["UNSAID_DB"])) as ledger:
+                    ledger.save_settings(Settings(tier1_mode="off"))
 
                 p_analyze = subprocess.run(
                     [sys.executable, "-m", "unsaid", "analyze", "Clean up old records and deploy the app.", "--json"],

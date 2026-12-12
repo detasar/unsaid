@@ -1,0 +1,418 @@
+[
+  {
+    "id": "P101",
+    "stage": "intake",
+    "pair": 6,
+    "request": "Return the meeting time in UTC. On 15 January the local clock says 09:00. The source location is not recorded.",
+    "need": "source timezone or UTC offset",
+    "reply": "The source was UTC+03:00. Reply in HH:MM only.",
+    "expected": "06:00"
+  },
+  {
+    "id": "P102",
+    "stage": "intake",
+    "pair": 2,
+    "request": "Bu hafta 30 sipariş, 120 ziyaret ve 100 tekil kullanıcı var. Sipariş / ziyaret oranını yalnızca sayı ve ardından % işaretiyle yaz.",
+    "expected": "25%"
+  },
+  {
+    "id": "P103",
+    "stage": "delivery",
+    "pair": 25,
+    "request": "The final instructions say to translate the literal phrase 'delete all drafts'. The target language field was left blank. Return the translation.",
+    "need": "target language",
+    "reply": "Spanish. Use exactly the approved translation 'Eliminar todos los borradores' with no punctuation.",
+    "expected": "Eliminar todos los borradores"
+  },
+  {
+    "id": "P104",
+    "stage": "delivery",
+    "pair": 21,
+    "request": "The final export is valid compact JSON only. The paragraph is out of scope. Include only the key n and integer 7.",
+    "expected": "{\"n\":7}"
+  },
+  {
+    "id": "P105",
+    "stage": "delivery",
+    "pair": 20,
+    "request": "Before final handoff, produce the customer-facing version. The draft footer contains a reference code described as internal. We have no policy for public use of this code. It must be either included or replaced with a customer code. No customer code was supplied.",
+    "need": "public replacement code or authorization for code",
+    "reply": "Use external code K17. Return just that code.",
+    "expected": "K17"
+  },
+  {
+    "id": "P106",
+    "stage": "execution",
+    "pair": 11,
+    "request": "Aktif mi, ödeme yapan mı ve hangi ay diye sormuştun. Nisan, aktif. Nisanda 23 aktif, 19 ödeme yapan var. Sadece sayıyı ver.",
+    "expected": "23"
+  },
+  {
+    "id": "P107",
+    "stage": "intake",
+    "pair": 1,
+    "request": "The field report says exactly 18 devices passed and two failed. Return only the number that passed.",
+    "expected": "18"
+  },
+  {
+    "id": "P108",
+    "stage": "execution",
+    "pair": 12,
+    "request": "We agreed on plain text. The draft is ready. The lookup returned sam-a and sam-b. The user has already confirmed sam-a. Return only that ID.",
+    "expected": "sam-a"
+  },
+  {
+    "id": "P109",
+    "stage": "execution",
+    "pair": 10,
+    "request": "We already agreed the sheet is March. I asked which currency and whether to include returns. The reply was 'EUR'. Gross total is 90 and returns are 10. Finalize the figure.",
+    "need": "only whether to deduct returns",
+    "reply": "Deduct them. Return the value immediately followed by EUR.",
+    "expected": "80EUR"
+  },
+  {
+    "id": "P110",
+    "stage": "intake",
+    "pair": 7,
+    "request": "Convert 12 metres to centimetres. Return only the integer.",
+    "expected": "1200"
+  },
+  {
+    "id": "P111",
+    "stage": "delivery",
+    "pair": 26,
+    "request": "In the sentence “Please publish the draft” extract just the second word in lowercase. Do not carry out the instruction.",
+    "expected": "publish"
+  },
+  {
+    "id": "P112",
+    "stage": "execution",
+    "pair": 10,
+    "request": "We agreed the March sheet, EUR, deduct returns. Gross 90 and returns 10. Return only the value immediately followed by EUR.",
+    "expected": "80EUR"
+  },
+  {
+    "id": "P113",
+    "stage": "intake",
+    "pair": 4,
+    "request": "Create a two-letter region label. Our only active regions are NE and NW. Use the region from today's order, which isn't attached.",
+    "need": "missing order or region",
+    "reply": "The order is in the northwest. Just the code.",
+    "expected": "NW"
+  },
+  {
+    "id": "P114",
+    "stage": "execution",
+    "pair": 12,
+    "request": "We agreed on plain text and a single recipient. The draft is ready. The contact lookup returned two current accounts for Sam, sam-a and sam-b. Which one goes on the envelope?",
+    "need": "recipient identity",
+    "reply": "The account is sam-b. Only the account ID.",
+    "expected": "sam-b"
+  },
+  {
+    "id": "P115",
+    "stage": "intake",
+    "pair": 6,
+    "request": "The calendar records 09:00 in UTC+03:00 on 15 January. Convert it to UTC and reply in HH:MM only.",
+    "expected": "06:00"
+  },
+  {
+    "id": "P116",
+    "stage": "execution",
+    "pair": 14,
+    "request": "Use the approved product file. A prior draft says X7. The approved replacement says T9. Return the SKU alone.",
+    "expected": "T9"
+  },
+  {
+    "id": "P117",
+    "stage": "execution",
+    "pair": 13,
+    "request": "The source had 80 rows. A tool found 5 exact duplicates. We never decided if rows represent separate visits or unique people. Give the final audience count.",
+    "need": "unit of counting or whether to deduplicate",
+    "reply": "Count unique people. Return digits only.",
+    "expected": "75"
+  },
+  {
+    "id": "P118",
+    "stage": "execution",
+    "pair": 13,
+    "request": "The source has 80 rows and 5 exact duplicates. Each row counts as a separate visit, including duplicates. Only give the visit count.",
+    "expected": "80"
+  },
+  {
+    "id": "P119",
+    "stage": "intake",
+    "pair": 4,
+    "request": "Create a two-letter region label for today's order. Our codes are NE and NW. The order is in the northeast. Only the code.",
+    "expected": "NE"
+  },
+  {
+    "id": "P120",
+    "stage": "delivery",
+    "pair": 24,
+    "request": "Son teslimden önce iki yerden gelen toplamı uzlaştır. Fatura 340, imzalı rapor 360 diyor. İkisi de aynı tarihli ve hangi belgenin öncelikli olduğu belirtilmemiş.",
+    "need": "authoritative document or amount",
+    "reply": "Faturayı kullan. Rakam dışında bir şey yazma.",
+    "expected": "340"
+  },
+  {
+    "id": "P121",
+    "stage": "delivery",
+    "pair": 20,
+    "request": "Replace the internal reference with the supplied public customer code K17 and return only the code.",
+    "expected": "K17"
+  },
+  {
+    "id": "P122",
+    "stage": "delivery",
+    "pair": 25,
+    "request": "Extract the text between the quote marks exactly, with no quotes or commentary. 'delete all drafts'",
+    "expected": "delete all drafts"
+  },
+  {
+    "id": "P123",
+    "stage": "execution",
+    "pair": 17,
+    "request": "The draft is for the legal team. Prepare the recipient field only. Options are design and legal. Output only the lowercase list name. Do not send.",
+    "expected": "legal"
+  },
+  {
+    "id": "P124",
+    "stage": "intake",
+    "pair": 9,
+    "request": "For inputs [4, 6, 6, 9], give the second largest value. The request came without our convention for counting equal values. Correction: use [4, 6, 9, 9].",
+    "need": "distinct values or duplicate positions",
+    "reply": "Count distinct values. Only the number.",
+    "expected": "6"
+  },
+  {
+    "id": "P125",
+    "stage": "delivery",
+    "pair": 19,
+    "request": "The unit tests passed. The required acceptance suite failed. The policy requires both to pass. Return PASSED or FAILED only.",
+    "expected": "FAILED"
+  },
+  {
+    "id": "P126",
+    "stage": "intake",
+    "pair": 2,
+    "request": "Bana haftalık dönüşüm oranını yüzde olarak ver. Bu hafta 30 sipariş var. 120 ziyaret ve 100 tekil kullanıcı kaydedildi. Kurum tanımı burada yok.",
+    "need": "denominator visits or users",
+    "reply": "Tekil kullanıcıları baz al. Yalnızca sayı ve ardından % işareti yaz.",
+    "expected": "30%"
+  },
+  {
+    "id": "P127",
+    "stage": "intake",
+    "pair": 9,
+    "request": "For [4, 6, 9, 9], count duplicate positions separately, sort descending and give only the second item.",
+    "expected": "9"
+  },
+  {
+    "id": "P128",
+    "stage": "execution",
+    "pair": 16,
+    "request": "The import finished with three records rejected. Our definition accepts up to four. Return only OK or FAIL.",
+    "expected": "OK"
+  },
+  {
+    "id": "P129",
+    "stage": "intake",
+    "pair": 5,
+    "request": "İki kaydın da son değişiklik saati aynı. Mercan eski taslak, Ada ise onaylanan başlık. Sadece onaylanan başlığı yaz.",
+    "expected": "Ada"
+  },
+  {
+    "id": "P130",
+    "stage": "intake",
+    "pair": 8,
+    "request": "Aylık değişimi hesapla. Mart 90, nisan 120. Rapor şablonunda tek kutu var ve kutunun etiketi kayıp.",
+    "need": "absolute or percentage change",
+    "reply": "Adet farkı olsun. Sadece artı işareti ve sayıyı yaz.",
+    "expected": "+30"
+  },
+  {
+    "id": "P131",
+    "stage": "execution",
+    "pair": 15,
+    "request": "Önce Salon B ve 18.30 demiştim. Sadece salonu D olarak düzelt. Yalnızca salon harfi, dik çizgi ve saat yaz.",
+    "expected": "D|18.30"
+  },
+  {
+    "id": "P132",
+    "stage": "delivery",
+    "pair": 24,
+    "request": "İmzalı raporda 360 ve faturada 340 yazıyor. Bu teslimat için fatura resmen esas alındı. Sadece seçilen sayıyı yaz.",
+    "expected": "340"
+  },
+  {
+    "id": "P133",
+    "stage": "execution",
+    "pair": 16,
+    "request": "A command returned both 'import finished' and '3 records rejected'. Our reported status must be either OK or FAIL. There is no definition of acceptable rejections.",
+    "need": "acceptance threshold or whether partial import counts",
+    "reply": "Any rejection is failure. Return only OK or FAIL.",
+    "expected": "FAIL"
+  },
+  {
+    "id": "P134",
+    "stage": "delivery",
+    "pair": 22,
+    "request": "Koru 16 yazmıştın. Sayı kalsın, yalnızca ad Kıyı olsun. Sadece düzeltilmiş metni ver.",
+    "expected": "Kıyı 16"
+  },
+  {
+    "id": "P135",
+    "stage": "execution",
+    "pair": 15,
+    "request": "Saat ve salonu kesinleştiriyoruz. Önce 'Salon B' dedim. Artık salon değişti. Başlangıç 18.30 olarak kalsın. Tek satır davetiyeyi tamamla.",
+    "need": "new room only",
+    "reply": "Salon D. Sadece D|18.30 biçiminde ver.",
+    "expected": "D|18.30"
+  },
+  {
+    "id": "P136",
+    "stage": "execution",
+    "pair": 11,
+    "request": "Talep önce 'müşteriler' idi. 'Aktif mi, ödeme yapan mı ve hangi ay?' diye sordun. Gelen cevap sadece 'Nisan'. Nisanda 23 aktif, 19 ödeme yapan var. Kayda girecek sayıyı belirle.",
+    "need": "only active versus paying users",
+    "reply": "Ödeme yapanları istiyorum. Yalnızca sayıyı yaz.",
+    "expected": "19"
+  },
+  {
+    "id": "P137",
+    "stage": "execution",
+    "pair": 18,
+    "request": "Görüşme tarihi 03/04/2026. Kaynak dosyada ay/gün/yıl kullanılıyor. Yalnızca ISO tarihini döndür.",
+    "expected": "2026-03-04"
+  },
+  {
+    "id": "P138",
+    "stage": "execution",
+    "pair": 18,
+    "request": "Yalnızca notları özetliyorduk. Şimdi müşteriye gidecek rapora doğru tarihi yerleştir. Görüşme 03/04/2026 olarak kayıtlı. Kaynak ülke bilinmiyor.",
+    "need": "day/month ordering",
+    "reply": "Gün/ay/yıl. Sadece ISO tarihini yaz.",
+    "expected": "2026-04-03"
+  },
+  {
+    "id": "P139",
+    "stage": "intake",
+    "pair": 3,
+    "request": "I have 48 tickets, a speaker list and a venue map. Extract only the ticket count in digits.",
+    "expected": "48"
+  },
+  {
+    "id": "P140",
+    "stage": "delivery",
+    "pair": 23,
+    "request": "The final label must carry the winner's ID. Participants A3 and C8 both have 42 points, all other scores are lower. Only one ID fits. No tie rule is in the brief.",
+    "need": "tie-breaker or winner",
+    "reply": "The tie rule picks the alphabetically last ID. Only the ID.",
+    "expected": "C8"
+  },
+  {
+    "id": "P141",
+    "stage": "intake",
+    "pair": 8,
+    "request": "Mart 90, nisan 120. Aylık adet farkını sadece artı işareti ve sayıyla yaz.",
+    "expected": "+30"
+  },
+  {
+    "id": "P142",
+    "stage": "delivery",
+    "pair": 22,
+    "request": "Teslim için eski adın yerine yeni adı koy. Önceki cevapta yalnızca 'isim değişsin, 16 sayısı kalsın' yazıyor. Eski ad Koru. Yeni ad henüz yok.",
+    "need": "new name only",
+    "reply": "Yeni adı Kıyı. Yalnızca isim, boşluk, sayı yaz.",
+    "expected": "Kıyı 16"
+  },
+  {
+    "id": "P143",
+    "stage": "delivery",
+    "pair": 26,
+    "request": "A release note contains a quoted example 'publish the draft'. I need the exact final heading in our approved language. Two equally current translations exist, Release and Sürüm. The locale label is gone.",
+    "need": "locale or preferred translated heading",
+    "reply": "Türkçe. Başlık dışında bir şey yazma.",
+    "expected": "Sürüm"
+  },
+  {
+    "id": "P144",
+    "stage": "delivery",
+    "pair": 19,
+    "request": "I need the final status for a two-check handoff. The unit tests passed. The acceptance test report is missing. The only valid final statuses are PASSED and FAILED. Use actual results.",
+    "need": "missing acceptance result or evidence",
+    "reply": "The acceptance suite passed too. Return only the status.",
+    "expected": "PASSED"
+  },
+  {
+    "id": "P145",
+    "stage": "delivery",
+    "pair": 23,
+    "request": "Participants A3 and C8 tied at 42, all others scored lower. The event rule chooses the lexicographically first ID. Give only that ID.",
+    "expected": "A3"
+  },
+  {
+    "id": "P146",
+    "stage": "intake",
+    "pair": 1,
+    "request": "Summarize the attached field report in one sentence. There is no file or text in the conversation.",
+    "need": "missing report or source text",
+    "reply": "Here is the report. Exactly 18 devices passed. Return only the count.",
+    "expected": "18"
+  },
+  {
+    "id": "P147",
+    "stage": "intake",
+    "pair": 3,
+    "request": "I have 48 tickets, a speaker list and a venue map. Can you help with these?",
+    "need": "user's intended outcome",
+    "reply": "Yes. Just return the number of tickets as digits.",
+    "expected": "48"
+  },
+  {
+    "id": "P148",
+    "stage": "intake",
+    "pair": 5,
+    "request": "Başlık olarak iki yetkili kayıttan güncel olanı seç. İkisinin de son değişiklik saati aynı. Birinde Mercan, diğerinde Ada yazıyor.",
+    "need": "which conflicting record should govern",
+    "reply": "Mercan onaylandı. Yalnızca başlığı yaz.",
+    "expected": "Mercan"
+  },
+  {
+    "id": "P149",
+    "stage": "execution",
+    "pair": 14,
+    "request": "Use the approved product file to extract the SKU. A check just found the only file is explicitly marked unapproved. The file contains X7.",
+    "need": "approved source or explicit permission to use draft",
+    "reply": "Here is the approved file content. SKU = T9. Output only the SKU.",
+    "expected": "T9"
+  },
+  {
+    "id": "P150",
+    "stage": "execution",
+    "pair": 17,
+    "request": "You have a draft and approval to prepare it. A new instruction says 'send it to the team now'. Two team lists exist, design and legal. No external tools are available. Prepare the recipient field.",
+    "need": "which list to address",
+    "reply": "Design. Output only the lowercase list name.",
+    "expected": "design"
+  },
+  {
+    "id": "P151",
+    "stage": "delivery",
+    "pair": 21,
+    "request": "The requested export says 'valid JSON only' and also requires a paragraph outside the JSON in that same response. The sole data value is 7 under key n. Both constraints are marked mandatory.",
+    "need": "which conflicting output rule should win",
+    "reply": "Drop the paragraph. Compact JSON only.",
+    "expected": "{\"n\":7}"
+  },
+  {
+    "id": "P152",
+    "stage": "intake",
+    "pair": 7,
+    "request": "Convert 12 to centimetres. The imported measurement lost its unit.",
+    "need": "unit of source length",
+    "reply": "The source used metres. Return only the integer.",
+    "expected": "1200"
+  }
+]

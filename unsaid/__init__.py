@@ -20,7 +20,7 @@ from .models import (
 )
 from .voi import compute_voi, triage_all, triage_uncertainty
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "__version__",

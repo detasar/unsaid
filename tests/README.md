@@ -1,7 +1,7 @@
 # `tests/` — Offline Unit & Integration Tests
 
-- **Version:** `0.1.0`
-- **Timestamp:** `2026-12-10`
+- **Version:** `0.2.0`
+- **Timestamp:** `2026-12-12`
 - **Branch:** `unsaid`
 - **Rollback:** `git checkout v0.2.0-exp-archive` or `git checkout main`
 
@@ -22,3 +22,14 @@ python3 -m unittest discover -s tests -v
 | `test_channels.py` | Telegram 1-tap Inline Keyboard (`callback_query`) & free-text matching, wrong-sender rejection, `LocalWatchChannel`, and CLI commands. |
 | `test_installer.py` | Dry-run safety, all-host install/status/uninstall in paths with spaces & Turkish characters, `AGENTS.md` idempotency, and symlink refusal. |
 | `test_packaging_and_pilot.py` | Deterministic `dist/` SHA-256 ZIP builds, unpacked portability smoke checks, and Live Human UX Pilot `0600` logging + Go/No-Go math. |
+| `test_release_contract.py` | Experimental release versions, packaged CLI/MCP action identity, all hook holds under memory clipping, exact operand scopes, symlink-safe builds, bounded repetition and blocked SIGALRM fallback. |
+| `test_phase_preferences.py` | Saved phase profiles, explicit stage selection and CLI/MCP preference parity. |
+| `test_review_invariants.py` | Scoped delivery, untrusted data framing and required holds across sensitivity settings. |
+
+## Handoff regression matrix
+
+The detector tests cover recognized action categories on both sides of coordinated scope boundaries, single sends with multiple recipients, literal/path opacity, deduplication and modifier locality. MCP tests exercise advertised schema and real `tools/call` handling, all-or-nothing optional validation, collisions, local gate priority, stage profiles and mocked notification replay. Ledger tests compare the complete normalized choice/action contract and reject stale replay after delivery. Both hook formats exercise job aliases, exact decisions with unknown tools/stale revisions, independent work, malformed tags and reply isolation; existing 4+1+0 delivery checks remain.
+
+These tests use isolated temporary ledgers and offline or mocked backends. The connector runs the full acceptance matrix on the candidate; targeted debugging checks do not establish independent review or host activation.
+
+Correction regressions also compare complete coordinated dispatch identities in either order (including drafts and multiple recipients), reject explicit invalid poll jobs through real MCP responses with two isolated jobs, and preserve host dependency order under saved stage profiles while retaining local gates, high-impact obligations and human ownership.

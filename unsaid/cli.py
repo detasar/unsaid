@@ -16,6 +16,8 @@ from .detector import analyze_prompt
 from .installer import HOSTS, host_status, install_host, uninstall_host
 from .ledger import Ledger, default_db_path
 from .mcp_server import serve
+from .preferences import (STAGES, CHANNELS, ProfileStore, default_profile, inspect_profile,
+                          read_profile_fd, validate_profile)
 from .models import IMPACTS, OWNERS, SENSITIVITIES, STRATEGIES, Settings
 from .pilot import (
     PILOT_ARMS,
@@ -33,6 +35,14 @@ def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="unsaid", description="Unsaid uncertainty & async clarification CLI")
     sub = parser.add_subparsers(dest="command", required=True)
 
+    prefs = sub.add_parser("preferences", help="Human-only persistent phase preferences")
+    pref_sub = prefs.add_subparsers(dest="preferences_op", required=True)
+    for operation in ("setup", "show", "edit"):
+        pref_sub.add_parser(operation)
+    pref_set = pref_sub.add_parser("set", help="Import a complete v1 profile with human confirmation")
+    pref_set.add_argument("--file", required=True)
+    pref_set.add_argument("--confirm", action="store_true", help="Explicitly confirm replacing the human profile")
+
     setup = sub.add_parser("setup", help="Configure sensitivity, strategy, ownership, and Tier 1 detector")
     setup.add_argument("--sensitivity", choices=SENSITIVITIES)
     setup.add_argument("--strategy", choices=tuple(STRATEGIES))
@@ -44,6 +54,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
     analyze = sub.add_parser("analyze", help="Analyze a prompt with Tier 0 / Tier 1 detector and VoI triage")
     analyze.add_argument("prompt")
+    analyze.add_argument("--stage", choices=STAGES)
     analyze.add_argument("--project", default="default")
     analyze.add_argument("--sensitivity", choices=SENSITIVITIES)
     analyze.add_argument("--strategy", choices=tuple(STRATEGIES))
@@ -128,10 +139,90 @@ def _build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _choose(label: str, choices: tuple, current: str) -> str:
+    """Ask a bounded human choice; Enter preserves the current value."""
+    while True:
+        print(f"{label} ({'/'.join(choices)}) [{current}]: ", end="", file=sys.stderr, flush=True)
+        value = input().strip() or current
+        if value in choices:
+            return value
+        print("Choose one of the listed values.", file=sys.stderr)
+
+
+def _preferences(args: argparse.Namespace) -> int:
+    """Read or explicitly save human preferences; never called by hooks or MCP."""
+    operation = args.preferences_op
+    if operation == "show":
+        print(json.dumps(inspect_profile(default_db_path()), sort_keys=True))
+        return 0
+    interactive = sys.stdin.isatty() and sys.stderr.isatty()
+    if operation != "set" and not interactive:
+        raise ValueError("setup/edit require a human terminal; use set --file PATH --confirm")
+    with ProfileStore(default_db_path(), create=True) as store:
+        original = store.read()
+        if operation == "setup" and original is not None:
+            print("Preferences already exist; use preferences edit to change them.", file=sys.stderr)
+            return 0
+        if operation == "edit" and original is None:
+            raise ValueError("no saved profile; use preferences setup")
+        value = validate_profile(original) if original is not None else default_profile()
+        if operation == "set":
+            source = Path(args.file).expanduser()
+            with ProfileStore(source) as source_store:
+                if source_store.fd is None:
+                    raise ValueError("profile input directory unavailable")
+                fd = os.open(source.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK,
+                             dir_fd=source_store.fd)
+                try:
+                    value = read_profile_fd(fd)
+                finally:
+                    os.close(fd)
+        else:
+            print("Low includes minor gaps; medium meaningful and critical; high critical. "
+                  "Practical uses context; detailed adds local checks; research adds authorized sources. "
+                  "Ownership controls delegated choices, never permission for irreversible action.", file=sys.stderr)
+            mode = _choose("Human preferences", ("defaults", "customize", "later"),
+                           "customize" if operation == "edit" else "defaults")
+            if mode == "later":
+                return 0
+            if mode == "defaults":
+                value = default_profile()
+            else:
+                for stage in STAGES:
+                    fields = value["stages"][stage]
+                    mode = _choose(stage, ("keep", "customize"), "keep")
+                    if mode == "keep":
+                        continue
+                    fields["sensitivity"] = _choose("Sensitivity", SENSITIVITIES, fields["sensitivity"])
+                    fields["strategy"] = _choose("Strategy", tuple(STRATEGIES), fields["strategy"])
+                    for impact in IMPACTS:
+                        fields["ownership"][impact] = _choose(impact + " impact owner", OWNERS,
+                                                              fields["ownership"][impact])
+                value["channel"] = _choose("Preferred channel", CHANNELS, value["channel"])
+        print(json.dumps(value, sort_keys=True), file=sys.stderr)
+        confirmed = operation == "set" and args.confirm
+        if not confirmed:
+            if not interactive:
+                raise ValueError("saving requires explicit --confirm from the human")
+            confirmed = _choose("Save these preferences?", ("no", "yes"), "no") == "yes"
+        if not confirmed:
+            return 0
+        store.save(value, original)
+        print(json.dumps({"saved": True, "profile": value}, sort_keys=True))
+    return 0
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     """Execute the Unsaid CLI command and return process exit code."""
     parser = _build_parser()
     args = parser.parse_args(argv)
+
+    if args.command == "preferences":
+        try:
+            return _preferences(args)
+        except (ValueError, OSError, EOFError) as exc:
+            print("Preferences: " + str(exc), file=sys.stderr)
+            return 2
 
     if args.command == "mcp":
         serve()
@@ -145,6 +236,10 @@ def main(argv: Optional[List[str]] = None) -> int:
             python_bin=args.python_bin,
         )
         print(json.dumps(res, sort_keys=True, ensure_ascii=False))
+        if not args.dry_run and sys.stdin.isatty() and sys.stderr.isatty():
+            if not inspect_profile(default_db_path())["available"]:
+                print("Optional human preferences: python3 -m unsaid preferences setup", file=sys.stderr)
+                _preferences(argparse.Namespace(preferences_op="setup"))
         return 0
 
     if args.command == "uninstall":
@@ -221,7 +316,13 @@ def main(argv: Optional[List[str]] = None) -> int:
                 ollama_model=cur.ollama_model,
                 tier1_mode=args.tier1 or cur.tier1_mode,
             )
-            res = analyze_prompt(args.prompt, settings=settings, ledger=ledger, project_key=args.project)
+            try:
+                res = analyze_prompt(args.prompt, settings=settings, ledger=ledger,
+                                     project_key=args.project, stage=args.stage)
+            except (ValueError, OSError) as exc:
+                print("Analysis: " + str(exc), file=sys.stderr)
+                return 2
+            settings = Settings.from_mapping(res.effective["settings"])
             if args.json:
                 print(json.dumps(res.to_dict(), sort_keys=True, ensure_ascii=False))
             else:
@@ -232,6 +333,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                     sensitivity=settings.sensitivity,
                 )
                 print(brief if brief else "[Unsaid] Clear — 0 bytes would be injected.")
+                print(json.dumps({"effective": res.effective}, sort_keys=True), file=sys.stderr)
             return 0
 
         if args.command == "watch":

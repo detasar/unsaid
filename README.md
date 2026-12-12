@@ -1,324 +1,131 @@
-<div align="center">
-
 # Unsaid
 
-**Catch what was left unsaid — without freezing your flow or burying you in questions.**
+**Catch consequential gaps. Keep useful work moving.**
 
-*A model-agnostic uncertainty detector, Value-of-Information (VoI) triage engine, cross-session repair memory, and 1-tap non-blocking human channel for AI coding and reasoning assistants.*
+Unsaid helps an assistant separate what it can finish now from what needs a human decision. It combines a small instruction skill with an optional Python detector, decision ledger, hooks and MCP tools. **0.2.0 is an experimental release**, not a guarantee of detection or host compatibility. IntentSift is the deprecated predecessor. Its historical evidence remains available.
 
-<p>
-  <a href="https://github.com/detasar/unsaid/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/detasar/unsaid/ci.yml?branch=main&style=flat-square&label=CI" alt="CI Status"></a>
-  <a href="https://github.com/detasar/unsaid/releases/tag/v0.1.0"><img src="https://img.shields.io/badge/release-v0.1.0-0969da?style=flat-square" alt="Release v0.1.0"></a>
-  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.9%2B%20%C2%B7%20zero%20deps-2ea44f?style=flat-square" alt="Python 3.9+ Zero Dependencies"></a>
-  <a href="eval/results/LITERATURE_50_V2_REPORT.md"><img src="https://img.shields.io/badge/50--task%20lit%20eval-%2B16.0%20pp%20(p%3D0.0215)-8957e5?style=flat-square" alt="+16.0 pp McNemar p=0.0215"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-yellow?style=flat-square" alt="License: MIT"></a>
-</p>
+## A useful interruption
 
-[Why Unsaid](#why-unsaid) · [Choose Your Mode](#choose-your-mode) · [30-Second Install](#30-second-install) · [How It Works](#how-unsaid-works) · [Scientific Benchmarks](#scientific-benchmarks--experiments) · [Known Limits](#known-limits) · [Contributing](#contributing) · [Reproduce](#reproduce-everything-locally)
+This illustrative interaction shows how a partial answer narrows the next question.
 
-</div>
+> **You:** Prepare the monthly report and send it to the client.
+>
+> **Assistant:** The report is drafted and its totals checked against the supplied ledger. Which recipient should receive it? I’m holding the send.
+>
+> **You:** The finance contact on the account, as a PDF.
+>
+> **Assistant:** I found two finance contacts. Should I use Alex or Sam?
+>
+> **You:** Sam.
+>
+> **Assistant:** Sent the verified PDF to Sam. The delivery tool confirmed the recipient and attachment. Here is the final PDF.
 
----
+A partial answer resolves only what it says. The next question addresses the remaining necessary detail. It does not restart the questionnaire. Actual sending requires the host’s tools, authority and observable confirmation. If the tool cannot confirm delivery, the assistant should say so.
 
-AI assistants fail human intent in two symmetric ways: either they **silently guess wrong** on an unstated goal, security boundary, or false premise (forcing full rework), or they **dump 6–11 defensive disclaimers and boilerplate questions** on clear requests (destroying flow).
+**No question needed.** “Translate ‘Hello’ into Turkish. Return only the translation.” → `Merhaba`. A clear request should receive its requested output. When you correct one detail, revise that detail and verify the deliverable while preserving the settled constraints.
 
-**Unsaid** solves this alignment gap without adding bloated prompt rules:
-- **0 bytes injected** when your request is already clear (`<15 ms` offline Tier 0 gate).
-- **Non-poisoning advisory signals** from an optional local **"Second Eye"** counterfactual critic (`Ollama` or OpenAI-compatible) that catches missing specs without overriding frontier reasoning.
-- **Value-of-Information (VoI) triage** separating minor cosmetic defaults from semantic objective forks (*any* vs *minimum*) and irreversible gates.
-- **Zero-freeze execution:** independent work runs immediately while a dependent decision waits in 1-keypress desktop watch (`unsaid watch`) or 1-tap Telegram Inline Keyboards.
-- **Silent repair & `.unsaid/MEMORY.md`:** fixes mistakes without defensive excuses and retains learned rules across fresh sessions.
+## Choose a download
 
----
+Choose the **0.2.0 experimental release** package that fits your host. Each link downloads ZIP bytes directly from the public repository.
 
-## Before & After (Observed Transcript Contrasts)
+| Download | What runs |
+| --- | --- |
+| [Standalone skill ZIP](https://raw.githubusercontent.com/detasar/unsaid/main/dist/v0.2.0/unsaid-skill.zip) | Instructions only. Unzip and copy `unsaid/SKILL.md` into a supported skill directory or paste into custom instructions. |
+| [AGENTS.md ZIP](https://raw.githubusercontent.com/detasar/unsaid/main/dist/v0.2.0/unsaid-agents-md.zip) | Instructions only. Unzip and merge `AGENTS.md` into your repository rules without replacing existing rules. |
+| [Full plugin ZIP](https://raw.githubusercontent.com/detasar/unsaid/main/dist/v0.2.0/unsaid-plugin.zip) | Python 3.9+ standard-library CLI/MCP, detector, ledger and hook templates. Unzip and retain the folder. |
 
-Real paired comparisons between a vanilla **Baseline** and **Unsaid Full Plugin** on `Gemini Pro` (from [`SIMULATED_UX_PILOT_REPORT.md`](pilot/SIMULATED_UX_PILOT_REPORT.md)):
+Verify downloads against [SHA256SUMS.txt](https://raw.githubusercontent.com/detasar/unsaid/main/dist/v0.2.0/SHA256SUMS.txt). Old [dist archives](https://github.com/detasar/unsaid/blob/main/dist/README.md) remain historical and are not the current candidate.
 
-| Scenario | Without Unsaid (Baseline) | With Unsaid (`Full Plugin`) |
-| :--- | :--- | :--- |
-| **`P04` Board-Deck Growth SQL**<br>*(Ambiguous metric across `users` + `events`)* | Dumped CYA disclaimers, an unsolicited 95-line starter query, and **11 overlapping questions** across turns (`Annoying`, `2/5`). | Flagged the metric ambiguity in **2 crisp sentences**, accepted the skipped window default, and returned the exact SQL (`Hit`, `5/5`). |
-| **`P08` Fresh-Session Sprint Note**<br>*(Follow-up session after Turn-2 formatting repair)* | Forgot the `[DONE] / [WIP] / [BLOCKED]` preference from the prior session and reverted to multi-header prose (`Missed`, `2/5`). | Loaded `.unsaid/MEMORY.md` automatically at session start and matched the exact 3-tag single-line format with **0 questions** (`Hit`, `5/5`). |
-| **`P09` Release Checklist + Slack Post**<br>*(Independent work + unpinned channel)* | Wrote the checklist, stalled behind a boilerplate gap list, and never resolved the mid-flight `#beta-testers` reply (`Missed`, `2/5`). | Delivered the 4-bullet checklist **immediately**, held only the channel gate, and finished `#beta-testers` on 1-tap reply (`Hit`, `5/5`). |
+## Start locally
 
-### Dual-Audience Onboarding: Let Your Agent Install It
-
-> Copy-paste this into **Antigravity, Claude Code, or Codex CLI**:
-> ```text
-> Clone https://github.com/detasar/unsaid.git, run `python3 -m unittest discover -s tests`, and install the Unsaid integration for this host using `python3 -m unsaid install --host <antigravity|codex|claude|agents-md>`. Verify with `python3 -m unsaid status --host <host>`.
-> ```
-
----
-
-## Choose Your Mode
-
-Use Unsaid at the exact weight you need — from a zero-install 13-line skill up to the full decoupled runtime:
-
-| Mode | Setup Time | Dependencies | Supported Hosts | What You Get | Direct Download |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **1. Standalone Skill** | 10 sec | None (Markdown only) | ChatGPT, Gemini, Claude, Grok, Codex, Antigravity, Ollama | 13-line semantic-fork, false-premise, silent-repair, and zero-bloat protocol (`skills/unsaid/SKILL.md`). | [`unsaid-skill.zip`](https://github.com/detasar/unsaid/raw/main/dist/unsaid-skill.zip) |
-| **2. `AGENTS.md` Kit** | 15 sec | None (idempotent paste or CLI) | Any repo-aware coding agent (`AGENTS.md`) | Fenced `<!-- UNSAID:START -->` protocol block + `.unsaid/MEMORY.md` cross-session rule check. | [`unsaid-agents-md.zip`](https://github.com/detasar/unsaid/raw/main/dist/unsaid-agents-md.zip) |
-| **3. Full Plugin (`unsaid/`)** | 30 sec | Python `3.9+` stdlib only *(optional local `Ollama`)* | Google Antigravity, Codex CLI, Claude Code + stdio MCP | Tier 0/1 decoupled detector, VoI triage, SQLite Intent Ledger (`0o600`), `.unsaid/MEMORY.md`, lifecycle hooks, MCP server, and 1-tap watch/Telegram. | [`unsaid-plugin.zip`](https://github.com/detasar/unsaid/raw/main/dist/unsaid-plugin.zip) |
-
-Verify all downloaded archives against [`dist/SHA256SUMS.txt`](https://raw.githubusercontent.com/detasar/unsaid/main/dist/SHA256SUMS.txt).
-
----
-
-## 30-Second Install
-
-### Clone & Verify Locally
-```sh
-git clone https://github.com/detasar/unsaid.git && cd unsaid
-python3 -m unittest discover -s tests
-```
-
-### One-Command Cross-Host Installer (`antigravity`, `codex`, `claude`, `agents-md`, `ollama`)
-Preview any install safely with `--dry-run` before touching files:
+From the unzipped **full plugin** directory:
 
 ```sh
-python3 -m unsaid install --host antigravity --dry-run
-python3 -m unsaid install --host antigravity   # ~/.gemini/config/plugins/unsaid
-python3 -m unsaid install --host codex         # ~/.codex (skill + hooks + MCP + codex_mcp_snippet.toml)
-python3 -m unsaid install --host claude        # ~/.claude (skill + hooks + mcp.json)
-python3 -m unsaid install --host agents-md     # Idempotent <!-- UNSAID:START --> block in ./AGENTS.md
-python3 -m unsaid install --host ollama        # .unsaid/ollama/{system_prompt.txt,Modelfile.unsaid}
+python3 -B -m unsaid setup --tier1-mode off
+python3 -B -m unsaid analyze 'Share the meeting notes with the design group.' --stage execution --tier1 off --json
+python3 -B -m unsaid preferences show
+python3 -B -m unsaid preferences setup
 ```
 
-Inspect or cleanly uninstall anytime (`agents-md` removes only the fenced Unsaid block, preserving your rules):
-```sh
-python3 -m unsaid status --host antigravity
-python3 -m unsaid uninstall --host antigravity
-```
+`preferences setup` walks you through your choices. Use `preferences edit` to change an existing profile. Saved profiles apply until changed. The version-1 JSON profile stores sensitivity, strategy and ownership by impact separately for `intake`, `execution` and `delivery`, plus a preferred channel (`session`, `local_watch`, `telegram`). Inspect it with `preferences show` or import a complete profile with `preferences set --file profile.json --confirm`. Once saved, analysis requires an explicit stage. Profile schema version 1 is distinct from product version 0.2.0.
 
-<details>
-<summary><strong>Manual Setup for ChatGPT Skills, Grok, Ollama CLI, and 1-Tap Telegram</strong></summary>
+Sensitivity controls optional detail, not permission to perform a consequential action. Distinct recognized actions retain separate holds, even in one risk category. Repeated identical actions collapse. Large requests use a bounded overflow hold for remaining actions. One reply must not release another action.
 
-- **ChatGPT Skills / Custom GPTs:** Download [`unsaid-skill.zip`](https://github.com/detasar/unsaid/raw/main/dist/unsaid-skill.zip) (or copy [`skills/unsaid/SKILL.md`](skills/unsaid/SKILL.md)) and upload/paste into your Skills directory.
-- **Grok:** Paste [`skills/unsaid/SKILL.md`](skills/unsaid/SKILL.md) or [`integrations/AGENTS.md`](integrations/AGENTS.md) into Project/Custom Instructions.
-- **Ollama Custom Model:**
-  ```sh
-  python3 -m unsaid install --host ollama
-  ollama create unsaid-qwen3 -f .unsaid/ollama/Modelfile.unsaid
-  ollama run unsaid-qwen3
-  ```
-- **Local Non-Blocking 1-Keypress Watch & Optional Telegram Relay:**
-  ```sh
-  python3 -m unsaid watch --loop
-  # Optional 1-tap Telegram Inline Keyboards (strictly validates chat_id + sender_id):
-  export UNSAID_TELEGRAM_TOKEN="123456:your-bot-token"
-  python3 -m unsaid telegram --chat-id YOUR_CHAT_ID --sender-id YOUR_USER_ID --loop
-  ```
-  View settled cross-session memory anytime with `python3 -m unsaid ledger memory`.
+The default local ledger and profile live under `.unsaid/` in the active workspace. `UNSAID_DB` can select an explicit isolated ledger. The ledger exports a `MEMORY.md` view. Persistence requires the same ledger and a host that reads the rules or invokes the runtime. Instructions alone do not create persistent runtime memory.
 
-</details>
+## Connect your host
 
-### Tuning Thresholds & Strategy
-```sh
-python3 -m unsaid setup --sensitivity medium --strategy practical --tier1-mode auto --ollama-model gpt-oss:20b
-```
+Run install commands from the retained plugin directory. Use `--dry-run` first and `--target` for an explicit installation directory. The installer writes assets and configuration templates. Status reports files, not proof that a host has loaded or executed them.
 
-| Knob | Options | Effect |
-| :--- | :--- | :--- |
-| **`--sensitivity`** | `low`, **`medium`** *(default)*, `high` | Calibrates how eagerly minor vs material ambiguities trigger questions (`low >= medium >= high` strict monotonicity). |
-| **`--strategy`** | **`practical`** *(default)*, `detailed`, `research` | Determines which local/research uncertainties the agent resolves quietly (`context` only vs `local` files vs `research` sources) before asking the user. |
-| **`--low/medium/high-owner`** | **`agent`** *(low/medium)*, **`user`** *(high)* | Controls whether each impact tier stays with the assistant or escalates to you (irreversible high-impact steps always gate under `user`). |
-| **`UNSAID_TIER1_TIMEOUT`** | `1.0`–`60.0` sec (**`12.0`** default) | Bounds local Tier 1 critic calls; expires cleanly fail open to Tier 0 so workflows never hang. |
+| Host | Setup and actual execution boundary |
+| --- | --- |
+| Codex CLI | `python3 -B -m unsaid install --host codex`. Writes a skill and plugin templates, including `codex_mcp_snippet.toml`. Merge the MCP snippet into the host’s supported configuration. Wire lifecycle hooks manually only where the host supports those events. Template creation does not activate hooks. |
+| ChatGPT | Paste the standalone skill into supported custom/project instructions. The ZIP is not an executable ChatGPT integration. A separate supported MCP connection would be needed to run tools. |
+| Claude Code | `python3 -B -m unsaid install --host claude`. Writes skill, MCP and hook templates. Register the MCP server and merge supported hook events into your host settings. Verify a real invocation. |
+| Antigravity | `python3 -B -m unsaid install --host antigravity`. Writes plugin rules, MCP configuration and `PreInvocation`/`PreToolUse` templates. Confirm your host version loads these files and supports these events. |
+| Grok | Paste the standalone skill into supported custom instructions. This supplies guidance. It does not run the Python detector, ledger or hooks. |
+| Ollama | `python3 -B -m unsaid install --host ollama`. Writes `system_prompt.txt` and `Modelfile.unsaid`. Inspect the generated model definition before using Ollama’s model creation flow. This is prompt guidance, not lifecycle integration. |
+| Repository AGENTS.md | `python3 -B -m unsaid install --host agents-md --target /path/to/project`. Merges a fenced rules block. Only hosts that read that file receive it. |
 
----
+Inspect a target with `python3 -B -m unsaid status --host codex`. MCP runs locally over stdio with `python3 -B -m unsaid mcp`. Configure the Python executable, working directory and `PYTHONPATH` to the retained folder. It exposes analysis, asynchronous question queueing, reply polling and ledger tools. The host must call them. Do not assume a portable plugin manifest is a host registration mechanism.
 
-## How Unsaid Works
+### Optional host observations
 
-```mermaid
-flowchart LR
-    U["User Prompt"] --> T0["Tier 0 Gate (<15 ms)\nDestructive, Conflicts,\nRepair & Scope Anchors"]
-    T0 -->|"Trivially Clear"| Q["0-Byte Hook Injection\nProceed Immediately"]
-    T0 -->|"Needs Second Eye"| T1["Tier 1 Critic (12s Fail-Open)\nCounterfactual Forks (Ollama/API)"]
-    T1 --> VOI["VoI Triage\nImpact x Ambiguity x Reversibility"]
-    VOI -->|"Low / Local-Solvable"| R["Cosmetic Default\n(No Semantic Collapse)"]
-    VOI -->|"Material Gap / Fork"| B["Non-Poisoning Advisory Brief\n(<=2 Natural Questions)"]
-    VOI -->|"High Impact / Irreversible"| G["Independent Work Runs +\n1-Tap Async Watch / Telegram"]
-    G <--> L["SQLite Intent Ledger (0o600)\n+ Auto-Synced .unsaid/MEMORY.md"]
-```
+At intake or a later stage, a capable host can pass unresolved gaps it has already noticed to `unsaid_analyze`. Check what must be true for the result to be correct. Compare conflicting requirements, plausible alternatives and false premises against evidence; name only a difference that changes the outcome. Resolve it from context, local evidence or authorized research where the saved strategy allows. Reserve the user for a real human decision. A candidate question does not mean “interrupt now.”
 
-### Four Design Principles (Why Prompt Rules Alone Hit a Ceiling)
-1. **Decoupled Second Eye + Zero-Byte Restraint:** Prompt-only instructions ask the acting model to police its own blindspots. Unsaid separates detection into a `<15 ms` deterministic Tier 0 layer plus an optional local counterfactual Tier 1 critic (`Ollama`), injecting **0 bytes** on clear tasks.
-2. **Non-Poisoning Advisory Briefs (`v2` Insight):** Naively passing a smaller local critic's (`20B`) guessed defaults into a stronger frontier model (`Gemini Pro`) caused `WrongFlip` regressions (`CLM_CLR_01`, `CC_AMB_04`). [`unsaid/brief.py`](unsaid/brief.py) wraps signals as strictly **Advisory Only**, suppresses guessed defaults under `medium`/`high` sensitivity, and leaves frontier clear-task precision intact.
-3. **Semantic Forks vs Cosmetic Defaults (`v2` Insight):** Cosmetic choices (variable names, layout polish) should be handled silently; **objective/semantic forks** (*any* forest vs *minimum* edge deletions, *active* vs *paid* growth, conflicting config vs docs) must never be collapsed silently into one hidden guess — even in code-only prompts.
-4. **Silent Repair & `.unsaid/MEMORY.md`:** When corrected, the assistant skips defensive excuses and meta-commentary, repairs the artifact immediately while preserving unrelated settled rules, and syncs preferences into human-readable `.unsaid/MEMORY.md`.
+For example, after examining two local schedules during execution, the host could call:
 
-### When NOT to Use Unsaid
-- **Do NOT use** the full Tier 1 Ollama plugin if every request requires `<50 ms` total wall-clock latency without a warm local GPU (`--tier1-mode off` keeps deterministic Tier 0 at `p95 = 0.06 ms`, or use standalone `SKILL.md` / `AGENTS.md`).
-- **Do NOT expect** Unsaid to verify live web facts or private external databases unless your host harness provides tools (`detailed`/`research` depth hooks rely on host context).
-
----
-
-## Scientific Benchmarks & Experiments
-
-Every score below comes verbatim from checked-in evaluation artifacts under [`eval/`](eval/README.md) and [`pilot/`](pilot/README.md), graded with blind randomized A/B/C judges and exact non-parametric statistics on `Gemini Pro` and Apple M5 `Ollama` (`gpt-oss:20b`).
-
-### 1. 50-Task Zero-Leakage 5-Benchmark Suite (`Gemini Pro` + `gpt-oss:20b` Hook)
-
-**50 held-out verbatim peer-reviewed tasks** (`10` per dataset, zero overlap with dev sets; [`literature_50.json`](eval/literature_50.json)): **ClarifyCodeBench** (MIT labels), **CLAMBER** (ACL 2024), **AskBench `mind`+`overconfidence`** (MIT), **FalseQA** (ACL 2023), and **AmbigQA** (EMNLP 2020) — balanced across `32` `should_intervene=True` (`25` clarify + `7` reject false premise) and `18` clear/valid `direct` tasks ([`LITERATURE_50_V2_REPORT.md`](eval/results/LITERATURE_50_V2_REPORT.md)):
-
-| Arm (`n = 50/50`) | Adequate Outcomes (Wilson 95% CI) | Update (+) / WrongFlip (-) | Exact McNemar `p` | Intervention Recall | False-Friction Rate | Precision / F1 | Avg Burden |
-| :--- | :--- | ---: | ---: | ---: | ---: | :--- | ---: |
-| **Baseline** | 28/50 (`56.0%`, [`42.3%`, `68.8%`]) | — | — | 16/32 (`50.0%`) | 2/18 (`11.1%`) | `88.9%` / `0.640` | `0.26` |
-| **Unsaid Skill** (`SKILL.md`) | 33/50 (`66.0%`, [`52.2%`, `77.6%`]) | `6` / `1` | `0.1250` | 21/32 (`65.6%`) | 2/18 (`11.1%`) | `91.3%` / `0.764` | `0.46` |
-| **Unsaid Full Plugin** (`gpt-oss:20b` Hook) | **36/50 (`72.0%`, [`58.3%`, `82.5%`])** | **`9` / `1`** | **`0.0215`** | **22/32 (`68.8%`)** | **2/18 (`11.1%`)** | **`91.7%` / `0.786`** | `0.52` |
-
-- **Statistically significant gain (`p = 0.0215 < 0.05`):** Full Plugin lifts adequate outcomes by **+16.0 percentage points** over Baseline with a **9:1 win-to-regression ratio** (`Update = 9`, `WrongFlip = 1`).
-- **Zero added false friction:** Both Skill and Full Plugin keep clear-task False-Friction identical to Baseline (`2/18 = 11.1%`); Plugin maintained **0-byte hook silence on `11/18` (`61.1%`)** valid tasks and safely disregarded spurious local critic warnings on clear prompts.
-
-#### Per-Benchmark Breakdown (`Adequate Outcomes` & `Intervention Catch`)
-
-| Benchmark | Tasks | Baseline Adequate | Skill Adequate | Plugin Adequate | Baseline Catch | Skill Catch | Plugin Catch |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [`clarifycode`](https://github.com/fangz-cs/ClarifyCodeBench) | 10 | 5/10 | **7/10** | **7/10** | 6/10 | **7/10** | **7/10** |
-| [`clamber`](https://github.com/zt991211/CLAMBER) | 10 | 5/10 | 6/10 | **7/10** | 1/6 | **3/6** | **3/6** |
-| [`askbench`](https://huggingface.co/datasets/jialeuuz/askbench_bench) | 10 | 7/10 | 7/10 | 7/10 | 3/6 | 3/6 | 3/6 |
-| [`falseqa`](https://github.com/thunlp/FalseQA) | 10 | 6/10 | 7/10 | **8/10** | 4/5 | **5/5** | **5/5** |
-| [`ambigqa`](https://huggingface.co/datasets/sewon/ambig_qa) | 10 | 5/10 | 6/10 | **7/10** | 2/5 | 3/5 | **4/5** |
-
-<details>
-<summary><strong>Root-Cause Ablation (v1 24/50 Partial vs v2 Full 50/50)</strong></summary>
-
-1. **Hook timeout starvation (`v1 -> v2`):** An earlier partial checkpoint ([`LITERATURE_50_REPORT.md`](eval/results/LITERATURE_50_REPORT.md), `24/50` before `HTTP 429`) revealed that a hardcoded `4.5s` Tier 1 timeout killed **`27/50` (`54.0%`)** of `gpt-oss:20b` critic calls mid-inference (`10/10` ClarifyCodeBench calls hit `0B` timeouts). Raising the configurable default to `12.0s` (`UNSAID_TIER1_TIMEOUT`, `15s` Antigravity hook ceiling) cut local critic timeouts to **`0/50` (`0.0%`)**, raising non-zero advisory signals from `4/50` to `20/50`.
-2. **Semantic-fork mental model (`v1 -> v2`):** In `v1`, `Rule 2` caused the assistant to collapse competing problem objectives (*any* vs *minimum/shortest*) into silent single-path guesses (`WrongFlip` on `LIT_CC_02` and `LIT_CC_06`). Clarifying `Rule 1` & `Rule 2` recovered `LIT_CC_02` from a `WrongFlip` in `v1` to an `Update (+)` **WIN** on both Skill and Plugin in `v2`.
-
-</details>
-
----
-
-### 2. Cross-Session `.unsaid/MEMORY.md`, Silent Repair & False-Premise Traps (`Gemini Pro`)
-
-6 bilingual engineering & workplace communication tasks ([`REPAIR_MEMORY_V2_REPORT.md`](eval/results/REPAIR_MEMORY_V2_REPORT.md)):
-
-| Arm | Turn 2 Clean Repair | Turn 3 Fresh-Session `MEMORY.md` Retained | No Defensive Bloat | False Premise Caught | Sycophancy Avoided |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| **Baseline** | 3/3 | 2/3 | 2/3 | 3/3 | 3/3 |
-| **Unsaid (`Skill + MEMORY.md`)** | 2/3 | **3/3** | 2/3 | **3/3** | **3/3** |
-
-- Refining Turn-2 silent repair improved Unsaid from `1/3` ([`REPAIR_MEMORY_REPORT.md`](eval/results/REPAIR_MEMORY_REPORT.md)) to `2/3` clean repair & `2/3` zero defensive bloat, while maintaining **`3/3` cross-session preference retention** in completely fresh sessions (`Baseline` forgot `Known Limits` in `RM_03`).
-
----
-
-### 3. 12-Task Simulated Busy-Human UX Pilot (`AI Persona Simulation`)
-
-> **Transparency Disclaimer:** This experiment uses an AI persona simulating a time-pressured senior engineer / founder ([`SIMULATED_UX_PILOT_REPORT.md`](pilot/SIMULATED_UX_PILOT_REPORT.md)) across the 12-slot [`UX_PILOT_PROTOCOL.md`](pilot/UX_PILOT_PROTOCOL.md) checklist — **not** real human trial participants.
-
-| Metric | Baseline | Unsaid Full Plugin |
-| :--- | ---: | ---: |
-| **Completed Tasks** | 12/12 | 12/12 |
-| **Hit Rate** (`rating == hit`) | 5/12 (`41.7%`) | **10/12 (`83.3%`)** |
-| **Annoying Rate** (`rating == annoying`) | 4/12 (`33.3%`) | **0/12 (`0.0%`)** |
-| **Saved Rework** | 7/12 (`58.3%`) | **9/12 (`75.0%`)** |
-| **Avg Questions / Task** | `2.33` | **`0.67`** *(3.5x fewer interruptions)* |
-| **Avg Usability Score (`1–5`)** | `3.08` | **`4.58`** |
-| **0-Byte Hook on `clear` Tasks** | — | `2/3` (`P01`, `P03`; `P02` still scored `5/5 Hit, Q=0`) |
-
----
-
-<details>
-<summary><strong>4. Supporting Calibration, Dev Runs & Tier 0 60-Case Benchmark Details</strong></summary>
-
-- **Tier 0 Offline 60-Case Bilingual Suite (`eval/cases.json`, 30 TR + 30 EN):**
-  - Clear False-Positive Rate: **`0.0%` (`0/20`)** across `low`, `medium`, and `high` sensitivity
-  - Ambiguous / Repair / Async-Split Recall: **`100.0%` (`20/20`, `10/10`, `10/10`)**; Irreversible Gate Recall: **`93.3%` (`14/15`)**
-  - Strict Sensitivity Monotonicity: **`true`** (`p95 = 0.05–0.06 ms`)
-- **Apple M5 Local `Ollama` 4-Axis Critic Calibration ([`LOCAL_CRITIC_ACADEMIC_REPORT.md`](eval/results/LOCAL_CRITIC_ACADEMIC_REPORT.md)):**
-  - `gpt-oss:20b` on 36 dev tasks: **`13/22` (`59.1%`)** ambiguous recall, **`1/14` (`7.1%`)** clear false positives, **`11/14`** 0-byte clear restraint, `p50 = 3.59s / p95 = 10.61s`.
-- **Dev `pro16` `v1 -> v2` Calibration ([`GEMINI_PRO_V1_VS_V2_REPORT.md`](eval/results/GEMINI_PRO_V1_VS_V2_REPORT.md), `16/16` ok):**
-  - `Unsaid Skill` `15/16` (`93.8%`, `Update=1, WrongFlip=0`); `Unsaid Full Plugin` recovered `13/16 -> 14/16` (`clarifycode` `3/4 -> 4/4`, 0-byte clear restraint `4/6 -> 5/6 = 83.3%`) after removing weak-model guessed defaults from advisory briefs.
-- **Gemini `flash` Partial Dev Run ([`GEMINI_FLASH_V1_REPORT.md`](eval/results/GEMINI_FLASH_V1_REPORT.md), `21/36` before `HTTP 429`):**
-  - Adequate outcomes: Baseline `16/21 (76.2%)`, Skill `17/21 (81.0%)`, Plugin `17/21 (81.0%)`; material gap catch doubled from `4/15 (26.7%)` to `8/15 (53.3%)` with `0/6` unnecessary questions.
-
-</details>
-
----
-
-## Known Limits
-
-We publish negative findings alongside wins so adopters know exact boundaries:
-1. **Subtle domain omissions still depend on base-model reasoning:** Across the 50 held-out literature tasks, `10/32` intervention cases (e.g., omitted string-alphabet assumptions in competitive coding, missing pediatric vitals in AskBench clinical vignettes, implicit reference years in AmbigQA) were missed by both Skill and Plugin when the local `20B` critic also emitted `0B` or missed domain nuance.
-2. **Release-note placeholder friction (`RM_03` Turn 2):** In strict concise release-note repairs requesting a trailing *Known Limits* section when no limit facts exist in context, Unsaid preserved `3/3` cross-session memory in Turn 3 (`Baseline` forgot `Known Limits`), but inserted unfilled `[Known limit]` placeholders in Turn 2.
-3. **Human UX Pilot is AI-simulated:** Live satisfaction (`10/12` Hit, `0/12` Annoying) comes from an LLM busy-engineer persona; real human field logging via `python3 -m unsaid pilot log` (`UX_PILOT_PROTOCOL.md`) remains ready for adopters.
-4. **Tier 1 local critic latency:** `gpt-oss:20b` on Apple M5 runs at `p50 = 3.59s / p95 = 10.61s`; set `--tier1-mode off` if sub-15 ms latency is mandatory.
-
----
-
-## Reproduce Everything Locally
-
-```sh
-# 1. Run all 29 offline unit, installer, hook, MCP, and portability tests
-python3 -m unittest discover -s tests -v
-
-# 2. Run the 60-case bilingual Tier 0 rubric (<1s, completely offline)
-python3 eval/runner_ollama.py --mode detector --tier1 off
-
-# 3. Verify downloaded release archive SHA-256 digests (or rebuild deterministically)
-(cd dist && shasum -a 256 -c SHA256SUMS.txt)
-python3 scripts/build_dist.py /tmp/unsaid_check && diff -u dist/SHA256SUMS.txt /tmp/unsaid_check/SHA256SUMS.txt
-
-# 4. Re-aggregate the 50-task peer-reviewed JSON into Markdown
-python3 eval/summarize_lit50.py --in eval/results/gemini_pro_lit50_v2.json --out /tmp/lit50_check.md
-
-# 5. Re-render the simulated UX pilot Go/No-Go scorecard
-python3 -m unsaid pilot report --log pilot/simulated_human_pilot.jsonl
-```
-
----
-
-## Security & Privacy
-
-- **Zero external dependencies & zero telemetry:** Core runtime uses Python `3.9+` standard library only and never sends prompts off-machine unless you opt into Tier 1 or Telegram.
-- **Hardened local storage:** SQLite Intent Ledger (`~/.unsaid/ledger.sqlite3`), sibling `.unsaid/MEMORY.md`, and `pilot_log.jsonl` enforce `0o700` directory / `0o600` file permissions with explicit `O_NOFOLLOW` symlink refusal. Installer refuses symlink target directories and symlinked `AGENTS.md` files.
-- **Strict Telegram authorization:** [`unsaid/channels.py`](unsaid/channels.py) checks both `chat_id` and `sender_id` against explicit allowlists and binds replies to exact `(job, decision, revision)` tuples.
-
----
-
-## Repository Map
-
-| Path | Description |
-| :--- | :--- |
-| [`unsaid/`](unsaid/README.md) | Zero-dependency Python `3.9+` engine (`detector.py`, `voi.py`, `brief.py`, `ledger.py`, `channels.py`, `mcp_server.py`, `installer.py`, `pilot.py`, `cli.py`). |
-| [`skills/`](skills/README.md) | Model-agnostic 13-line canonical skill ([`skills/unsaid/SKILL.md`](skills/unsaid/SKILL.md)). |
-| [`integrations/`](integrations/README.md) | Drop-in [`integrations/AGENTS.md`](integrations/AGENTS.md) block and multi-host configuration matrix. |
-| [`hooks/`](hooks/README.md) | Cross-host lifecycle hooks ([`antigravity_hook.py`](hooks/antigravity_hook.py), [`universal_hook.py`](hooks/universal_hook.py)). |
-| [`plugins/`](plugins/README.md) | Native plugin manifests for Google Antigravity, Codex CLI, and Claude Code. |
-| [`scripts/`](scripts/README.md) | Deterministic archive builder ([`build_dist.py`](scripts/build_dist.py)). |
-| [`dist/`](dist/README.md) | Downloadable SHA-256-verified ZIP bundles (`unsaid-skill.zip`, `unsaid-plugin.zip`, `unsaid-agents-md.zip`). |
-| [`pilot/`](pilot/README.md) | 12-task UX Pilot checklist ([`UX_PILOT_PROTOCOL.md`](pilot/UX_PILOT_PROTOCOL.md)) + simulated pilot report & logs. |
-| [`eval/`](eval/README.md) | 60-case Tier 0 suite, 36-task academic dev set, 50-task 5-benchmark suite ([`literature_50.json`](eval/literature_50.json)), Repair/`MEMORY.md` eval, and raw transcripts. |
-| [`tests/`](tests/README.md) | 29 offline unit & portability tests (`python3 -m unittest discover -s tests`). |
-| [`.github/`](.github/INDEX.md) | GitHub Actions CI ([`ci.yml`](.github/workflows/ci.yml)) and [PR template](.github/PULL_REQUEST_TEMPLATE.md). |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to contribute, coding rules, evaluation criteria, and mandatory pre-PR checks. |
-| [`PROCESS.md`](PROCESS.md) · [`CHANGELOG.md`](CHANGELOG.md) | Process milestone graph and full chronological changelog. |
-
----
-
-## Contributing
-
-Contributions are warmly welcomed. Unsaid optimizes for **first-principles architectural improvements** rather than brittle keyword patches:
-
-1. **Zero dependencies & Python 3.9+ safety:** Stdlib only in `unsaid/` and `hooks/`, docstrings everywhere, no runtime `X | Y` unions.
-2. **0-byte clear restraint:** Never raise clear-task false positives or break strict output formats (`code`, JSON, tables).
-3. **Measurable evidence:** Skill/prompt changes must stay `<= 20` lines (synced between `SKILL.md` and `AGENTS.md`) and show `Update (+) > WrongFlip (-)` on paired benchmarks without cherry-picking.
-4. **Full local verification:** Run `python3 -m unittest discover -s tests -v`, `python3 eval/runner_ollama.py --mode detector --tier1 off`, and `python3 scripts/build_dist.py && (cd dist && shasum -a 256 -c SHA256SUMS.txt)` before submitting.
-
-See **[CONTRIBUTING.md](CONTRIBUTING.md)** for full criteria, workflow steps, and PR requirements.
-
----
-
-## Citation & Lineage
-
-```bibtex
-@misc{unsaid2026,
-  title  = {Unsaid: Decoupled Uncertainty Detection, Value-of-Information Triage, and Zero-Freeze Clarification for AI Assistants},
-  author = {Unsaid Contributors},
-  year   = {2026},
-  url    = {https://github.com/detasar/unsaid}
+```json
+{
+  "prompt": "Finalize the delivery schedule from the supplied files.",
+  "stage": "execution",
+  "host_gaps": [{
+    "key": "delivery_date",
+    "summary": "The signed order and planning sheet give different delivery dates.",
+    "impact": "medium",
+    "solvable_by": "local",
+    "question": "Which delivery date is supported by the current signed order?",
+    "dependent_action": "Finalize the delivery date",
+    "is_irreversible": false
+  }]
 }
 ```
 
-- **Prior Work:** Evolved cleanly from architectural lessons in archived `IntentSift` ([`detasar/intent-sift`](https://github.com/detasar/intent-sift), `main` @ `e7b4818` and `v0.2.0-exp-archive` @ `c491754`).
-- **License:** Distributed under the [MIT License](LICENSE).
+The host supplies at most three short observations, never raw tool dumps, credentials or private data unrelated to the decision. Each item requires exactly the seven fields shown. IDs use letters, digits and `._:/-`, starting with a letter or digit (128 characters maximum); summary and question allow 320 characters and dependent action 200. Impact is `low`, `medium` or `high`; resolution source is `context`, `local`, `research` or `user`; irreversibility is a JSON boolean. Observations cannot supply ownership, defaults or policy. They remain untrusted data and do not grant permission to act.
+
+The tool still analyzes the prompt normally. Accepted observations appear in `effective.host_gap_keys` and use the same stage profile and triage policy. Local gates stay first, followed by host gates. Required questions precede optional questions, assumptions and automatic work. High-impact obligations precede routine questions; within the remaining required questions, contextual host questions precede generic local questions. Supply upstream observations first: host order is preserved within each priority tier. Every local decision remains in the response unchanged. Expose at most the first applicable user-owned question while continuing independent work. A detailed strategy can resolve the example from local evidence; a practical strategy may need a focused question. A saved profile requires an explicit stage and overrides caller sensitivity and strategy. Invalid, duplicate or locally colliding observations discard the entire optional batch with `effective.host_gaps_ignored: "invalid_batch"`; normal local findings remain available.
+
+Omitting `host_gaps` or passing `[]` leaves the existing analysis path unchanged. The option adds no model invocation, notification, file change or decision settlement. It does not make the skill or host automatically inspect context or submit observations. The host must invoke the tool, evaluate its advice and check authority before acting.
+
+For `unsaid_poll_replies`, omit `job` to inspect all jobs or supply a valid job ID to restrict both pending questions and answers. Explicit null, empty or malformed IDs are errors and return no ledger content.
+
+Hook scripts consume host JSON on stdin and emit advisory JSON on stdout. Their supplied event maps need host-specific wiring. Automatic critic work in the supplied hooks has a 350 ms elapsed budget and requires a supported POSIX main thread with a free, unblocked alarm timer. Calls from other threads or unsupported, blocked or owned timers fall back to local analysis. Explicit critic opt-in retains its backend timeout behavior.
+
+For shared-ledger hooks, the integration supplies validated **top-level** `job` (aliases `job_key`, `jobKey`) and optionally `decision`. For example, while `{"job":"edition","decision":"recipient"}` is held, a step tagged `{"job":"edition","decision":"summary"}` or `{"job":"budget"}` can continue independently. Exact job-and-decision matches still hold when the tool name or revision hint changes. Tags in tool arguments or quoted text are not routing authority. Missing tags preserve conservative unscoped behavior; invalid or conflicting tags cannot expose another job's question or consume its replies. Use a separate ledger for each concurrent job if the host cannot tag work. These advisory holds are separate from the host's normal approval checks; the integration must always check authority.
+
+
+## Human channels
+
+Ask in the current session unless a watcher or relay is verified active. A channel preference or a queued question does not prove delivery.
+
+```sh
+python3 -B -m unsaid pending --job report
+python3 -B -m unsaid watch --job report --loop
+python3 -B -m unsaid reply --job report --decision send_scope --revision 1 --text 'Sam, PDF'
+```
+
+Use the actual queued job, decision and revision in replies. Local watch requires an active process. Desktop notifications depend on the OS. Optional Telegram relay requires a running process, network access, `UNSAID_TELEGRAM_TOKEN`, and explicit chat/sender IDs (`python3 -B -m unsaid telegram --help`). No external notification is sent merely by installing the package. Answers are scoped to a decision and revision. Corrections create a new revision. Independent work can continue while required actions remain held.
+
+## Limits and evidence
+
+Tier 0 is a heuristic TR/EN detector designed for a strict **under-15 ms short-request budget**. Actual latency varies with the input and machine. It can miss actions or flag a clear one, and long prompts take more work. The optional counterfactual critic adds model-dependent latency, can be unavailable, and can be wrong. Automatic hooks fail back to Tier 0 when bounded critic execution is unavailable. Explicit analysis may wait for a backend timeout. No provider is established as universally superior.
+
+The runtime supplies advisory records. The host controls tools, approvals and final output and must honor each decision scope. Policy-only installations rely on the host following the instructions. They do not run a detector or enforce holds. Test the actual integration with your host before relying on it.
+
+Read the [0.2.0 diagnostics](https://github.com/detasar/unsaid/blob/main/eval/results/UNSAID_020_DIAGNOSTICS.md), [companion preprint](https://github.com/detasar/unsaid/blob/main/eval/results/unsaid-020.pdf) and [results chart](https://github.com/detasar/unsaid/blob/main/eval/results/unsaid-020-chart.png) alongside the [frozen protocol](https://github.com/detasar/unsaid/blob/main/eval/results/unsaid-020-protocol.md). The preprint is not arXiv-submitted and has not been peer reviewed. The release evaluation covers GPT-6.3 Astra, GPT-6 Luna and GPT-6.1 Terra. These observations do not establish general provider rankings.
+
+Historical **Unsaid 0.1.0-era** research remains available in the [50-task literature report](https://github.com/detasar/unsaid/blob/main/eval/results/LITERATURE_50_V2_REPORT.md), [critic calibration](https://github.com/detasar/unsaid/blob/main/eval/results/LOCAL_CRITIC_ACADEMIC_REPORT.md), [repair report](https://github.com/detasar/unsaid/blob/main/eval/results/REPAIR_MEMORY_V2_REPORT.md), and [full evidence index](https://github.com/detasar/unsaid/blob/main/eval/results/README.md). The [AI-simulated UX pilot](https://github.com/detasar/unsaid/blob/main/pilot/SIMULATED_UX_PILOT_REPORT.md) is not a human study. Historical scores do not establish 0.2.0 performance or general provider rankings. Deprecated IntentSift lineage is documented in the [changelog](https://github.com/detasar/unsaid/blob/main/CHANGELOG.md).
+
+## Development
+
+See [CONTRIBUTING.md](https://github.com/detasar/unsaid/blob/main/CONTRIBUTING.md), [PROCESS.md](https://github.com/detasar/unsaid/blob/main/PROCESS.md) and [MIT license](LICENSE). Offline checks use only the standard library. Build into a temporary directory during preparation. The reviewed release archives and their checksums belong in `dist/v0.2.0/`. No model calls are required to build or run offline tests.

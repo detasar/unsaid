@@ -197,6 +197,8 @@ class AnalysisResult:
     independent_work_hint: str
     latency_ms: float
 
+    effective: Mapping[str, Any] = field(default_factory=dict)
+
     def to_dict(self) -> Dict[str, Any]:
         """Return a JSON-serializable dictionary representation of the analysis."""
         return asdict(self)

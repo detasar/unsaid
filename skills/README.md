@@ -1,7 +1,7 @@
 # `skills/` — Portable Agent Skill
 
-- **Version:** `0.1.0`
-- **Timestamp:** `2026-12-10`
+- **Version:** `0.2.0`
+- **Timestamp:** `2026-12-12`
 - **Branch:** `unsaid`
 - **Rollback:** `git checkout v0.2.0-exp-archive` or `git checkout main`
 
@@ -9,4 +9,4 @@
 
 | File | Purpose |
 | :--- | :--- |
-| `unsaid/SKILL.md` | Lean (<30 lines), model-agnostic portable skill usable on Gemini, Antigravity, Claude Code, Codex, ChatGPT, Grok, and Ollama. |
+| `unsaid/SKILL.md` | Frozen portable instructions. Host support and manual setup are described in the [release guide](../README.md#connect-your-host). |

@@ -55,7 +55,7 @@ python3 -m unittest discover -s tests -v
 python3 eval/runner_ollama.py --mode detector --tier1 off
 
 # 3. Deterministic release bundles & exact SHA-256 checksums
-python3 scripts/build_dist.py && (cd dist && shasum -a 256 -c SHA256SUMS.txt)
+python3 scripts/build_dist.py && (cd dist/v0.2.0 && shasum -a 256 -c SHA256SUMS.txt)
 ```
 
 ---
@@ -66,3 +66,5 @@ python3 scripts/build_dist.py && (cd dist && shasum -a 256 -c SHA256SUMS.txt)
 2. Make focused, well-documented changes adhering to the criteria above.
 3. Run all three verification commands above (`tests`, Tier 0 rubric, `build_dist` + checksums).
 4. Open a Pull Request using [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md), sharing concrete before/after metrics or transcripts.
+
+The default build location is `dist/v0.2.0/`. Pass an explicit output directory to preserve other releases. During release preparation use a temporary output directory. Build the reviewed candidate into the versioned directory and verify its checksums before distribution. Never overwrite legacy archives. ZIP_STORED and fixed metadata avoid Python/zlib compression drift.

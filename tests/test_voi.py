@@ -70,6 +70,26 @@ class TestVoITriage(unittest.TestCase):
         self.assertTrue(res.visible)
         self.assertEqual(res.recommended_default, "Descending (latest first)")
 
+    def test_authority_is_independent_of_estimation(self) -> None:
+        """A consequential missing decision holds even at negligible estimated regret."""
+        for sensitivity in ("low", "medium", "high"):
+            for impact in ("medium", "high"):
+                for owner in ("agent", "user"):
+                    gap = Uncertainty(key="decision", summary="Different outcomes", impact=impact,
+                                      ambiguity_prob=.001, reversibility=1, solvable_by="user",
+                                      question="Which outcome?", recommended_default="Estimated best")
+                    settings = Settings(sensitivity=sensitivity, ownership=dict(low="agent", medium=owner, high=owner))
+                    result = triage_uncertainty(gap, settings)
+                    self.assertEqual(result.action, "ask_focused")
+                    self.assertTrue(result.visible)
+                    self.assertIsNone(result.recommended_default)
+        optional = Uncertainty(key="detail", summary="Delegated presentation detail", impact="low",
+                               ambiguity_prob=1, reversibility=0, solvable_by="user",
+                               question="Which order?", options=("A", "B"), recommended_default="A")
+        results = [triage_uncertainty(optional, Settings(sensitivity=s)) for s in ("low", "medium", "high")]
+        self.assertEqual([r.action for r in results], ["ask_focused", "assume_with_receipt", "assume_with_receipt"])
+        self.assertEqual([r.visible for r in results], [True, True, False])
+
     def test_strict_sensitivity_monotonicity(self) -> None:
         """Lower sensitivity threshold (low) must flag >= medium >= high uncertainties."""
         items = [

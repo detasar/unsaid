@@ -2,15 +2,19 @@
 
 from __future__ import annotations
 
+import fcntl
+import hashlib
 import json
 import math
 import os
 import re
 import sqlite3
+import stat
 import time
-from contextlib import contextmanager
+from dataclasses import dataclass
+from contextlib import ExitStack, contextmanager
 from pathlib import Path
-from typing import Any, Callable, Dict, Iterator, List, Optional, Sequence
+from typing import Any, Callable, Dict, Iterator, List, Optional, Sequence, Tuple
 
 from .models import Settings, validate_text
 
@@ -19,7 +23,18 @@ class LedgerError(ValueError):
     """Raised on invalid identifiers, missing rows, or illegal state transitions."""
 
 
+ID_LIMIT = 128
+REPLY_LIMIT = 400
+DEPENDENT_ACTION_LIMIT = 200
+REPLY_BATCH_LIMIT = 4
+MAX_REVISION = 2 ** 63 - 1
 _ID_RE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9._:/-]{0,127}$")
+# Eligibility is independent of the newer row's state: cancellation or expiry
+# must never resurrect an older answer. All answer readers share this predicate.
+_CURRENT_ANSWER = (
+    "q.state='answered' AND NOT EXISTS (SELECT 1 FROM async_questions AS newer "
+    "WHERE newer.job=q.job AND newer.decision=q.decision AND newer.revision>q.revision)"
+)
 
 
 def validate_id(value: Any, name: str) -> str:
@@ -27,6 +42,37 @@ def validate_id(value: Any, name: str) -> str:
     if not isinstance(value, str) or _ID_RE.fullmatch(value) is None:
         raise LedgerError(f"invalid {name}")
     return value
+
+
+@dataclass(frozen=True)
+class EventScope:
+    """Validated host routing; invalid explicit metadata never becomes unscoped."""
+
+    valid: bool
+    job: Optional[str] = None
+    decision: Optional[str] = None
+
+
+def event_scope(payload: Dict[str, Any]) -> EventScope:
+    """Accept only agreeing top-level job aliases and a decision with a job."""
+    try:
+        jobs = [validate_id(payload[key], "job") for key in ("job", "job_key", "jobKey")
+                if key in payload]
+        if len(set(jobs)) > 1 or ("decision" in payload and not jobs):
+            return EventScope(False)
+        decision = validate_id(payload["decision"], "decision") if "decision" in payload else None
+        return EventScope(True, jobs[0] if jobs else None, decision)
+    except (ValueError, TypeError):
+        return EventScope(False)
+
+
+def project_namespace(cwd: str, db_path: Path) -> str:
+    """Use legacy safe names only in their own project DB; hash shared DB namespaces."""
+    project = Path(cwd or ".").resolve()
+    if Path(db_path).resolve() == project / ".unsaid" / "ledger.sqlite3":
+        if _ID_RE.fullmatch(project.name):
+            return project.name
+    return "project-" + hashlib.sha256(str(project).encode("utf-8")).hexdigest()
 
 
 def default_db_path() -> Path:
@@ -409,6 +455,16 @@ class Ledger:
         return data
 
     def enqueue_question(
+        self, job: str, decision: str, revision: int, question: str,
+        options: Sequence[str] = (), recommended: Optional[str] = None,
+        dependent_action: str = "", is_gate: bool = False, ttl: float = 86400.0,
+    ) -> Dict[str, Any]:
+        """Enqueue or replay the identical current revision without delivery side effects."""
+        row, _ = self.enqueue_question_with_status(
+            job, decision, revision, question, options, recommended, dependent_action, is_gate, ttl)
+        return row
+
+    def enqueue_question_with_status(
         self,
         job: str,
         decision: str,
@@ -419,38 +475,48 @@ class Ledger:
         dependent_action: str = "",
         is_gate: bool = False,
         ttl: float = 86400.0,
-    ) -> Dict[str, Any]:
-        """Atomically enqueue an async question; higher revisions supersede older pending rows."""
+    ) -> Tuple[Dict[str, Any], bool]:
+        """Return row and transaction-local insertion status; reject changed or stale contracts."""
         job = validate_id(job, "job")
         decision = validate_id(decision, "decision")
-        if type(revision) is not int or revision < 1:
+        if type(revision) is not int or not 1 <= revision <= MAX_REVISION:
             raise LedgerError("revision must be a positive integer")
         question = validate_text(question, "question", 320)
         if isinstance(ttl, bool) or not isinstance(ttl, (int, float)) or ttl <= 0 or ttl > self.MAX_TTL:
             raise LedgerError("invalid ttl")
-        cleaned_opts = [validate_text(o, "option", 120) for o in list(options)[:4]]
+        if type(is_gate) is not bool:
+            raise LedgerError("is_gate must be a boolean")
+        if not isinstance(options, (list, tuple)) or len(options) > 4:
+            raise LedgerError("invalid options")
+        cleaned_opts = [validate_text(o, "option", 120) for o in options]
         if recommended is not None:
             recommended = validate_text(recommended, "recommended", 200)
+        if not isinstance(dependent_action, str) or len(dependent_action) > DEPENDENT_ACTION_LIMIT:
+            raise LedgerError("invalid dependent_action")
+        dependent_action = dependent_action.strip()
         now = self._now()
-        with self._tx():
+        with self._decision_claim(job, decision), self._tx():
             self._expire(now)
             existing = self.conn.execute(
                 "SELECT * FROM async_questions WHERE job=? AND decision=? AND revision=?",
                 (job, decision, revision),
             ).fetchone()
-            if existing is not None:
-                if existing["question"] == question:
-                    return self._row_to_dict(existing)
-                raise LedgerError("revision already exists with different question")
             max_rev = self.conn.execute(
                 "SELECT MAX(revision) FROM async_questions WHERE job=? AND decision=?",
                 (job, decision),
             ).fetchone()[0]
-            if max_rev is not None and revision <= max_rev:
-                raise LedgerError("revision must be strictly increasing")
+            if max_rev is not None and revision < max_rev:
+                raise LedgerError("stale revision; use a new revision")
+            if existing is not None:
+                contract = (question, cleaned_opts, recommended, dependent_action, is_gate)
+                stored = (existing["question"], json.loads(existing["options_json"]),
+                          existing["recommended"], existing["dependent_action"], bool(existing["is_gate"]))
+                if contract != stored:
+                    raise LedgerError("changed contract requires a new revision")
+                return self._row_to_dict(existing), False
             self.conn.execute(
                 "UPDATE async_questions SET state='superseded' "
-                "WHERE job=? AND decision=? AND state='pending'",
+                "WHERE job=? AND decision=? AND (state='pending' OR (state='answered' AND delivered=0))",
                 (job, decision),
             )
             self.conn.execute(
@@ -465,7 +531,7 @@ class Ledger:
                     question,
                     json.dumps(cleaned_opts),
                     recommended,
-                    dependent_action[:200],
+                    dependent_action,
                     1 if is_gate else 0,
                     now,
                     now + float(ttl),
@@ -475,15 +541,15 @@ class Ledger:
                 "SELECT * FROM async_questions WHERE job=? AND decision=? AND revision=?",
                 (job, decision, revision),
             ).fetchone()
-            return self._row_to_dict(created)
+            return self._row_to_dict(created), True
 
     def answer_question(self, job: str, decision: str, revision: int, reply: str) -> Dict[str, Any]:
         """Record a user's answer for an active pending question revision."""
         job = validate_id(job, "job")
         decision = validate_id(decision, "decision")
-        if type(revision) is not int or revision < 1:
+        if type(revision) is not int or not 1 <= revision <= MAX_REVISION:
             raise LedgerError("revision must be a positive integer")
-        reply = validate_text(reply, "reply", 400)
+        reply = validate_text(reply, "reply", REPLY_LIMIT)
         now = self._now()
         with self._tx():
             self._expire(now)
@@ -550,46 +616,166 @@ class Ledger:
         """Pure read of answered questions (does not mark them delivered)."""
         if job is not None:
             job = validate_id(job, "job")
-            rows = self.conn.execute(
-                "SELECT * FROM async_questions WHERE job=? AND state='answered' ORDER BY created_at ASC",
-                (job,),
-            ).fetchall()
-        else:
-            rows = self.conn.execute(
-                "SELECT * FROM async_questions WHERE state='answered' ORDER BY created_at ASC"
-            ).fetchall()
+        rows = self.conn.execute(
+            "SELECT q.* FROM async_questions AS q WHERE " + _CURRENT_ANSWER
+            + (" AND q.job=?" if job is not None else "")
+            + " ORDER BY q.created_at ASC, q.rowid ASC",
+            (job,) if job is not None else (),
+        ).fetchall()
         return [self._row_to_dict(r) for r in rows]
 
-    def pop_undelivered_replies(self, job: Optional[str] = None) -> List[Dict[str, Any]]:
-        """Atomically fetch newly answered replies and mark them delivered once-only."""
-        with self._tx():
-            if job is not None:
-                job = validate_id(job, "job")
-                rows = self.conn.execute(
-                    "SELECT * FROM async_questions "
-                    "WHERE job=? AND state='answered' AND delivered=0 ORDER BY created_at ASC",
-                    (job,),
-                ).fetchall()
-            else:
-                rows = self.conn.execute(
-                    "SELECT * FROM async_questions "
-                    "WHERE state='answered' AND delivered=0 ORDER BY created_at ASC"
-                ).fetchall()
-            results = [self._row_to_dict(r) for r in rows]
-            for item in results:
-                self.conn.execute(
-                    "UPDATE async_questions SET delivered=1 WHERE job=? AND decision=? AND revision=?",
-                    (item["job"], item["decision"], item["revision"]),
-                )
-            return results
+    @contextmanager
+    def _decision_claim(self, job: str, decision: str) -> Iterator[None]:
+        """Fail fast on a concurrent revision mutation or handoff of this decision."""
+        identity = json.dumps([job, decision], ensure_ascii=True).encode("utf-8")
+        digest = hashlib.sha256(identity).hexdigest()
+        path = self.path.with_name(self.path.name + ".decision-" + digest + ".lock")
+        flags = os.O_CREAT | os.O_RDWR | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+        fd = os.open(str(path), flags, 0o600)
+        try:
+            info = os.fstat(fd)
+            if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+                raise LedgerError("decision lock must be an independent regular file")
+            os.fchmod(fd, 0o600)
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                raise LedgerError("decision handoff or revision update active; retry") from None
+            yield
+        finally:
+            os.close(fd)
 
-    def has_pending_gate(self, action_hint: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    @contextmanager
+    def reply_delivery(self, job: Optional[str] = None, decision: Optional[str] = None) -> Iterator[List[Dict[str, Any]]]:
+        """Offer at most four replies, acknowledging only after successful output."""
+        with self._reply_delivery(job, limit=REPLY_BATCH_LIMIT, decision=decision) as replies:
+            yield replies
+
+    @contextmanager
+    def _reply_delivery(
+        self, job: Optional[str], limit: Optional[int], decision: Optional[str] = None,
+    ) -> Iterator[List[Dict[str, Any]]]:
+        """Share nonblocking consumer and decision claims across both delivery APIs.
+
+        No SQLite transaction spans formatting or output. A normal exit acknowledges
+        only retained selected revisions in a short transaction; errors retain them.
+        A process crash after output but before acknowledgment can repeat replies:
+        this handoff is at-least-once, not exactly-once across process failures.
+        The persistent sidecar must not be unlinked while consumers may be running.
+        """
+        if job is not None:
+            job = validate_id(job, "job")
+        if decision is not None:
+            decision = validate_id(decision, "decision")
+            if job is None:
+                raise LedgerError("decision requires job")
+        if self.conn.in_transaction:
+            raise LedgerError("reply delivery requires no active transaction")
+        lock_path = self.path.with_name(self.path.name + ".replies.lock")
+        if lock_path.is_symlink():
+            raise LedgerError("refusing symlink reply lock path")
+        flags = os.O_CREAT | os.O_RDWR | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+        # A fresh descriptor for every call makes same-process reentry contend too.
+        fd = os.open(str(lock_path), flags, 0o600)
+        try:
+            info = os.fstat(fd)
+            if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+                raise LedgerError("reply lock must be an independent regular file")
+            os.fchmod(fd, 0o600)
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                yield []
+                return
+            clause = " AND q.job=?" if job is not None else ""
+            clause += " AND q.decision=?" if decision is not None else ""
+            scope_args = ((job,) if job is not None else ()) + ((decision,) if decision is not None else ())
+            current_answer = (
+                "SELECT q.* FROM async_questions AS q WHERE " + _CURRENT_ANSWER + " AND q.delivered=0"
+            )
+            rows = self.conn.execute(
+                current_answer + clause + " ORDER BY q.created_at ASC, q.rowid ASC LIMIT ?",
+                scope_args + (limit if limit is not None else -1,),
+            ).fetchall()
+            with ExitStack() as claims:
+                replies = []
+                for row in rows:
+                    try:
+                        claims.enter_context(self._decision_claim(row["job"], row["decision"]))
+                    except LedgerError:
+                        continue
+                    # A writer may have won between selection and claiming. Revalidate
+                    # while holding the claim; no transaction spans the output below.
+                    current = self.conn.execute(
+                        current_answer + " AND q.job=? AND q.decision=? AND q.revision=?",
+                        (row["job"], row["decision"], row["revision"]),
+                    ).fetchone()
+                    if current is not None:
+                        replies.append(self._row_to_dict(current))
+                selected = {(row["job"], row["decision"], row["revision"]) for row in replies}
+                yield replies
+                acknowledged = [
+                    (item["job"], item["decision"], item["revision"]) for item in replies
+                    if (item["job"], item["decision"], item["revision"]) in selected
+                ]
+                if acknowledged:
+                    with self._tx():
+                        self.conn.executemany(
+                            "UPDATE async_questions SET delivered=1 "
+                            "WHERE job=? AND decision=? AND revision=? AND state='answered' AND delivered=0",
+                            acknowledged,
+                        )
+        finally:
+            os.close(fd)
+
+    def pop_undelivered_replies(self, job: Optional[str] = None) -> List[Dict[str, Any]]:
+        """Pop all replies atomically; return empty if another consumer is active.
+
+        This legacy bulk API acknowledges on return, without waiting for output.
+        It shares the automatic delivery lock but keeps its unlimited batch size.
+        """
+        with self._reply_delivery(job, limit=None) as replies:
+            return replies
+
+    @contextmanager
+    def event_reply_delivery(self, payload: Dict[str, Any]) -> Iterator[List[Dict[str, Any]]]:
+        """Reserve only replies in validated host scope, or none for malformed tags."""
+        scope = event_scope(payload)
+        if not scope.valid:
+            yield []
+            return
+        with self.reply_delivery(scope.job, scope.decision) as replies:
+            yield replies
+
+    def event_pending_gate(self, payload: Dict[str, Any], hint: str,
+                           risky: bool) -> Optional[Dict[str, Any]]:
+        """Route before fuzzy hints; exact decisions hold even for unknown tools."""
+        scope = event_scope(payload)
+        if not scope.valid:
+            return {"decision": "invalid_scope", "revision": 0,
+                    "question": "Provide valid, agreeing job and decision tags before this step.",
+                    "dependent_action": "step with invalid host scope"}
+        if scope.decision is not None or risky:
+            return self.has_pending_gate(hint, scope.job, scope.decision)
+        return None
+
+    def has_pending_gate(self, action_hint: Optional[str] = None,
+                         job: Optional[str] = None, decision: Optional[str] = None) -> Optional[Dict[str, Any]]:
         """Return the active pending gate row if an irreversible action awaits user confirmation."""
         now = self._now()
         with self._tx():
             self._expire(now)
+        if job is not None:
+            job = validate_id(job, "job")
+        if decision is not None:
+            decision = validate_id(decision, "decision")
+            if job is None:
+                raise LedgerError("decision requires job")
+        clause = (" AND job=?" if job is not None else "") + (" AND decision=?" if decision is not None else "")
+        args = ((job,) if job is not None else ()) + ((decision,) if decision is not None else ())
         rows = self.conn.execute(
-            "SELECT * FROM async_questions WHERE state='pending' AND is_gate=1 ORDER BY created_at ASC"
+            "SELECT * FROM async_questions WHERE state='pending' AND is_gate=1" + clause + " ORDER BY created_at ASC",
+            args,
         ).fetchall()
         if not rows:
             return None

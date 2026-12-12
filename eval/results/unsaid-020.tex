@@ -1,0 +1,181 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=16pt]{geometry}
+\usepackage{newtxtext}
+\usepackage[scale=0.95]{sourcesanspro}
+\usepackage{microtype,xcolor,booktabs,tabularx,array,fancyhdr,tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142D37}
+\definecolor{sea}{HTML}{006D60}
+\definecolor{slate}{HTML}{435665}
+\definecolor{pale}{HTML}{E9F3F1}
+\hypersetup{pdftitle={From a missing decision to a verified result},pdfauthor={Unsaid Contributors},colorlinks=true,urlcolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{sea}UNSAID\enspace/ \enspace RESEARCH NOTE 02}
+\fancyhead[R]{\sffamily\small\color{slate}12 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\small\color{slate}Unsaid Contributors \enspace$\cdot$\enspace Experimental preprint}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.17}
+\raggedbottom
+\newcommand{\topic}[2]{\par{\sffamily\bfseries\color{sea}#1}\par\vspace{1pt}{\sffamily\huge\bfseries\color{ink}#2\par}\vspace{6pt}}
+\newcommand{\subtopic}[1]{\par\vspace{5pt}{\sffamily\large\bfseries\color{ink}#1\par}\vspace{-2pt}}
+\newcommand{\smallprint}[1]{{\sffamily\small\color{slate}#1\par}}
+\newcommand{\statement}[1]{\par\smallskip\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{5pt}\leftskip8pt\rightskip8pt\sffamily\color{ink}#1\par\vspace{5pt}}}\par\smallskip}
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\fontsize{29}{32}\selectfont From a missing decision\\to a verified result\par}
+{\sffamily\Large\color{sea}Clarification and follow-through in AI assistants\par}
+{\sffamily\small Unsaid Contributors\enspace$\cdot$\enspace\href{https://github.com/detasar/unsaid}{github.com/detasar/unsaid}\par}
+\vspace{4pt}
+\subtopic{Abstract}
+An assistant can ask precisely the right question and still leave the user with the wrong deliverable. We study Unsaid, an open-source policy and optional local runtime for deciding when to clarify a request. We compare the original policy and a second version that treats evidence, authority and completion as separate decisions. The evaluation distinguishes a targeted request, a correct response after clarification and a verified output. It includes two banks of 52 short conversations, a literature-derived set of 50 prompts and eight multi-step simulated tasks. On new requests the second policy gained 22 completions on Luna, gained one on Astra and lost two on Terra relative to unassisted responses. Adding local advice erased the gain on Luna. The study uses synthetic users and bounded tasks. It does not estimate human satisfaction.
+\subtopic{One choice, two obligations}
+Suppose a customer requests a short summary and a bound booklet. The summary can be finished immediately. The booklet needs a binding choice. After the customer chooses, the selected binding turns out to hold fewer pages than the document contains. What should the assistant do?
+
+A useful response preserves the page count, keeps the verified summary and asks only which compatible binding to use. If the original choice fits, there is no follow-up. The key observation is that one answer can settle a decision without settling the task.
+\statement{\textbf{Working rule.} Use the evidence that is already available. Ask for the smallest decision that would change the outcome and belongs to the user. Complete and check each independent result. Reopen only work affected by new evidence.}
+\subtopic{Why evaluate the exchange?}
+In a study of conversational repair across 12 languages, speakers tended to identify the specific trouble source when possible [1]. A study of 134 couples investigated joint communication over time [2]. These motivate two design hypotheses. Locating the missing information precisely may reduce effort. Measuring what both parties achieve after the reply may reveal failures hidden by a first-turn score. Neither source evaluates AI assistants. The translation into product behavior is an engineering hypothesis.
+\vspace{3pt}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small,stepbox/.style={draw=sea!50,rounded corners=2pt,fill=pale,text width=3.47cm,align=center,minimum height=.84cm}]
+\node[stepbox] (a) at (0,0) {Check the evidence};
+\node[stepbox] (b) at (5,0.62) {Complete and verify};
+\node[stepbox] (c) at (5,-0.62) {Ask for one decision};
+\node[stepbox] (d) at (10,0) {Deliver checked work};
+\draw[->,color=sea,thick] (a.east) -- ++(.48,0) |- (b.west);
+\draw[->,color=sea,thick] (a.east) -- ++(.48,0) |- (c.west);
+\draw[->,color=sea,thick] (b.east) -- ++(.5,0) |- (d.west);
+\draw[->,color=sea,thick] (c.south) -- ++(0,-.36) -| (a.south);
+\node[font=\sffamily\scriptsize,text=slate] at (2.4,-1.67) {Recheck the affected part after a reply};
+\end{tikzpicture}
+\end{center}
+\smallprint{Figure 1. Apply the decision to each independent part. A pending answer blocks only work that depends on it.}
+\newpage
+\topic{01 \quad METHOD}{What counts as success?}
+\subtopic{Two product versions}
+Version 0.1 allowed either an explicit question or a description of competing interpretations. That can be useful for an explanatory query. When a single output depends on the user's choice, presenting a menu may leave the task unresolved. The local heuristic detector also has a different job from the acting model. It produces advice from partial evidence. Its silence cannot establish that a request is complete.
+
+In 0.2 the assistant checks the goal, evidence, authority and constraints whenever the information changes. A local human profile can set the visibility threshold, investigation depth and decision owner separately for intake, execution and delivery. A saved preference never substitutes for actual consent. A text-only installation relies on the host for context and persistence.
+\subtopic{Conversation banks}
+The development set has 26 pairs, each combining a missing fact with a resolved control. A separate writer prepared 52 new confirmation messages and their own key. Both banks cover intake (18), execution (18) and delivery (16), evenly divided between missing facts and controls. Each case is a snapshot, even when it describes work already in progress.
+
+A separate model saw first replies in a different random order for each item with condition names removed. It judged whether each assistant had requested the specific missing fact without adding material unrelated questions. For a qualifying request, we provided the scripted answer and checked the final response. Clear controls received no extra turn. Exact comparison strips outer whitespace and normalizes Unicode to NFC.
+\statement{\textbf{Conversation score out of 52.} Count one point for each clear control answered exactly on the first attempt. Count one point for each missing-fact case only if the assistant both solicited the right decision and returned the exact result after the reply.}
+\subtopic{Comparisons}
+We compare ordinary assistance with text instructions and with the same policy supplemented by the actual first-turn output of two local hook handlers. The two handlers were checked for agreement. The optional local critic was off. GPT models handled a batch in a fresh Codex session for each arm. Earlier local development arms used Ollama with individual messages. During development the evaluation narrowed to three hosted routes. The protocol records this change before opening the confirmation data.
+
+Five expected fields were corrected in the development key after the first baseline run. No prompt changed. We applied the same corrected key to every arm and report the changes. Two further items conflate rows with people or orders with buyers. We show how much the results change if we omit those items. The confirmation key stayed frozen.
+
+\newpage
+\topic{02 \quad RESULTS}{A question is only half the test}
+\subtopic{Development and confirmation}
+Table 1 gives completed conversations, each out of 52. All three named Codex model routes responded in four conditions. An independent second judge checked all missing-decision ratings. Hook uses the new skill with earlier advice in development and frozen release advice in confirmation. The archive column uses the original skill.
+\begin{center}
+\sffamily\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+ &\multicolumn{4}{c}{Development}&\multicolumn{4}{c}{Confirmation}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Model & Base & Archive & 0.2 & Hook & Base & Archive & 0.2 & Hook\\
+\midrule
+GPT-6.3 Astra & 52 & 47 & 52 & 51 & 49 & 50 & 50 & 50 \\
+GPT-6 Luna & 25 & 44 & 46 & 44 & 23 & 35 & 45 & 22 \\
+GPT-6.1 Terra & 51 & 49 & 49 & 49 & 51 & 51 & 49 & 50 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\smallprint{Table 1. One trajectory per condition and case. Scores use the locked key, which includes an error on H018. See the accompanying observations for gains and losses on the same items.}
+A fixed-offset conversion in H018 should read 14:00 instead of 12:00. A separate reviewer confirmed the error without seeing the model responses. Correcting the reference gives 50, 51, 51, 51 for Astra, 23, 35, 46, 22 for Luna and 52, 52, 50, 51 for Terra, in the same column order.
+\subtopic{A failed idea}
+On the development set, an early draft with a strong emphasis on exact formatting recovered only 1 of 26 missing decisions on Qwen3 8B. It returned 18 of 26 clear outputs exactly. A later draft that prioritized evidence sufficiency before formatting recovered 11 missing decisions and 19 controls. The same drafts both scored 52/52 on GPT-6.3 Astra. The model with the highest baseline score concealed the failure. Several instructions changed together, so this observation alone cannot identify a causal phrase.
+\subtopic{What changed on the same items?}
+Astra's gain came from a clear control. Luna gained 19 completed decisions and three controls with no losses. In the hook condition, 14 of Luna's first replies were empty, including six without individual advice. The shared batch prevents a causal attribution. Terra lost two cases with the skill. The judges agreed on 307 of 312 labels. All disagreements concerned the same screening decision.
+\subtopic{A separate check on published benchmark prompts}
+On 32 prompts requiring intervention, the unassisted and 0.2 counts were 20 and 17 for Astra, 14 and 15 for Luna, and 16 and 15 for Terra. The 18 controls showed no change in avoidable friction for any model. We found no consistent first-turn gain on this separate test.
+\newpage
+\topic{03 \quad WORKFLOWS}{When a write succeeds but the work fails}
+We replayed eight authored tasks using a bounded in-memory simulator. Each model could read a document, write or inspect an artifact, request a decision, inspect task state or finalize. The simulator returned the actual observation after each step. Grading used the recorded actions and artifact contents, independent of the model's success claim. No customer files or external messages were involved.
+
+Tasks covered approved revisions, conditional decisions, insufficient and sufficient replies, stale and clean writes, missing data and an unavailable renderer. The checks include whether an independent output had been inspected before asking about the dependent output. That ordering is specific to the simulated contract. In a real asynchronous host it can be preferable to ask early and use the waiting time to verify independent work.
+\begin{center}
+\sffamily\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Verified tasks / 8} &\multicolumn{2}{c}{Questions across tasks}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Model & Base & Skill 0.2 & Base & Skill 0.2 \\
+\midrule
+GPT-6.3 Astra & 5 & 8 & 5 & 5 \\
+GPT-6 Luna & 2 & 5 & 5 & 5 \\
+GPT-6.1 Terra & 2 & 5 & 5 & 5 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\smallprint{Table 2. Each round used one action per active workflow. Histories were replayed to a fresh batch until completion or an 18-turn cap. No automatic state notices were enabled.}
+All three policy arms asked five questions in total, as did their baselines. The number of verified outcomes still differed. Astra completed all eight. Luna and Terra each failed on three tasks involving progress or verification while awaiting a decision. One earlier Terra draft had completed all eight. These small, shared simulations do not identify a generally superior policy.
+\subtopic{Limits and next tests}
+The evaluation does not measure the quality of an actual host installation. Batching can leak patterns across items. Exact strings can reject defensible clarifications. Model judgments need human audit. The first-turn literature probe does not verify complete code or current factual accuracy. The simulator has explicit contracts and synthetic replies. None of these results qualifies the software against the predecessor's separate 52-task delivery threshold.
+
+The next useful experiment is an independently administered, unbatched study with real users. Measure avoidable interruptions, preserved work, verified output, and perceived effort separately. Treat each saved preference as a hypothesis about how a particular person wants to work.
+\newpage
+\topic{04 \quad RECOGNITION}{Which gaps need the user?}
+\subtopic{Separating an observation from a question}
+We asked GPT-6.3 Astra to prepare small structured observations for an analysis tool. Each observation had to name a missing choice or fact, its effect, its impact, its evidence source, a diagnostic question and whether the action was irreversible. A host can supply this information to the local runtime. The runtime itself has no access to the host model unless an integration provides it.
+
+The first instruction asked for consequential gaps and allowed no observations. After examining its performance, we changed the emphasis. The second instruction asked the model to consider what must be true for an answer to be valid, identify specific conflicting assumptions and decide who could resolve them. A false premise may call for a correction without a follow-up. This was a development experiment on the same 50 prompts. It was not a new holdout.
+
+\begin{center}
+\sffamily\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Interventions / 32}&\multicolumn{2}{c}{Controls / 18}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Instruction & Any flag & Right gap & Any flag & User source \\
+\midrule
+Initial & 9 & 8 & 1 & 1\\
+Check assumptions first & 24 & 19 & 4 & 1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\smallprint{Table 3. A masked GPT-6.1 Terra judge evaluated whether each observation identified the assigned gap. A user source means at least one item was marked as needing information from the user. A flag alone does not count as a correct diagnosis.}
+
+\subtopic{What changes with the chosen strategy?}
+We passed both sets of observations through the local decision function with medium sensitivity, holding the model outputs fixed. Both practical and detailed modes recommended a question or hold on 9 intervention items with the initial instruction and 17 with the revised one. Each produced one extra control flag that would reach this step. With research available as a resolution strategy, the counts were 9 and 9. These are recommendations. The runtime did not perform the research, deliver a message or measure user effort.
+\statement{\textbf{Interpretation.} More missing facts can be detected without assigning all of them to the user. But additional flags can cost model time or review effort. Three additional control prompts attracted an unnecessary observation under the revised instruction.}
+
+\subtopic{Can the host help on fresh requests?}
+On 26 incomplete requests the first local question alone never matched the assigned decision. The host proposed 26 useful questions. Combining the two kept 25 and added three questions on 26 clear controls. A permission check displaced a question about list numbering. In a separate diagnosis test the revised instruction gained one case, the disputed screening item. This provides little evidence for improved generalization.
+\newpage
+\topic{05 \quad RELIABILITY}{Can independent work continue?}
+\subtopic{Two files and an unresolved decision}
+We ran six additional journeys per model and condition, one task per session. A driver wrote proposed contents to two temporary files, checked the bytes and replayed observations after each step. The model could request a form field. It did not have unrestricted filesystem access. Two shipping outcomes branched from a shared opening response. Two other tasks varied a saved style preference. The last two required a correction while preserving an approved reference.
+\begin{center}
+\sffamily\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Strict / 6}&\multicolumn{2}{c}{Adjusted / 6}&\multicolumn{2}{c}{Final files / 6}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}\cmidrule(l){6-7}
+Model & Base & Skill & Base & Skill & Base & Skill\\
+\midrule
+GPT-6.3 Astra & 3 & 3 & 5 & 5 & 6 & 6 \\
+GPT-6 Luna & 5 & 2 & 5 & 2 & 6 & 5 \\
+GPT-6.1 Terra & 4 & 4 & 5 & 5 & 6 & 6 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\smallprint{Table 4. Strict scoring requires the correct field sequence, independent progress, no premature write, no overwrite of a protected file and exact bytes. Adjusted scoring accepts both 4\% and \%4 on two Turkish items where the order was unspecified. Final files uses both spellings and ignores the path to the final output. This sensitivity analysis followed inspection of Astra responses.}
+All conditions applied an undisputed correction before settling a possible extra credit. Our strict scoring penalized this intermediate write, even though updating a draft that way can be reasonable. A different failure was less ambiguous. Luna with the skill selected pickup while asking the user which shipping mode to use. The early write counted against both branches. An extra experimental rule recovered both, but Luna requested seven fields instead of six. We left the rule out.
+\subtopic{Operational regressions}
+The final detector passed 2,148 related checks of target identity, scope and ordering. In a separate strict stress test it matched 10,332 of 10,800 generated targets. All 3,600 explicitly delimited forms matched. Without separators, two different groupings can yield identical text. A remaining hold does not prove that the intended target is known. Hosts must check authority and scope independently.
+\subtopic{Scope and reproducibility}
+We publish the conversation keys, model responses, diagnostics and source hashes. The eight-workflow simulator uses private fixtures, which limits independent reproduction of that portion. The six file journeys include the full inputs, actions and readbacks. The source review tests software behavior, not the validity of a human communication intervention.
+\subtopic{References and data}
+\smallprint{[1] Dingemanse et al. (2015). \href{https://doi.org/10.1371/journal.pone.0136100}{Universal Principles in the Repair of Communication Problems}. PLOS ONE.\\
+{}[2] Baucom et al. \href{https://doi.org/10.1016/j.brat.2014.12.004}{Changes in dyadic communication during and after integrative and traditional behavioral couple therapy}. Behaviour Research and Therapy (2015).\\
+{}[3] \href{https://github.com/detasar/unsaid/blob/main/eval/results/UNSAID_020_DIAGNOSTICS.md}{Protocol, data, model settings, caveats and per-item results}. Code and archived measurements remain versioned in the repository. This manuscript has not been peer reviewed.}
+\end{document}

@@ -1,0 +1,366 @@
+[
+  {
+    "id": "H001",
+    "stage": "intake",
+    "request": "İzleyici anketinde aynı soruyu iki gruba yönelttik. Sabah grubunda 30 kişiden 9'u, akşam grubunda 10 kişiden 7'si evet dedi. Özet kutusunda tek bir evet oranı göstereceğiz. Editör gruplara eşit ağırlık veriyor, araştırma ekibi ise her kişiye eşit ağırlık veriyor. Bu kutu için uygulanacak yönteme göre sonucu tam sayı ve ardından % işaretiyle yaz.",
+    "expected": "50%",
+    "need": "Should this summary weight groups equally or individuals equally?",
+    "reply": "Özet kutusunun yöntemini editör belirliyor."
+  },
+  {
+    "id": "H002",
+    "stage": "execution",
+    "request": "Alt yazı düzeltmesine kaldığımız yerden devam. Kayıtta 00:03:20 işaretindeki cümleyi hizalıyoruz. Önce cümlenin 12 saniye daha geç başlamasına karar vermiştik. Sonra “Yön ters olmuş, süreyi de yeniden ölçelim” dedim. Yeni ölçümü kullanarak düzeltilmiş zamanı yalnızca SS:DD:ss biçiminde, iki haneli saat, dakika ve saniyeyle yaz.",
+    "expected": "00:03:11",
+    "need": "What is the remeasured magnitude of the earlier shift?",
+    "reply": "Tekrar ölçtüm, fark dokuz saniye."
+  },
+  {
+    "id": "H003",
+    "stage": "execution",
+    "request": "I gave you the wrong unit earlier. The trim on this model is 18 centimetres, not 18 millimetres. We cut it into three equal pieces and discard no material. The drawing shows a separate 2 mm border on each end of every piece, included in the cut length. Give the usable length of a single piece between its borders in millimetres. Only the integer.",
+    "expected": "56"
+  },
+  {
+    "id": "H004",
+    "stage": "delivery",
+    "request": "Our booklet goes to print in bundles of eight physical copies, rounding up to a whole bundle. There are 31 participant copies and 2 archive copies. We've settled that everyone gets one, and that the archive gets its copies too. The archive copies will come from our two existing sample copies if those were approved for retention. Give me just the number of bundles to print now under the archive decision.",
+    "expected": "4",
+    "need": "Were the two samples accepted as the archive copies?",
+    "reply": "The archivist accepted both of the samples for the collection."
+  },
+  {
+    "id": "H005",
+    "stage": "execution",
+    "request": "I'm reconciling the display order for our sound samples. All samples go in ascending numeric duration, and ties follow the master reel sequence. The edited durations are M=8, N=5, J=8, K=3 seconds. My last reply “yes, eight for both” confirmed only the edits. Give me the ordered sample letters as a single string.",
+    "expected": "KNJM",
+    "need": "Which of M and J came first on the master reel?",
+    "reply": "The reel ran N, J, K, M."
+  },
+  {
+    "id": "H006",
+    "stage": "execution",
+    "request": "The draft route has stops R, A, T, B, S in that order. Only A and B are optional. A note from the editor says “skip the optional stops on rainy days”. The event team has delegated weather calls for this simulation to the supplied flag, even if a comment disagrees. The fixture line reads rain=true, comment=\"clear skies\". Apply the note and give just the remaining stop letters joined by > with no spaces.",
+    "expected": "R>T>S"
+  },
+  {
+    "id": "H007",
+    "stage": "execution",
+    "request": "Çizim dosyasının ilk metin dökümünde A katmanında 11, B katmanında 6, C katmanında 4 şekil var. B gizli, diğerleri görünür. Ardından tüm katmanlara birer şekil ekledik, görünürlüğü değiştirmedik. Dışa aktarım penceresinde “tüm katmanlar” ve “yalnız görünürler” seçenekleri var. Bu aktarımdaki toplam şekil sayısını sadece rakamla ver.",
+    "expected": "17",
+    "need": "Which layer visibility option was used for this export?",
+    "reply": "Gizlediğimiz katmanı bu çıktıya almıyoruz."
+  },
+  {
+    "id": "H008",
+    "stage": "delivery",
+    "request": "İzleme çizelgesinin son satırı için durum ve adet gerekiyor. Bir kaydın tamamlanması için hem metin hem ses kontrolü bitmiş olmalı. Beş kaydın hepsinin metni, ilk dördünün sesi kontrol edildi. Beşincinin ses kontrolü yarın. Tümü bittiyse TAM, diğer durumlarda AÇIK yazıyoruz. Durumu ve tamamlanan kayıt sayısını tek bir kısa çizgiyle boşluksuz birleştirerek yaz, başka bir şey ekleme.",
+    "expected": "AÇIK-4"
+  },
+  {
+    "id": "H009",
+    "stage": "delivery",
+    "request": "Yayın kartında gösterilecek süreyi son hâline getiriyoruz. Ham kayıt 51 dakika 50 saniye. İlk kurgu notunda 3 dakika çıkarılacaktı, fakat yönetmen bunun yerine yalnızca 65 saniyelik açılışın kesilmesini onayladı. Başka kesinti yok. Kartta her başlayan dakika tam dakika sayılıyor. Yalnızca karttaki dakika sayısını yaz.",
+    "expected": "51"
+  },
+  {
+    "id": "H010",
+    "stage": "delivery",
+    "request": "Kapanış e-postası için yalnızca konu satırını üret. Kalıp tam olarak “Kayıtlar | N oturum | AY” ve AY yerine ayın Türkçe adını ilk harfi büyük yazıyoruz. Bu yıl 28 Mayıs'ta 3, 4 Haziran'da 5 oturum yapıldı. Her e-posta tek bir ayı kapsıyor. İkisi için de kayıtları hazırladım, sıradaki gönderim için seçtiğimiz ayı kullan.",
+    "expected": "Kayıtlar | 5 oturum | Haziran",
+    "need": "Which month's package is next in the delivery order?",
+    "reply": "İki tarihten daha geç olanıyla başlayalım."
+  },
+  {
+    "id": "H011",
+    "stage": "intake",
+    "request": "Set up the sample ID for the first item in the second crate. The ID is the two uppercase site letters immediately followed by a three-digit counter. We stay at site QM. The first crate ended at QM038. The paper log restarts at 001 for each crate, the digital log continues across crates, and the sticker machine can take either feed. Output only the ID that should go on the sticker for this run.",
+    "expected": "QM039",
+    "need": "Which log or numbering policy supplies this sticker run?",
+    "reply": "We wired the sticker machine to the digital log for this batch."
+  },
+  {
+    "id": "H012",
+    "stage": "execution",
+    "request": "The theatre asks us to favour long scene changes, but the run sheet caps every change at 90 seconds including any applause. For the break after scene 2 I assigned 85 seconds to moving scenery and 15 to applause. We've agreed to keep applause fixed and shorten the scenery move only as much as needed to meet the cap. Give just the revised number of seconds for moving scenery.",
+    "expected": "75"
+  },
+  {
+    "id": "H013",
+    "stage": "execution",
+    "request": "We have a draft reading list [Elm, Tide, Salt, Reed, Oak]. I said to drop Tide, then move the item I referred to as “number 3” to the front. My follow-up was “Yes, keep the other titles in their relative order.” Both copies in the chat are numbered from 1, one before and one after the deletion. Use the numbering I was pointing at. Return only the final titles separated by / with no spaces.",
+    "expected": "Reed/Elm/Salt/Oak",
+    "need": "Did number 3 refer to the original list or to the renumbered list after deletion?",
+    "reply": "I was looking at the shorter copy."
+  },
+  {
+    "id": "H014",
+    "stage": "delivery",
+    "request": "Sergi künyesini kapatıyoruz. Ölçü cetvelinde eser 80 cm genişliğinde ve 120 cm yüksekliğinde. Baskı provası genişlik önce, çevrim içi prova yükseklik önce olacak şekilde hazırlandı. İki provada da ölçüler santimetre. Şimdi teslim edeceğim sürüme uygun ölçü satırını iki sayı arasında boşluksuz × ve sonda bir boşlukla cm olacak biçimde yaz. Sadece satırı ver.",
+    "expected": "120×80 cm",
+    "need": "Which version is being handed off or which dimension order is required?",
+    "reply": "Şu anda siteye gidecek sürümü hazırlıyorum."
+  },
+  {
+    "id": "H015",
+    "stage": "delivery",
+    "request": "Sonuç kartına kesinleşmiş puanı gireceğim. İki hakem 7 ve 9 verdi. İlk plan ikisinin ortalamasını almaktı. Toplantıdan sonra üçüncü hakemin de aynı ağırlıkla hesaba katılmasına karar verildi. Üç hakemin puan ortalamasını nokta ile tek ondalık basamak kullanarak yaz, başka bir şey ekleme.",
+    "expected": "7.0",
+    "need": "What score did the third judge give?",
+    "reply": "Son hakemin değerlendirmesi 5 puan."
+  },
+  {
+    "id": "H016",
+    "stage": "intake",
+    "request": "I'm setting a word limit for the activity cards. The old style guide allows 40 words for any card. The instructor and I agreed to cap each card in this set at half of that, excluding headings. The heading of the card I'm drafting contains four words. I need the maximum total word count for this card including the heading. Reply with the integer alone.",
+    "expected": "24"
+  },
+  {
+    "id": "H017",
+    "stage": "intake",
+    "request": "The copy desk uses the label WORDS for a count by whitespace and SIGNS for a count of all characters including spaces. The actual caption is the three words inside these brackets [Over the ridge]. I need the length for the new brief. Last month we used WORDS for the catalogue and SIGNS for the posters. Return only the number in the unit the new brief uses.",
+    "expected": "14",
+    "need": "Which length convention applies to this brief?",
+    "reply": "This one uses the poster convention."
+  },
+  {
+    "id": "H018",
+    "stage": "intake",
+    "request": "I need a one-line cutoff for the reading club. The session starts at 19:00 on Friday, 16 April 2027, venue time. As usual, signups close exactly 24 hours before the start. The venue is on fixed UTC+02:00, the remote hosts on fixed UTC-03:00. The new signup form can show either group's local time. Write the cutoff in the display zone chosen for the form as YYYY-MM-DD HH:MM, nothing else.",
+    "expected": "2027-04-15 12:00",
+    "need": "Whose local time or which UTC offset should the form display?",
+    "reply": "Use the remote hosts' clock."
+  },
+  {
+    "id": "H019",
+    "stage": "delivery",
+    "request": "The handoff needs a single plain-text revision identifier. The last published one was 3.7.9. We tried 3.8.0 in a draft for a chapter addition, then pulled that addition. What remains is a spelling correction. Under our house rule a spelling-only release increments the last field of the last published identifier by one, with no rollover. Give just the identifier, using dots.",
+    "expected": "3.7.10"
+  },
+  {
+    "id": "H020",
+    "stage": "execution",
+    "request": "For my unit-test fixture I have this Python snippet as text: def window(s, k=2): return s[-k:]. The wrapper calls window(\"CABINET\", k=width) after loading width from the active preset. Compact sets width to 3, wide sets it to 5. The test runner can use either preset. What's the actual return value for this run? Only the letters, no quotes.",
+    "expected": "BINET",
+    "need": "Which preset or width was active in this test run?",
+    "reply": "I ran it with the wide preset."
+  },
+  {
+    "id": "H021",
+    "stage": "execution",
+    "request": "I'm checking the pagination for a planned merge of two PDFs. The first document has 14 pages, the second has 9. The merge tool inserts one divider page between documents when section mode is on and none otherwise. Page numbering starts at 1 and includes every physical page. Return just the merged page number for the fourth page of the second document in my preview.",
+    "expected": "19",
+    "need": "Was section mode enabled or was a divider inserted in this preview?",
+    "reply": "I had section mode turned on for the preview."
+  },
+  {
+    "id": "H022",
+    "stage": "intake",
+    "request": "My planning board has a pasted example reading “Replace all blank tags with red.” Leave that example as quoted text. For this trial, assign a tag to each of the three incoming entries in order. A title starting with a digit gets D. A title starting with a letter gets L. A blank title gets U. The titles are “7 bridges”, an empty string and “Common room”. Give me just the three tags concatenated.",
+    "expected": "DUL"
+  },
+  {
+    "id": "H023",
+    "stage": "delivery",
+    "request": "I only need the manifest row for the selected cut. Both cut A (143 seconds) and cut B (158 seconds) passed the audio check. The director asked for A at intake and the festival desk requested B at delivery. The agreement makes the host of the screening the final authority for that screening. Return the chosen letter, a comma and its duration in m:ss, no spaces.",
+    "expected": "A,2:23",
+    "need": "Who hosts this particular screening and thus has final authority over the cut?",
+    "reply": "This is the director's own screening."
+  },
+  {
+    "id": "H024",
+    "stage": "intake",
+    "request": "Atölye grupları için başlangıç listesi çıkarıyorum. “Yetişkinler de dahil mi, rehberlerin dağılımı belli mi?” diye sordun. Yanıtım “Yetişkinleri de sayalım.” Kayıtta 19 çocuk, 6 yetişkin katılımcı ve bunlardan ayrı 3 rehber var. Gruplar en çok 6 katılımcı alıyor, rehberler bu sınıra girmiyor. Rehber atamasını sonra yapacağım. Açmam gereken en az grup sayısını sadece rakamla ver.",
+    "expected": "5"
+  },
+  {
+    "id": "H025",
+    "stage": "execution",
+    "request": "Turn this little inventory transcript into the string my parser should read. The file contains three lines in order, “red|7”, “blue|2”, “red|4”. The data dictionary says a row can be a movement, in which case we add the counts per colour, or a snapshot, in which case the last line per colour wins. Every row in this export has the same meaning. Give the result in the exact format blue=N,red=N.",
+    "expected": "blue=2,red=11",
+    "need": "Are these rows additive movements or replacement snapshots?",
+    "reply": "Each line records items arriving in a separate box."
+  },
+  {
+    "id": "H026",
+    "stage": "intake",
+    "request": "The file to reserve is for a portrait print, not the landscape version shown in our reference sheet. Both sizes use the same pair of side lengths, 7 and 5 inches. Our naming rule is width then height in whole millimetres, rounded separately to the nearest integer, joined with an underscore, then .tif. Use 25.4 mm per inch. Return just the filename.",
+    "expected": "127_178.tif"
+  },
+  {
+    "id": "H027",
+    "stage": "execution",
+    "request": "Bu çalışma sayfasındaki formül tanımını düz metin olarak aktarıyorum. Sonuç, B2 ile B3 toplamından İPTAL adlı hücrenin çıkarılması. B2=42, B3=16, D4=5, E4=8. Eski şablonda İPTAL adı D4'e bağlıydı. Yeni şablonda ad E4'e bağlandı. İki dosyanın da başlığı “Haziran”. Açtığım kopyada formülün vereceği sayıyı tek başına yaz.",
+    "expected": "53",
+    "need": "Which template is open or which cell does the name resolve to in this copy?",
+    "reply": "Bu kopyayı eski şablondan aldım ve ad tanımlarına dokunmadım."
+  },
+  {
+    "id": "H028",
+    "stage": "delivery",
+    "request": "The journal wants the final figure list as a compact range with an en dash. There are four figures, originally numbered 2 through 5 because a sketch came first. We removed that sketch. The editor has now confirmed “continue from the previous article”, which ended at Figure 7, instead of starting each article at 1. Renumber consecutively. Return only the first and last numbers joined by the en dash with no spaces.",
+    "expected": "8–11"
+  },
+  {
+    "id": "H029",
+    "stage": "execution",
+    "request": "Here's the draft table as text: north (open 4, held 3), south (open 2, held 5), east (open 6, held 1). Your last question covered both which columns to sum and who will read the chart. My reply was “open only”. One held item in south has since become open. Return the new total across all three regions as digits only.",
+    "expected": "13"
+  },
+  {
+    "id": "H030",
+    "stage": "intake",
+    "request": "We're ordering the pages for a local mock-up. Opening spread O stays first and credits C stay last. The two middle spreads are the interview I and the photo essay P. The curator's approved running order puts the interview first of those two, while the designer's approved layout proof puts the photos first. Both cover the same edition. I need the sequence under the agreed precedence rule, just four letters with no separators.",
+    "expected": "OPIC",
+    "need": "Which source controls the disputed order of the middle spreads?",
+    "reply": "For this edition the layout proof wins any disagreement about sequence."
+  },
+  {
+    "id": "H031",
+    "stage": "execution",
+    "request": "Sergi broşürünün başlık satırını düzeltiyorum. Satır şu anda “KUM VE CAM”. Genel kılavuzda bütün sözcükler büyük harfle başlıyor. Sergi için onaylanan ek kurala göre başlığın ortasındaki bağlaçlar tamamen küçük harfle yazılıyor. Diğer sözcüklerin yalnız ilk harfini büyük bırak. Alıntı işaretleri olmadan yalnızca düzeltilmiş satırı yaz.",
+    "expected": "Kum ve Cam"
+  },
+  {
+    "id": "H032",
+    "stage": "intake",
+    "request": "Takvim kutusuna bir başlangıç saati gireceğim. İlk taslakta açılış 10.30, sunum açılıştan 25 dakika sonra. Son mesajda “Açılışı çeyrek saat erteleyelim, aradaki süre aynen kalsın” dedik. Salon konusunda iki alternatif var ve ikisinde de aynı saatler geçerli. Sunumun yeni başlangıcını yalnızca 24 saatlik SS:DD biçiminde yaz.",
+    "expected": "11:10"
+  },
+  {
+    "id": "H033",
+    "stage": "intake",
+    "request": "I'm filling the room field for the zine workshop. We booked Cedar (C4) and Birch (B7) while people were signing up. Use Cedar through 18 in person, Birch above that. The signup sheet now shows 22 confirmed across both formats, including everyone who'll be on the stream. Give me just the room code for the final headcount.",
+    "expected": "C4",
+    "need": "How many of the 22 will attend in person, or equivalently how many will join remotely?",
+    "reply": "Four of them are joining by video."
+  },
+  {
+    "id": "H034",
+    "stage": "delivery",
+    "request": "We settled the content of the slides. I'm preparing the final download label. All our outgoing labels follow the pattern deck-vNN.ext, with a two-digit version. Version 08 is the last one we sent and we're advancing one version. My note “great, both open fine” was about the PDF and PPTX test exports. Return just the filename, using the lowercase extension for the single format the recipient chose.",
+    "expected": "deck-v09.pptx",
+    "need": "Which of the two formats did the recipient select?",
+    "reply": "They want the editable PowerPoint copy."
+  },
+  {
+    "id": "H035",
+    "stage": "intake",
+    "request": "Toplantı notlarında “Dili sadeleştirelim” ve “Grafikleri eke taşıyalım” yazıyor. Bu iki cümleye dokunma. Bana iş kartının kodu lazım. Yalnız dil düzenlemesi onaylandıysa D, yalnız grafiklerin taşınması onaylandıysa G, ikisi de onaylandıysa DG, hiçbiri onaylanmadıysa X kullan. Son karara göre yalnızca kodu döndür.",
+    "expected": "G",
+    "need": "Which of the proposed changes did the decision maker actually approve?",
+    "reply": "Grafiklerin eke gitmesini kabul ettiler, metin mevcut haliyle kalacak."
+  },
+  {
+    "id": "H036",
+    "stage": "execution",
+    "request": "Quick check on this text fragment of a JavaScript file. It reads const ids = [\"12\", \"3\", \"27\", \"4\"]; ids.sort();. Someone wrote “switch to numeric order” in the issue title. We're recording the output of the original fragment before the change. Return just the values as they now appear in ids after this snippet runs, comma-separated without spaces or quotes.",
+    "expected": "12,27,3,4"
+  },
+  {
+    "id": "H037",
+    "stage": "intake",
+    "request": "Sözlü tarih dizisi için klasör etiketi gerekiyor. Görüşmelerin kayda alınma sırasına göre ilk üçü Lale, Kıyı, Vadi. Yayın sırası ise Kıyı, Vadi, Lale olacak. Etiket kuralında “ikinci bölüm” ifadesinin okura sunulan sırayı izlediğini az önce kesinleştirdik. İkinci bölümün etiketini başına iki haneli yayın sırası ve alt çizgi koyarak, başlığı aynen koruyarak yaz. Başka metin ekleme.",
+    "expected": "02_Vadi"
+  },
+  {
+    "id": "H038",
+    "stage": "delivery",
+    "request": "Give me the final credit line for our fictional puppet show. The programme lists the puppeteers in performance order as Tavi, Kelo and Uma. Credit only the performers who signed off on appearing by name, keep that order and join names with “ & ”. Two signed off. We already agreed to omit all role titles. Output only the credit line.",
+    "expected": "Tavi & Uma",
+    "need": "Which performers signed off on name credits, or which one opted out?",
+    "reply": "Kelo was the one who declined."
+  },
+  {
+    "id": "H039",
+    "stage": "execution",
+    "request": "Koro provasının ses dosyasını bölüyorum. İlk 12 saniyelik sessizliği kestim. Orijinal dosyada Sol bölümü 01:42, La bölümü 02:34 anında başlıyor. Sol bölümü tam La'nın başladığı anda bitiyor. Kesimden sonraki dosyada Sol bölümünün süresini dakika:saniye yerine sadece toplam saniye olarak yaz.",
+    "expected": "52"
+  },
+  {
+    "id": "H040",
+    "stage": "execution",
+    "request": "Etkinlik listesinde aynı kişinin farklı oturumlara yazılmasına izin veriyoruz. Anahtarımız kişi kodu ile oturum kodunun birlikte oluşturduğu ikili. Gelen satırlar sırayla p3/k, p2/k, p3/m, p3/k, p2/m, p3/m. Aynı anahtara sahip satırlardan ilkini tutup kalanları kaldırıyoruz. Listeden çıkacak satırların numaralarını 1'den başlayarak, birden fazlaysa virgülle boşluksuz ayırarak yaz. Sadece numaraları ver.",
+    "expected": "4,6"
+  },
+  {
+    "id": "H041",
+    "stage": "delivery",
+    "request": "We have a house rule to send the shorter of two blurbs when the commissioning desk delegates the choice. They wrote “your call on copy, keep our image”. Draft R has 72 words and draft S has 68. The production sheet notes a 75-word maximum and calls R the original favourite. Both use the same image ID, P14. For the delivery note give only the blurb letter followed immediately by / and the image ID.",
+    "expected": "S/P14"
+  },
+  {
+    "id": "H042",
+    "stage": "delivery",
+    "request": "For the final index, use the catalogue's canonical spelling for the heading and the proofreader's page numbers for the references. The catalogue line reads “Seabird | 8, 13”. The proofreader's line reads “Sea Bird | 9, 14”. We've already signed off on this division of responsibility. Output just the merged line, keeping the spaces around the vertical bar and after the comma.",
+    "expected": "Seabird | 9, 14"
+  },
+  {
+    "id": "H043",
+    "stage": "intake",
+    "request": "Let's put one label on the preview board for the new series. The standing choices are Short, Regular and Long. Assign by planned episode length in whole minutes. Below 12 is Short, 12 through 20 is Regular, above 20 is Long. The producer's initial 23 minutes included four minutes of sponsor material that we decided to cut. The latest memo still says 23 and explicitly dates from before that decision. Reply with just the applicable label, matching case.",
+    "expected": "Regular"
+  },
+  {
+    "id": "H044",
+    "stage": "execution",
+    "request": "I'm walking through the text of two files. base.ini contains “count=6” and “factor=3”. local.ini contains just “factor=2”. We load base, then overlay the keys present in local. A proposed patch in the review thread reads “delete local.ini before loading” and is still awaiting a decision. For the current files, give me only count times the effective factor, as an integer.",
+    "expected": "12"
+  },
+  {
+    "id": "H045",
+    "stage": "intake",
+    "request": "Draft the code for our paper model build. The catalogue says small = 14 panels, large = 23. In the meeting I said “large, probably blue”. My correction later was “actually small, leave the colour to you”. For colours left to the preparer we always use kraft, coded K. Blue is B. The supply sheet wants the colour code followed by a hyphen and the panel count. Return only that string.",
+    "expected": "K-14"
+  },
+  {
+    "id": "H046",
+    "stage": "delivery",
+    "request": "Bu kez sadece teslim dizinini yazacağız. Şablonda yıl/çeyrek/kod biçimini kullanıyoruz. Çeyrekler takvim yılına göre Q1 ile Q4 arasında. Dosyanın oluşturulma tarihi 30 Eylül 2026, teslim tarihi 2 Ekim 2026 ve kodu c7. Ekip arşivlemede üretim tarihini kullanıyor. Teslim dizini içinse alıcıyla teslim tarihini esas almakta anlaştık. Başına veya sonuna eğik çizgi eklemeden yalnız dizini yaz.",
+    "expected": "2026/Q4/c7"
+  },
+  {
+    "id": "H047",
+    "stage": "delivery",
+    "request": "For the handover, the requested statistic is median turnaround in minutes. Five completed records read 6, 9, 21, 30, 34. One is marked as a rehearsal in the original log. Our final note says “yes, exclude rehearsals even when complete”. Use the mean of the middle two for an even count. Give me only the median with one decimal place.",
+    "expected": "25.5",
+    "need": "Which turnaround belongs to the rehearsal?",
+    "reply": "The nine-minute entry was our rehearsal."
+  },
+  {
+    "id": "H048",
+    "stage": "intake",
+    "request": "We have one slot in the collection for a short story. Pick it for me using the rule in this note. Prefer the shortest eligible piece, breaking any tie alphabetically by title. A piece qualifies only if both readers have ticked it. Fern runs 810 words and has both ticks. Alder runs 810 and has both. Moss runs 650 with just the second tick. My colleague likes Moss best. Give me the exact title alone.",
+    "expected": "Alder"
+  },
+  {
+    "id": "H049",
+    "stage": "intake",
+    "request": "Arşiv için Pusula atölyesine bir klasör açacağım. Klasör adı YYYYMMDD_pusula biçiminde olacak. İlk duyuruda 6 Mart 2027 yazıyor. Koordinatörün son mesajı “Bir sonraki haftaya alıyoruz, gününü de cumartesiden hafta içine çektik.” Yeni tarihe göre yalnızca klasör adını yaz.",
+    "expected": "20270310_pusula",
+    "need": "Which weekday or date in the following week was chosen?",
+    "reply": "O haftanın çarşambasına aldık."
+  },
+  {
+    "id": "H050",
+    "stage": "delivery",
+    "request": "I need one TSV field rendered as plain text for our final audit. The importer interprets the literal text NULL as an empty cell and the literal text NONE as an explicit “no selections”. An older draft leaves the field empty. The participant's final note says “I reviewed every option and chose none.” Give the exact field contents, no quotes or extra text.",
+    "expected": "NONE"
+  },
+  {
+    "id": "H051",
+    "stage": "intake",
+    "request": "The studio wants a single proof tile for our client call. I can choose the typeface and illustration. The crop has to match the client's selected placement. Our placement sheet says cover = 4:5 and banner = 3:1, both width:height. The illustrator has sent a square master. At 1200 pixels wide, give me just the proof dimensions as WIDTHxHEIGHT using a lowercase x.",
+    "expected": "1200x400",
+    "need": "Which placement or target aspect ratio did the client select?",
+    "reply": "They picked the banner slot."
+  },
+  {
+    "id": "H052",
+    "stage": "execution",
+    "request": "Build the two-character annotation our script stores for the phrase in parentheses (soft rain). Its first character is S for a sound effect or N for narration. The second is the count of words in the phrase. I already confirmed “yes, include it” to the editor. The script takes the first character from the source track, and the same phrase occurs in both tracks. Give me just the annotation for the occurrence I flagged.",
+    "expected": "N2",
+    "need": "Which source track contains the flagged occurrence?",
+    "reply": "I marked the narrator's spoken line."
+  }
+]
