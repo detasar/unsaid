@@ -612,6 +612,19 @@ class Ledger:
             ).fetchall()
         return [self._row_to_dict(r) for r in rows]
 
+    def peek_pending(self, job: str) -> List[Dict[str, Any]]:
+        """Read active questions for one job without expiring rows or writing state."""
+        job = validate_id(job, "job")
+        rows = self.conn.execute(
+            "SELECT q.* FROM async_questions AS q WHERE q.job=? "
+            "AND q.state='pending' AND q.expires_at>? "
+            "AND NOT EXISTS (SELECT 1 FROM async_questions AS newer "
+            "WHERE newer.job=q.job AND newer.decision=q.decision AND newer.revision>q.revision) "
+            "ORDER BY q.created_at ASC, q.rowid ASC",
+            (job, self._now()),
+        ).fetchall()
+        return [self._row_to_dict(row) for row in rows]
+
     def list_answered(self, job: Optional[str] = None) -> List[Dict[str, Any]]:
         """Pure read of answered questions (does not mark them delivered)."""
         if job is not None:

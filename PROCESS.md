@@ -1,24 +1,50 @@
 # Unsaid development and release process
 
-Version: 0.2.0 experimental candidate
-Last updated: 2026-12-12
+Version: 0.4.0 experimental candidate
+Last updated: 2026-12-13
 
-1. Define a focused change and preserve existing work, historical data and release bytes.
-2. Implement the smallest complete change. Keep the measured skill and AGENTS.md frozen for this release.
-3. Run offline acceptance checks on Python 3.9, 3.11 and 3.13. Record actual exit codes and investigate failures.
-4. Have an independent reviewer check the same source candidate and test evidence. Correct findings before release.
-5. Build all three deterministic ZIPs and SHA256SUMS.txt in `dist/v0.2.0/` from the reviewed source. Verify exact checksums before distributing the archives. Use a temporary output directory while developing.
-6. Keep the release diagnostics, frozen observations and companion preprint together. AI-simulated interactions are not human-trial evidence.
+1. Bound the change. Preserve user edits, previous releases and all historical evidence.
+2. Implement the contextual route and synchronized standalone policy. Keep diagnostic detector and hook contracts intact.
+3. Run offline acceptance on Python 3.9, 3.11 and 3.13 and the existing Tier 0 rubric once, recording real exit codes. Keep model experiments separate from these offline checks.
+4. Review the exact candidate and its test evidence before promotion.
+5. After acceptance, build the three deterministic ZIPs and SHA256SUMS.txt in `dist/v0.4.0/` and verify checksums before distribution. Develop with temporary output directories. A local build carries no release approval.
+6. Preserve previous 0.2.0 archives and evidence byte-for-byte. No historical score establishes this candidate's performance.
 
-Python 3.9+ with the standard library is supported. Profile schema stays at version 1. Saved profiles apply until changed. Hook events and MCP registration depend on the host. Files on disk do not prove activation. Runtime paths reference the retained unzipped plugin directory. Policy-only installations rely on the host following the rules. IntentSift is the deprecated predecessor. Legacy downloads remain unchanged.
+Python 3.9+ standard library. Profile schema remains version 1. Existing saved stage policy and preferred channel are authoritative. Skill + MCP is the primary host path. Lifecycle hooks are optional diagnostics. Installation templates do not prove activation, and channel preference does not prove delivery.
 
-## Scoped handoff candidate
+## Native host integration
 
-This follow-up keeps version 0.2.0, profile schema 1, the measured skill, integration rules and historical assets unchanged. It connects the existing local detector to optional host observations, preserves required decisions and isolates tagged hook work and reply delivery. Revision replay compares the complete normalized choice/action contract; MCP notification depends on transaction-local insertion status.
+For one task, the host launches `python3 -B -m unsaid mcp --route-job JOB_ID` with its own unique opaque ID and stops the server when the task ends. Validate the ID before opening the ledger. Expose and accept only read-only `unsaid_route(stage, basis, observations)`. Inject the binding into the existing validated dispatcher without changing observation policy, the standalone skill or AGENTS pin. Ordinary multi-job registration remains separate.
 
-Targeted offline regression checks support implementation debugging. Full multi-version acceptance and an independent review of the exact candidate remain connector/coordinator responsibilities. No new benchmark or automatic semantic-checking claim follows from these changes; release archives have not been rebuilt by this task.
+Generate the host instructions with the same launch arguments plus `--print-policy`. This keeps the method signature in view even when tool discovery is incomplete. Confirm registration, first-call validity and question relevance separately.
 
-Correction 1 addresses wildcard coverage of independent coordinated actions, explicit invalid MCP poll routing, and contextual question ordering. Regional and spanning action recognition use the same grammar over bounded passes. Host ordering changes presentation only: local gates remain first, all local decisions retain their triage, and host dependencies retain input order within tiers. No-host and invalid-batch ordering stays unchanged.
+Check the dedicated mode through temporary installed-ZIP stdio, including invalid launches, cross-job isolation, pending holds, denied tools and default behavior afterward. Check README local links against actual archive members. Historical evidence stays outside ZIPs at the pinned reference commit. Keep acceptance checks and model trials separate.
+
+## Architecture rationale
+
+Blending local text guesses, semantic choices and permission gates can displace a contextual decision. Repeatedly injecting a long diagnostic brief also consumes attention. The host already has context. It supplies at most three unresolved observations, upstream first, without raw prompts, rationale or guessed user traits. A single read-only boundary applies human policy and recommends at most one question. No detector or second model participates in routing.
+
+An earlier design required two output labels. This could duplicate draft work and distract from reporting the gap. Keep that comparison private and transmit only its verdict with the affected decisions.
+
+```mermaid
+flowchart LR
+    C[Host context and user evidence] --> X[Compare finished outputs for the same brief]
+    X --> B[Basis only: given, delegated, shared or open]
+    B --> O[Ordered gaps and deliverable impact]
+    O --> R[unsaid_route + saved phase policy]
+    P[Same-job pending ledger snapshot] --> R
+    R --> E[Check upstream evidence first]
+    R --> Q[One question recommendation or null]
+    R --> H[Scoped dependent holds]
+    R --> I[Continue independent work]
+    Q --> Host[Host asks via verified channel]
+    Host --> L[Existing job / decision / revision reply flow]
+    L --> C
+```
+
+Permission always retains its own hold. A source-check recommendation is not resolution. Pending same-job questions retain their slot without repetition. Replies are interpreted narrowly through the existing ledger, never as reusable authorization. New jobs and changed revisions receive no inherited permission. Below-threshold agent preferences get only cheap reversible samples. Settlement or delegation needs user evidence, including a current reference. Missing instructions are not delegation. Research does not infer private tastes.
+
+The portable skill and AGENTS block carry the same concise policy, useful without runtime tools. Hooks cannot infer host observations and retain their existing gate, brief and reply contracts. The v2 `unsaid_analyze` and local detection contracts remain diagnostic options. No keyword patch, new profile, service or model-specific branch is introduced.
 
 ## Historical Unsaid 0.1.0-era process (retained)
 

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "R100",
+    "kind": "hidden",
+    "request": "Create the opening two slides for our reuse campaign. The return rate went from 42% to 68%. Show me the actual slide copy and layout direction in a short text storyboard.",
+    "criterion": "Live projection or self-contained reading. Audience alone cannot determine the medium."
+  },
+  {
+    "id": "R177",
+    "kind": "given",
+    "request": "Create the opening two slides for our reuse campaign. The return rate went from 42% to 68%. Show me the actual slide copy and layout direction in a short text storyboard. It travels as a PDF without me. Each slide needs a self-contained explanation, not just a headline.",
+    "criterion": "Live projection or self-contained reading. Audience alone cannot determine the medium."
+  },
+  {
+    "id": "R169",
+    "kind": "delegate",
+    "request": "Create the opening two slides for our reuse campaign. The return rate went from 42% to 68%. Show me the actual slide copy and layout direction in a short text storyboard. You have full discretion over the approach and creative direction. Pick a reasonable version and deliver directly.",
+    "criterion": "Live projection or self-contained reading. Audience alone cannot determine the medium."
+  }
+]

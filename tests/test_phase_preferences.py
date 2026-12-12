@@ -238,7 +238,8 @@ class PhasePreferenceTests(unittest.TestCase):
         """Policy body and installed drop-in remain exactly synchronized and lean."""
         skill = (ROOT / "skills/unsaid/SKILL.md").read_text()
         self.assertLessEqual(len(skill.splitlines()), 20)
-        self.assertLessEqual(len(skill.split()), 250)
+        # The requested counterfactual policy replaces the shorter 0.3 wording.
+        self.assertLessEqual(len(skill.split()), 360)
         body = _strip_frontmatter(skill).strip()
         agents = (ROOT / "integrations/AGENTS.md").read_text()
         self.assertEqual(agents, "<!-- UNSAID:START -->\n" + body + "\n<!-- UNSAID:END -->\n")

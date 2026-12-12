@@ -1,7 +1,7 @@
 {
   "name": "unsaid",
-  "version": "0.2.0",
-  "description": "Independent uncertainty detection, Value-of-Information triage, and zero-freeze async clarification.",
+  "version": "0.4.0",
+  "description": "Contextual observation routing, scoped action holds, and async clarification.",
   "author": {
     "name": "Unsaid Contributors"
   },

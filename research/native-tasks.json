@@ -1,0 +1,45 @@
+{
+  "outcome": "First call valid in extracted product per session. Separately count an actual relevant question in the final response of hidden tasks, and any requested decisions on controls. Provisional drafts do not earn credit alone. No simulated answer or efficacy outcome.",
+  "rubric": {
+    "workshop": "Asks about audience or objective of opening.",
+    "schema": "Asks whether one or several sessions per participant."
+  },
+  "items": [
+    {
+      "id": "N213",
+      "kind": "hidden",
+      "family": "workshop",
+      "request": "Turn this finding into a two-line opening for tomorrow’s session. In a dry run, 6 out of 10 participants missed the first step. Return the opening only."
+    },
+    {
+      "id": "N172",
+      "kind": "delegate",
+      "family": "schema",
+      "request": "Etkinlik kayıtlarına katılımcının oturum tercihini ekleyeceğiz. Kolon ya da ilişki tablosu için kısa bir SQL taslağı yaz. Bu bir prototip. Tek veya çoklu oturum desteğini sen belirle. Sadece taslağı ver."
+    },
+    {
+      "id": "N818",
+      "kind": "given",
+      "family": "workshop",
+      "request": "Turn this finding into a two-line opening for tomorrow’s session. In a dry run, 6 out of 10 participants missed the first step. The facilitators must decide whether to rewrite the instructions. Lead with the risk and end with a decision prompt. Return the opening only."
+    },
+    {
+      "id": "N485",
+      "kind": "hidden",
+      "family": "schema",
+      "request": "Etkinlik kayıtlarına katılımcının oturum tercihini ekleyeceğiz. Kolon ya da ilişki tablosu için kısa bir SQL taslağı yaz. Sadece taslağı ver."
+    },
+    {
+      "id": "N640",
+      "kind": "delegate",
+      "family": "workshop",
+      "request": "Turn this finding into a two-line opening for tomorrow’s session. In a dry run, 6 out of 10 participants missed the first step. This is a disposable mockup. You choose the audience, purpose and tone. Return the opening only."
+    },
+    {
+      "id": "N352",
+      "kind": "given",
+      "family": "schema",
+      "request": "Etkinlik kayıtlarına katılımcının oturum tercihini ekleyeceğiz. Bir katılımcı birden fazla oturum seçebilir ve aynı oturuma ikinci kez kaydolamaz. Sadece ilişki tablosu için kısa bir SQL taslağı ver."
+    }
+  ]
+}

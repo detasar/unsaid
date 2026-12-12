@@ -28,7 +28,7 @@ We prioritize **mental-model and architectural improvements** over brittle patch
 ### 1. Skill & Prompt Rules (`skills/unsaid/SKILL.md`, `integrations/AGENTS.md`)
 - Keep `skills/unsaid/SKILL.md` **<= 20 lines**.
 - Keep `skills/unsaid/SKILL.md` and `integrations/AGENTS.md` 100% synchronized.
-- Show paired A/B evaluation evidence demonstrating **`Update (+) > WrongFlip (-)`** with zero increase in clear-task **False-Friction** or format breakage (`code`, JSON, concise tables).
+- Before claiming model-level improvements, show paired A/B evaluation evidence demonstrating **`Update (+) > WrongFlip (-)`** with zero increase in clear-task **False-Friction** or format breakage (`code`, JSON, concise tables).
 
 ### 2. Core Engine, Hooks, Installer & MCP (`unsaid/`, `hooks/`)
 - Maintain **`<15 ms`** offline Tier 0 latency and strict fail-open behavior on Tier 1 timeouts or offline backends.
@@ -55,7 +55,7 @@ python3 -m unittest discover -s tests -v
 python3 eval/runner_ollama.py --mode detector --tier1 off
 
 # 3. Deterministic release bundles & exact SHA-256 checksums
-python3 scripts/build_dist.py && (cd dist/v0.2.0 && shasum -a 256 -c SHA256SUMS.txt)
+python3 scripts/build_dist.py && (cd dist/v0.4.0 && shasum -a 256 -c SHA256SUMS.txt)
 ```
 
 ---
@@ -67,4 +67,6 @@ python3 scripts/build_dist.py && (cd dist/v0.2.0 && shasum -a 256 -c SHA256SUMS.
 3. Run all three verification commands above (`tests`, Tier 0 rubric, `build_dist` + checksums).
 4. Open a Pull Request using [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md), sharing concrete before/after metrics or transcripts.
 
-The default build location is `dist/v0.2.0/`. Pass an explicit output directory to preserve other releases. During release preparation use a temporary output directory. Build the reviewed candidate into the versioned directory and verify its checksums before distribution. Never overwrite legacy archives. ZIP_STORED and fixed metadata avoid Python/zlib compression drift.
+For the 0.4.0 experimental candidate, keep contextual observations separate from diagnostic detection. The host privately compares finished outputs for the same brief and reports the basis alongside unresolved facts, preferences and permissions. `unsaid_route` uses the existing phase policy without a model call or writes. Preserve diagnostic and hook contracts. Offline tests establish routing behavior, not model-level alignment gains.
+
+The default build location is `dist/v0.4.0/`. Pass an explicit output directory to preserve other releases. During release preparation use a temporary output directory. Build the reviewed candidate into the versioned directory and verify its checksums before distribution. Never overwrite legacy archives. ZIP_STORED and fixed metadata avoid Python/zlib compression drift.

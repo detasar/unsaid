@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "0.2.0"
+VERSION = "0.4.0"
 HOSTS: Tuple[str, ...] = ("antigravity", "codex", "claude", "agents-md", "ollama")
 
 _START_MARKER = "<!-- UNSAID:START -->"
@@ -32,7 +32,7 @@ def _strip_frontmatter(skill_text: str) -> str:
     return skill_text.strip()
 
 
-def _render_agents_block(root: Optional[Path] = None) -> str:
+def render_agents_block(root: Optional[Path] = None) -> str:
     """Return the canonical fenced Unsaid block for ``AGENTS.md``."""
     base = root or _package_root()
     skill_body = _strip_frontmatter((base / "skills" / "unsaid" / "SKILL.md").read_text(encoding="utf-8"))
@@ -111,7 +111,7 @@ def _plugin_manifest() -> Dict[str, Any]:
     return {
         "name": "unsaid",
         "version": VERSION,
-        "description": "Independent uncertainty detection, Value-of-Information triage, and zero-freeze async clarification.",
+        "description": "Contextual observation routing, scoped action holds, and async clarification.",
         "author": {"name": "Unsaid Contributors"},
         "license": "MIT",
     }
@@ -193,7 +193,7 @@ def _universal_plugin_files(
 def _antigravity_files(root: Path, base: Path, *, python_bin: str) -> List[Tuple[Path, str]]:
     """Build file mappings for Google Antigravity plugin installation."""
     skill_text = (root / "skills" / "unsaid" / "SKILL.md").read_text(encoding="utf-8")
-    rules_text = _render_agents_block(root)
+    rules_text = render_agents_block(root)
     hook_path = root / "hooks" / "antigravity_hook.py"
     hook_cmd = f"{shlex.quote(python_bin)} -B {shlex.quote(str(hook_path))}"
     env_map = {"PYTHONPATH": str(root)}
@@ -274,7 +274,7 @@ def install_host(
     if host == "agents-md":
         agents_file = _assert_safe_subpaths(dest, ("AGENTS.md",))
         existing = agents_file.read_text(encoding="utf-8") if agents_file.exists() else None
-        merged = _merge_agents_md(existing, _render_agents_block(root))
+        merged = _merge_agents_md(existing, render_agents_block(root))
         _write_text_safe(agents_file, merged, dry_run=dry_run)
         written = [str(agents_file)]
     else:

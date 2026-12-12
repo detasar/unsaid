@@ -473,7 +473,7 @@ class TestHooksAndMCP(unittest.TestCase):
                 serve(ledger=ledger, stdin=in_buf, stdout=out_buf)
                 responses = [json.loads(line) for line in out_buf.getvalue().splitlines() if line.strip()]
                 self.assertEqual(len(responses), 6)
-                self.assertEqual(len(responses[1]["result"]["tools"]), 4)
+                self.assertEqual(len(responses[1]["result"]["tools"]), 5)
                 self.assertFalse(responses[2]["result"]["structuredContent"]["prompt_clear"])
                 self.assertEqual(responses[3]["result"]["structuredContent"]["independent_work"], "proceed")
                 self.assertEqual(len(responses[4]["result"]["structuredContent"]["pending"]), 1)
@@ -631,7 +631,8 @@ class TestHooksAndMCP(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, Ledger(Path(tmp) / "ledger.sqlite3") as ledger:
             ledger.save_settings(Settings(tier1_mode="off"))
             tools = handle_request(ledger, {"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
-            schema = tools["result"]["tools"][0]["inputSchema"]["properties"]["host_gaps"]
+            selected = next(tool for tool in tools["result"]["tools"] if tool["name"] == "unsaid_analyze")
+            schema = selected["inputSchema"]["properties"]["host_gaps"]
             self.assertEqual(schema["maxItems"], 3)
             self.assertFalse(schema["items"]["additionalProperties"])
             self.assertEqual(set(schema["items"]["required"]), set(gap))

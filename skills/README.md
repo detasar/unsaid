@@ -1,12 +1,12 @@
 # `skills/` — Portable Agent Skill
 
-- **Version:** `0.2.0`
-- **Timestamp:** `2026-12-12`
+- **Version:** `0.4.0`
+- **Timestamp:** `2026-12-13`
 - **Branch:** `unsaid`
-- **Rollback:** `git checkout v0.2.0-exp-archive` or `git checkout main`
+- **Rollback** · Use the previous published Unsaid 0.2.0 package with its matching instructions.
 
 ## Contents Index
 
 | File | Purpose |
 | :--- | :--- |
-| `unsaid/SKILL.md` | Frozen portable instructions. Host support and manual setup are described in the [release guide](../README.md#connect-your-host). |
+| `unsaid/SKILL.md` | Concise contextual routing policy, also usable without tools. Host support and manual setup are described in the [release guide](../README.md#connect-your-host). |

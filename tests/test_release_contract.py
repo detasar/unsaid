@@ -41,7 +41,7 @@ class ReleaseContract(unittest.TestCase):
             base = Path(temporary).resolve()
             first, second = base / 'first', base / 'second'
             self.assertEqual(build_all(root, first), build_all(root, second))
-            self.assertEqual(__version__, '0.2.0')
+            self.assertEqual(__version__, '0.4.0')
             self.assertEqual((INSTALL_VERSION, MCP_VERSION), (__version__, __version__))
             plugin = base / 'unpacked'
             with zipfile.ZipFile(first / 'unsaid-plugin.zip') as archive:
@@ -312,7 +312,7 @@ assert not Path('missing').exists()
                 target = source / name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(root / name, target)
-            default = source / "dist/v0.2.0"
+            default = source / "dist/v0.4.0"
             default.mkdir(parents=True)
             (default / "README.md").write_bytes(b"release index")
             history = source / "dist/v0.1.0.zip"

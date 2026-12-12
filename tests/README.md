@@ -1,9 +1,9 @@
 # `tests/` — Offline Unit & Integration Tests
 
-- **Version:** `0.2.0`
-- **Timestamp:** `2026-12-12`
+- **Version:** `0.4.0`
+- **Timestamp:** `2026-12-13`
 - **Branch:** `unsaid`
-- **Rollback:** `git checkout v0.2.0-exp-archive` or `git checkout main`
+- **Rollback** · Use the previous published Unsaid 0.2.0 package with its matching instructions.
 
 Run the entire offline test suite from repository root:
 
@@ -26,10 +26,12 @@ python3 -m unittest discover -s tests -v
 | `test_phase_preferences.py` | Saved phase profiles, explicit stage selection and CLI/MCP preference parity. |
 | `test_review_invariants.py` | Scoped delivery, untrusted data framing and required holds across sensitivity settings. |
 
+| `test_route.py` | Strict contextual routing, saved stage policy, upstream source checks, scoped pending holds, no writes/model calls, actual MCP and installed ZIP. |
+
 ## Handoff regression matrix
 
 The detector tests cover recognized action categories on both sides of coordinated scope boundaries, single sends with multiple recipients, literal/path opacity, deduplication and modifier locality. MCP tests exercise advertised schema and real `tools/call` handling, all-or-nothing optional validation, collisions, local gate priority, stage profiles and mocked notification replay. Ledger tests compare the complete normalized choice/action contract and reject stale replay after delivery. Both hook formats exercise job aliases, exact decisions with unknown tools/stale revisions, independent work, malformed tags and reply isolation; existing 4+1+0 delivery checks remain.
 
-These tests use isolated temporary ledgers and offline or mocked backends. The connector runs the full acceptance matrix on the candidate; targeted debugging checks do not establish independent review or host activation.
+These tests use isolated temporary ledgers and offline or mocked backends. Run offline acceptance separately from independent review and real host activation.
 
 Correction regressions also compare complete coordinated dispatch identities in either order (including drafts and multiple recipients), reject explicit invalid poll jobs through real MCP responses with two isolated jobs, and preserve host dependency order under saved stage profiles while retaining local gates, high-impact obligations and human ownership.

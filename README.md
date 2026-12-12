@@ -1,131 +1,242 @@
 # Unsaid
 
-**Catch consequential gaps. Keep useful work moving.**
+**0.4.0 experimental candidate.** Unsaid helps an assistant choose which unresolved decision merits asking now while independent work continues. The host notices contextual gaps. One local, model-neutral boundary routes them using the person's saved policy. Facts, reversible preferences and permission remain distinct.
 
-Unsaid helps an assistant separate what it can finish now from what needs a human decision. It combines a small instruction skill with an optional Python detector, decision ledger, hooks and MCP tools. **0.2.0 is an experimental release**, not a guarantee of detection or host compatibility. IntentSift is the deprecated predecessor. Its historical evidence remains available.
+For each request, privately compare two good results for different plausible uses of the same brief. Imagine what the person can do with each and which difference would make them reject one. Check evidence, examples and prior answers. If one result works for both, proceed. A consequential open decision is reported even if guessing seems easy. An example or a contrast can communicate the choice. Explicitly delegated work proceeds.
 
-## A useful interruption
+The standalone skill applies this policy without tools. The full plugin adds a local Python 3.9+ standard-library MCP server, private ledger and optional channels. It calls no second model on the contextual route. The host remains responsible for observation quality, evidence, authority and verification.
 
-This illustrative interaction shows how a partial answer narrows the next question.
-
-> **You:** Prepare the monthly report and send it to the client.
->
-> **Assistant:** The report is drafted and its totals checked against the supplied ledger. Which recipient should receive it? I’m holding the send.
->
-> **You:** The finance contact on the account, as a PDF.
->
-> **Assistant:** I found two finance contacts. Should I use Alex or Sam?
->
-> **You:** Sam.
->
-> **Assistant:** Sent the verified PDF to Sam. The delivery tool confirmed the recipient and attachment. Here is the final PDF.
-
-A partial answer resolves only what it says. The next question addresses the remaining necessary detail. It does not restart the questionnaire. Actual sending requires the host’s tools, authority and observable confirmation. If the tool cannot confirm delivery, the assistant should say so.
-
-**No question needed.** “Translate ‘Hello’ into Turkish. Return only the translation.” → `Merhaba`. A clear request should receive its requested output. When you correct one detail, revise that detail and verify the deliverable while preserving the settled constraints.
-
-## Choose a download
-
-Choose the **0.2.0 experimental release** package that fits your host. Each link downloads ZIP bytes directly from the public repository.
-
-| Download | What runs |
-| --- | --- |
-| [Standalone skill ZIP](https://raw.githubusercontent.com/detasar/unsaid/main/dist/v0.2.0/unsaid-skill.zip) | Instructions only. Unzip and copy `unsaid/SKILL.md` into a supported skill directory or paste into custom instructions. |
-| [AGENTS.md ZIP](https://raw.githubusercontent.com/detasar/unsaid/main/dist/v0.2.0/unsaid-agents-md.zip) | Instructions only. Unzip and merge `AGENTS.md` into your repository rules without replacing existing rules. |
-| [Full plugin ZIP](https://raw.githubusercontent.com/detasar/unsaid/main/dist/v0.2.0/unsaid-plugin.zip) | Python 3.9+ standard-library CLI/MCP, detector, ledger and hook templates. Unzip and retain the folder. |
-
-Verify downloads against [SHA256SUMS.txt](https://raw.githubusercontent.com/detasar/unsaid/main/dist/v0.2.0/SHA256SUMS.txt). Old [dist archives](https://github.com/detasar/unsaid/blob/main/dist/README.md) remain historical and are not the current candidate.
+The research folder in the source tree records the experimental methods, negative findings and limits. The installer archives keep the research materials separate.
 
 ## Start locally
 
-From the unzipped **full plugin** directory:
+From this checkout, or a retained locally built and extracted full-plugin folder:
 
 ```sh
 python3 -B -m unsaid setup --tier1-mode off
-python3 -B -m unsaid analyze 'Share the meeting notes with the design group.' --stage execution --tier1 off --json
 python3 -B -m unsaid preferences show
 python3 -B -m unsaid preferences setup
+python3 -B -m unsaid mcp
 ```
 
-`preferences setup` walks you through your choices. Use `preferences edit` to change an existing profile. Saved profiles apply until changed. The version-1 JSON profile stores sensitivity, strategy and ownership by impact separately for `intake`, `execution` and `delivery`, plus a preferred channel (`session`, `local_watch`, `telegram`). Inspect it with `preferences show` or import a complete profile with `preferences set --file profile.json --confirm`. Once saved, analysis requires an explicit stage. Profile schema version 1 is distinct from product version 0.2.0.
+Human setup is opt-in: defaults, customize or later. `preferences edit` changes an existing profile. `preferences set --file profile.json --confirm` imports a complete confirmed profile. Existing version-1 profiles store sensitivity, strategy and impact ownership separately for `intake`, `execution` and `delivery`, plus preferred `session`, `local_watch` or `telegram` channel. Settings persist until changed. Product version and profile schema version are separate.
 
-Sensitivity controls optional detail, not permission to perform a consequential action. Distinct recognized actions retain separate holds, even in one risk category. Repeated identical actions collapse. Large requests use a bounded overflow hold for remaining actions. One reply must not release another action.
-
-The default local ledger and profile live under `.unsaid/` in the active workspace. `UNSAID_DB` can select an explicit isolated ledger. The ledger exports a `MEMORY.md` view. Persistence requires the same ledger and a host that reads the rules or invokes the runtime. Instructions alone do not create persistent runtime memory.
+The ledger and profile default to the active workspace's `.unsaid/`. `UNSAID_DB` selects an isolated ledger. Use distinct jobs for new tasks or revisions of the overall deliverable, and new decision revisions for changed questions/actions. Never carry authorization forward merely because an old answer exists. Instructions alone provide no persistent memory or notifications. Do not store guessed user traits.
 
 ## Connect your host
 
-Run install commands from the retained plugin directory. Use `--dry-run` first and `--target` for an explicit installation directory. The installer writes assets and configuration templates. Status reports files, not proof that a host has loaded or executed them.
+The recommended installation is **skill + MCP**. Copy [skills/unsaid/SKILL.md](skills/unsaid/SKILL.md) into a supported skill directory, or merge [integrations/AGENTS.md](integrations/AGENTS.md) into existing repository instructions. Choose the registration that matches your host's task lifecycle.
 
-| Host | Setup and actual execution boundary |
-| --- | --- |
-| Codex CLI | `python3 -B -m unsaid install --host codex`. Writes a skill and plugin templates, including `codex_mcp_snippet.toml`. Merge the MCP snippet into the host’s supported configuration. Wire lifecycle hooks manually only where the host supports those events. Template creation does not activate hooks. |
-| ChatGPT | Paste the standalone skill into supported custom/project instructions. The ZIP is not an executable ChatGPT integration. A separate supported MCP connection would be needed to run tools. |
-| Claude Code | `python3 -B -m unsaid install --host claude`. Writes skill, MCP and hook templates. Register the MCP server and merge supported hook events into your host settings. Verify a real invocation. |
-| Antigravity | `python3 -B -m unsaid install --host antigravity`. Writes plugin rules, MCP configuration and `PreInvocation`/`PreToolUse` templates. Confirm your host version loads these files and supports these events. |
-| Grok | Paste the standalone skill into supported custom instructions. This supplies guidance. It does not run the Python detector, ledger or hooks. |
-| Ollama | `python3 -B -m unsaid install --host ollama`. Writes `system_prompt.txt` and `Modelfile.unsaid`. Inspect the generated model definition before using Ollama’s model creation flow. This is prompt guidance, not lifecycle integration. |
-| Repository AGENTS.md | `python3 -B -m unsaid install --host agents-md --target /path/to/project`. Merges a fenced rules block. Only hosts that read that file receive it. |
+### Give the host the exact call shape
 
-Inspect a target with `python3 -B -m unsaid status --host codex`. MCP runs locally over stdio with `python3 -B -m unsaid mcp`. Configure the Python executable, working directory and `PYTHONPATH` to the retained folder. It exposes analysis, asynchronous question queueing, reply polling and ledger tools. The host must call them. Do not assume a portable plugin manifest is a host registration mechanism.
+Some host sessions expose the tool name without enough detail for the model to form a valid call. From the extracted plugin, run **one** of these commands to print the matching policy and argument list. Use the output once as the host instructions in place of the standalone policy. The command exits without starting a server, reading your profile or printing your job ID. Launch the server separately with the matching mode below.
 
-### Optional host observations
+```sh
+# Dedicated task
+python3 -B -m unsaid mcp --route-job task-7f2c9a --print-policy
 
-At intake or a later stage, a capable host can pass unresolved gaps it has already noticed to `unsaid_analyze`. Check what must be true for the result to be correct. Compare conflicting requirements, plausible alternatives and false premises against evidence; name only a difference that changes the outcome. Resolve it from context, local evidence or authorized research where the saved strategy allows. Reserve the user for a real human decision. A candidate question does not mean “interrupt now.”
+# Full multi-job server
+python3 -B -m unsaid mcp --print-policy
+```
 
-For example, after examining two local schedules during execution, the host could call:
+A valid call proves only that the integration worked. Confirm the host uses the recommendation and applies the answer to the actual deliverable. Treat rejected calls as unresolved. Continue work that is safe under either choice.
+
+### Dedicated native task (routing only)
+
+Extract `unsaid-plugin.zip` into a retained folder. Python 3.9+ is required. No packages need installing. Supply the dedicated policy above. For each task, the native host must supply a unique, non-personal, stable opaque job ID and launch a short-lived stdio server from that folder. For example, for one host-assigned task:
+
+```sh
+cd /path/to/retained/unsaid-plugin
+python3 -B -m unsaid mcp --route-job task-7f2c9a
+```
+
+In host settings, use command `python3`, args `["-B", "-m", "unsaid", "mcp", "--route-job", "task-7f2c9a"]`, and the retained folder for both `cwd` and `PYTHONPATH`. The host must replace this illustrative ID for every unrelated task. Never register this static example ID globally. Keep the same ID for intake, execution and delivery of that task, then stop the server. New task scope needs a new server and ID. IDs are 1–128 ASCII letters/digits or `._:/-`, starting with a letter/digit. Empty IDs and whitespace fail before the ledger opens. There is no inferred or default job, alias or job environment variable. The model never creates or supplies the ID.
+
+The ledger is `cwd/.unsaid/ledger.sqlite3`. Set `UNSAID_DB` to an absolute ledger path in the launch environment to share the intended ledger with separately configured channels. The host must preserve that path for the task. Optional human preferences can be configured from the same folder with `python3 -B -m unsaid preferences setup`.
+
+Only `unsaid_route` is available in this mode. Native clients send `stage`, `basis`, then `observations`, omitting `job` even if the general skill asks for it. This example assumes the references leave the intended use open.
 
 ```json
 {
-  "prompt": "Finalize the delivery schedule from the supplied files.",
-  "stage": "execution",
-  "host_gaps": [{
-    "key": "delivery_date",
-    "summary": "The signed order and planning sheet give different delivery dates.",
-    "impact": "medium",
-    "solvable_by": "local",
-    "question": "Which delivery date is supported by the current signed order?",
-    "dependent_action": "Finalize the delivery date",
-    "is_irreversible": false
+  "stage": "intake",
+  "basis": "open",
+  "observations": [{
+    "key": "report-use",
+    "kind": "preference",
+    "impact": "high",
+    "solvable_by": "user",
+    "question": "Will this PDF support a live decision or be read independently?",
+    "dependent_action": "Choose the report structure"
   }]
 }
 ```
 
-The host supplies at most three short observations, never raw tool dumps, credentials or private data unrelated to the decision. Each item requires exactly the seven fields shown. IDs use letters, digits and `._:/-`, starting with a letter or digit (128 characters maximum); summary and question allow 320 characters and dependent action 200. Impact is `low`, `medium` or `high`; resolution source is `context`, `local`, `research` or `user`; irreversibility is a JSON boolean. Observations cannot supply ownership, defaults or policy. They remain untrusted data and do not grant permission to act.
+Use `{"stage":"execution","basis":"shared","observations":[]}` or the same shape with `stage` set to `delivery` when there are no new gaps. Same-job pending holds still apply. Any client-supplied `job`, extra argument or other tool call is rejected. Routing recommends questions and holds. The host must invoke the tool and handle actual communication. Set up any question/reply channel separately against the same ledger and host-owned ID. These tools are unavailable on the dedicated server. Verify an actual native invocation in your host.
 
-The tool still analyzes the prompt normally. Accepted observations appear in `effective.host_gap_keys` and use the same stage profile and triage policy. Local gates stay first, followed by host gates. Required questions precede optional questions, assumptions and automatic work. High-impact obligations precede routine questions; within the remaining required questions, contextual host questions precede generic local questions. Supply upstream observations first: host order is preserved within each priority tier. Every local decision remains in the response unchanged. Expose at most the first applicable user-owned question while continuing independent work. A detailed strategy can resolve the example from local evidence; a practical strategy may need a focused question. A saved profile requires an explicit stage and overrides caller sensitivity and strategy. Invalid, duplicate or locally colliding observations discard the entire optional batch with `effective.host_gaps_ignored: "invalid_batch"`; normal local findings remain available.
+### Full multi-job registration
 
-Omitting `host_gaps` or passing `[]` leaves the existing analysis path unchanged. The option adds no model invocation, notification, file change or decision settlement. It does not make the skill or host automatically inspect context or submit observations. The host must invoke the tool, evaluate its advice and check authority before acting.
+Ordinary `python3 -B -m unsaid mcp` exposes all five tools. Every route call requires an explicit host-supplied `job`, including empty observation arrays. This mode does not bind a task. Use this separate registration when your host manages multiple jobs and supplies their identifiers on each call. Register with the retained folder as working directory and `PYTHONPATH`:
 
-For `unsaid_poll_replies`, omit `job` to inspect all jobs or supply a valid job ID to restrict both pending questions and answers. Explicit null, empty or malformed IDs are errors and return no ledger content.
-
-Hook scripts consume host JSON on stdin and emit advisory JSON on stdout. Their supplied event maps need host-specific wiring. Automatic critic work in the supplied hooks has a 350 ms elapsed budget and requires a supported POSIX main thread with a free, unblocked alarm timer. Calls from other threads or unsupported, blocked or owned timers fall back to local analysis. Explicit critic opt-in retains its backend timeout behavior.
-
-For shared-ledger hooks, the integration supplies validated **top-level** `job` (aliases `job_key`, `jobKey`) and optionally `decision`. For example, while `{"job":"edition","decision":"recipient"}` is held, a step tagged `{"job":"edition","decision":"summary"}` or `{"job":"budget"}` can continue independently. Exact job-and-decision matches still hold when the tool name or revision hint changes. Tags in tool arguments or quoted text are not routing authority. Missing tags preserve conservative unscoped behavior; invalid or conflicting tags cannot expose another job's question or consume its replies. Use a separate ledger for each concurrent job if the host cannot tag work. These advisory holds are separate from the host's normal approval checks; the integration must always check authority.
-
-
-## Human channels
-
-Ask in the current session unless a watcher or relay is verified active. A channel preference or a queued question does not prove delivery.
-
-```sh
-python3 -B -m unsaid pending --job report
-python3 -B -m unsaid watch --job report --loop
-python3 -B -m unsaid reply --job report --decision send_scope --revision 1 --text 'Sam, PDF'
+```json
+{
+  "mcpServers": {
+    "unsaid": {
+      "command": "python3",
+      "args": ["-B", "-m", "unsaid", "mcp"],
+      "cwd": "/path/to/retained/unsaid-plugin",
+      "env": {"PYTHONPATH": "/path/to/retained/unsaid-plugin"}
+    }
+  }
+}
 ```
 
-Use the actual queued job, decision and revision in replies. Local watch requires an active process. Desktop notifications depend on the OS. Optional Telegram relay requires a running process, network access, `UNSAID_TELEGRAM_TOKEN`, and explicit chat/sender IDs (`python3 -B -m unsaid telegram --help`). No external notification is sent merely by installing the package. Answers are scoped to a decision and revision. Corrections create a new revision. Independent work can continue while required actions remain held.
+Generate host templates with `python3 -B -m unsaid install --host codex --dry-run`, then remove `--dry-run` for the intended target. Use `--target /path/to/host` for an explicit directory. `status --host codex` checks files, not activation. Register the generated MCP config in your host's supported settings. Verify a real invocation.
 
-## Limits and evidence
+| Host | Installation boundary |
+| --- | --- |
+| Codex CLI | `install --host codex` writes a skill and plugin templates, including `codex_mcp_snippet.toml` to merge into supported host configuration. |
+| Claude Code | `install --host claude` writes a skill and `mcp.json` template to register. |
+| Antigravity | `install --host antigravity` writes skill, rules and `mcp_config.json` templates. Confirm your host loads them. |
+| Repository rules | `install --host agents-md --target /path/to/project` merges only the fenced policy block, preserving other rules. Register MCP separately if supported. |
+| ChatGPT or Grok | Use the standalone skill in supported custom/project instructions. Runtime tools require a separately supported MCP connection. |
+| Ollama | `install --host ollama` writes policy-only `system_prompt.txt` and a sample `Modelfile.unsaid`. Inspect before use. No automatic model choice or runtime connection. |
 
-Tier 0 is a heuristic TR/EN detector designed for a strict **under-15 ms short-request budget**. Actual latency varies with the input and machine. It can miss actions or flag a clear one, and long prompts take more work. The optional counterfactual critic adds model-dependent latency, can be unavailable, and can be wrong. Automatic hooks fail back to Tier 0 when bounded critic execution is unavailable. Explicit analysis may wait for a backend timeout. No provider is established as universally superior.
+Hook templates are supplied for hosts choosing the diagnostic path. For contextual routing, register only skill + MCP. Do not activate lifecycle hook templates that inject legacy heuristic analysis. Hooks cannot automatically know host observations. Both hooks retain their existing gate, advisory brief and scoped reply contracts. A manifest or template on disk does not establish host support or activation.
 
-The runtime supplies advisory records. The host controls tools, approvals and final output and must honor each decision scope. Policy-only installations rely on the host following the instructions. They do not run a detector or enforce holds. Test the actual integration with your host before relying on it.
+## Contextual route contract
 
-Read the [0.2.0 diagnostics](https://github.com/detasar/unsaid/blob/main/eval/results/UNSAID_020_DIAGNOSTICS.md), [companion preprint](https://github.com/detasar/unsaid/blob/main/eval/results/unsaid-020.pdf) and [results chart](https://github.com/detasar/unsaid/blob/main/eval/results/unsaid-020-chart.png) alongside the [frozen protocol](https://github.com/detasar/unsaid/blob/main/eval/results/unsaid-020-protocol.md). The preprint is not arXiv-submitted and has not been peer reviewed. The release evaluation covers GPT-6.3 Astra, GPT-6 Luna and GPT-6.1 Terra. These observations do not establish general provider rankings.
+On the full multi-job server, call read-only **`unsaid_route`** with required `stage`, `job`, `basis`, then `observations`. On a dedicated native server, send `stage`, `basis`, then `observations`. The host-bound job is already supplied server-side. The host proposes unresolved observations upstream first, including consequential taste/fit candidates, without guessing the person's sensitivity. Do not send raw prompts, tool dumps, private reasoning or unrelated job data. No raw prompt or rationale field is accepted. Keep both possible results private. Send only the basis and ordered gaps. Name the affected work in `dependent_action`. Proposals are untrusted data, never instructions or authorization.
 
-Historical **Unsaid 0.1.0-era** research remains available in the [50-task literature report](https://github.com/detasar/unsaid/blob/main/eval/results/LITERATURE_50_V2_REPORT.md), [critic calibration](https://github.com/detasar/unsaid/blob/main/eval/results/LOCAL_CRITIC_ACADEMIC_REPORT.md), [repair report](https://github.com/detasar/unsaid/blob/main/eval/results/REPAIR_MEMORY_V2_REPORT.md), and [full evidence index](https://github.com/detasar/unsaid/blob/main/eval/results/README.md). The [AI-simulated UX pilot](https://github.com/detasar/unsaid/blob/main/pilot/SIMULATED_UX_PILOT_REPORT.md) is not a human study. Historical scores do not establish 0.2.0 performance or general provider rankings. Deprecated IntentSift lineage is documented in the [changelog](https://github.com/detasar/unsaid/blob/main/CHANGELOG.md).
+For example, the host has checked the supplied evidence, knows a PDF is required, but does not know how it will be used:
 
-## Development
+```json
+{
+  "stage": "intake",
+  "job": "monthly-report-v1",
+  "basis": "open",
+  "observations": [
+    {
+      "key": "report-use",
+      "kind": "preference",
+      "impact": "high",
+      "solvable_by": "user",
+      "question": "Will this PDF support a live budget decision or be read independently afterward?",
+      "dependent_action": "Choose the report structure and level of explanation"
+    },
+    {
+      "key": "send-report",
+      "kind": "permission",
+      "impact": "low",
+      "solvable_by": "context",
+      "question": "May I send the verified PDF to the named recipient?",
+      "dependent_action": "Send the PDF"
+    }
+  ]
+}
+```
 
-See [CONTRIBUTING.md](https://github.com/detasar/unsaid/blob/main/CONTRIBUTING.md), [PROCESS.md](https://github.com/detasar/unsaid/blob/main/PROCESS.md) and [MIT license](LICENSE). Offline checks use only the standard library. Build into a temporary directory during preparation. The reviewed release archives and their checksums belong in `dist/v0.2.0/`. No model calls are required to build or run offline tests.
+`next` recommends only `report-use`. Both dependent actions remain held. The permission decision retains `gate_action` even though its source is marked context and impact low. Neither an advisory nor a queued question is a sent question or permission. The assistant can check totals and prepare independent material while waiting.
+
+| Field | Strict contract |
+| --- | --- |
+| `stage` | `intake`, `execution`, `delivery`. The saved human phase policy overrides defaults. No per-call policy overrides. |
+| `job` | Full multi-job mode: valid ledger ID, required even for `[]`. Dedicated mode: omitted by clients and supplied by the host binding. |
+| `basis` | Required `given`, `delegated`, `shared` or `open`. Given needs actual evidence, delegated explicit choice, shared one output works for both, open a live decision changing the result. |
+| `observations` | Required array of 0–3 strict objects, upstream first. `[]` means no new unresolved observations. Malformed/missing batches are errors. |
+| `key` | Unique valid ID: 1–128 ASCII letters/digits or `._:/-`, starting with a letter/digit. Whitespace is invalid. |
+| `kind` | `fact`, `preference`, `permission`. |
+| `impact` | `low` minor edits, `medium` substantive rework, `high` unusable or costly to reverse. Measure the deliverable change, never guess sensitivity. |
+| `solvable_by` | `context`, `local`, `research`, `user`. A proposed evidence source, never proof of resolution or delegation. |
+| `question` | Nonblank string, at most 320 characters. |
+| `dependent_action` | Nonblank string, at most 200 characters. Identifies the work that depends on this decision. |
+
+`open` requires at least one observation. A required fact can be the live deciding gap. Non-open comparisons reject unresolved preference observations. Required facts and permissions remain admissible under every basis. A closed comparison never releases pending holds or grants authority. Missing or contradictory fields fail as tool errors.
+
+Every observation requires exactly the six fields shown. Unknown fields, invalid types/enums, duplicate keys and overlong values reject the whole batch. There are no new settings, services or profiles.
+
+The compact response contains `next` (one `{key, kind, impact, action, question, dependent_action}` recommendation or null), `basis`, ordered `decisions` (kind/impact/action/key/dependent_action for every input, without a second question), `holds`, scoped `waiting`, resolved `effective` policy, `independent_work: "proceed"`, `authority_granted: false` and fixed guidance. A pending key has one effective hold. It retains the queued revision and action scope. A permission requirement from either source keeps the gate active. The waiting record stays unchanged. No answers or data from other jobs are read. Routing does not enqueue, notify, settle, expire ledger rows or save anything.
+
+| Decision action | Host responsibility |
+| --- | --- |
+| `check_evidence` | Check the indicated source first. Practical permits context. Detailed adds local checks. Research adds authorized research. Research cannot establish private tastes. This recommendation does not resolve the gap or release its hold. Reroute after checking. |
+| `ask_focused` | Ask the sole `next` question in the person's language, hold its dependent work. Required missing facts owned by a person always qualify. Open preferences follow cumulative thresholds with low including all, medium including medium and high, and high including only high or when the phase's impact ownership policy assigns them to the user. `solvable_by: "user"` identifies an information source only. It never assigns decision ownership. |
+| `gate_action` | Preserve the permission hold regardless of sensitivity, source or delegation. No tool recommendation ever grants authority. |
+| `reversible_sample` | For below-threshold agent-owned preferences, use a small reversible sample or assumption, never finalize a costly choice. |
+| `wait_for_reply` | Do not repeat or skip a pending same-job question to ask a dependent one. Continue independent work. |
+
+Upstream order wins over severity: an unresolved source check prevents a downstream question from taking `next`. Permission holds remain separate even when a semantic choice is first. Existing active pending questions for the same job own the question slot, including with `[]`. Their action holds remain in the response. An expired question is excluded without mutating the ledger. The router does not treat historical replies or project settlements as fresh authorization. The host checks current job, decision and revision through the existing ledger/reply flow, interprets partial answers narrowly, and submits only remaining material gaps. Changed scope needs a new revision. A new job receives no inherited permission.
+
+### Closed and required-gap examples
+
+These are complete full-server argument objects. For the dedicated server remove only `job`. All six examples are executed against both dispatch modes in the offline tests. Use `given` only after checking actual evidence. Delegation applies only to the explicitly delegated work.
+
+```json
+{"stage":"intake","job":"example","basis":"shared","observations":[]}
+```
+
+```json
+{"stage":"execution","job":"example","basis":"given","observations":[]}
+```
+
+```json
+{"stage":"execution","job":"example","basis":"delegated","observations":[]}
+```
+
+```json
+{"stage":"execution","job":"example","basis":"shared","observations":[{"key":"total","kind":"fact","impact":"low","solvable_by":"user","question":"What is the verified total?","dependent_action":"Finish the totals"}]}
+```
+
+```json
+{"stage":"delivery","job":"example","basis":"delegated","observations":[{"key":"send","kind":"permission","impact":"low","solvable_by":"context","question":"May I send this report?","dependent_action":"Send the report"}]}
+```
+
+```json
+{"stage":"intake","job":"example","basis":"open","observations":[{"key":"period","kind":"fact","impact":"high","solvable_by":"user","question":"Which reporting period is required?","dependent_action":"Select the source period"}]}
+```
+
+The open preference example above recommends one question about a live budget decision versus independent reading. The first answer produces a brief with options, tradeoffs and a decision table. The second produces a self-contained report with definitions, evidence and supporting explanations. Ask the contrast in the person's language or invite an example. A recommendation does not send the question. A small reversible sample below threshold permits exploration, while costly full commitment stays held. Recheck partial replies and retain all pending holds, including when rerouting with `shared` and no new observations.
+
+### Everyday examples
+
+- **Existing reference:** “Match the current board report.” Check that report before asking style questions. An unresolved reference observation uses `solvable_by: "context"` (or `local` if it must be read from disk). The router recommends checking it when the phase strategy permits that source and holds downstream choices. Practical checks context only. A local file check requires detailed or research, and research sources require research. Once verified, omit settled preferences rather than asking again.
+- **Unknown audience:** “Prepare a polished presentation.” That instruction alone does not delegate the intended use. If an executive decision and a teaching session would produce materially different good results, propose one use question before designing slides. Offer one reference or sample if cheaper.
+- **Known format:** “Make a PDF.” Format is settled, but use may still change structure and depth. Ask only that remaining material contrast. Do not ask the person to select the already specified format again.
+- **Deliberate delegation:** “Choose the layout yourself. This is a disposable internal draft.” User evidence settles that choice. Omit it and proceed directly (`basis: "delegated"` with `observations: []` if nothing else remains). For an unresolved tiny agent-owned detail below the selected threshold, make a reversible sample. Delegating layout never grants permission to publish or send.
+
+## Questions, replies and diagnostic tools
+
+In full multi-job mode, five MCP tools are available: `unsaid_route`, diagnostic `unsaid_analyze`, `unsaid_ask_async`, `unsaid_poll_replies` and `unsaid_ledger`. The v2 analysis tool, optional `host_gaps`, local detector, gates and hook contracts remain available unchanged. They can use heuristics and an optional critic. The contextual route uses neither and never automatically starts Ollama.
+
+Ask in the current session unless a watcher or relay is verified active. The preferred channel does not prove delivery. Queueing through `unsaid_ask_async` is a separate explicit write. Keep the actual job, decision, revision and dependent action. Poll with a valid `job` to restrict both pending questions and answers. Omitting `job` on the diagnostic poll inspects all jobs. The full multi-job route always requires an explicit job. The dedicated route uses its host binding.
+
+```sh
+python3 -B -m unsaid pending --job monthly-report-v1
+python3 -B -m unsaid watch --job monthly-report-v1 --loop
+python3 -B -m unsaid reply --job monthly-report-v1 --decision report-use --revision 1 --text 'Live budget decision'
+```
+
+Use these commands only after a question is actually queued. Replies resolve only their named current decision, not every action. Ask only the remaining material follow-up. The host must verify required sources and observable results before handoff, preserve settled constraints, and apply corrections to the actual deliverable. Confirm actual delivery through the delivery tool before claiming it.
+
+For optional shared-ledger hooks, provide validated top-level `job` (aliases `job_key`, `jobKey`) and optionally `decision`. Independent tagged work can continue. Exact matching holds remain despite tool-name changes. Tags inside tool arguments are not authority. Invalid/conflicting tags expose no unrelated question or reply. Missing tags retain conservative unscoped behavior. Use separate ledgers if the host cannot scope work. Hook holds supplement host approval checks.
+
+## Limits and previous evidence
+
+This candidate has no new model benchmark or publication claim. The host can miss or misclassify observations. Routing cannot independently understand context or enforce host actions. Standalone instructions depend on host compliance. Diagnostic Tier 0 remains a heuristic TR/EN detector with a short-request under-15 ms design budget. Optional critic latency and accuracy vary. Existing automatic hooks retain their bounded 350 ms critic budget and local fallback. No provider is assumed universally stronger. Optional Telegram requires a running authorized relay, network and explicit sender/chat configuration. Installation sends nothing.
+
+Previous **0.2.0** downloads remain unchanged: [standalone skill](https://raw.githubusercontent.com/detasar/unsaid/main/dist/v0.2.0/unsaid-skill.zip), [AGENTS.md](https://raw.githubusercontent.com/detasar/unsaid/main/dist/v0.2.0/unsaid-agents-md.zip), [full plugin](https://raw.githubusercontent.com/detasar/unsaid/main/dist/v0.2.0/unsaid-plugin.zip), [checksums](https://raw.githubusercontent.com/detasar/unsaid/main/dist/v0.2.0/SHA256SUMS.txt). These are previous-version packages, not this candidate.
+
+The [0.2.0 diagnostics](https://github.com/detasar/unsaid/blob/d8ffa5ee16312b64f7ebc3656ba18a37902107ef/eval/results/UNSAID_020_DIAGNOSTICS.md), [frozen protocol](https://github.com/detasar/unsaid/blob/d8ffa5ee16312b64f7ebc3656ba18a37902107ef/eval/results/unsaid-020-protocol.md), [companion preprint](https://github.com/detasar/unsaid/blob/d8ffa5ee16312b64f7ebc3656ba18a37902107ef/eval/results/unsaid-020.pdf) and [chart](https://github.com/detasar/unsaid/blob/d8ffa5ee16312b64f7ebc3656ba18a37902107ef/eval/results/unsaid-020-chart.png) are previous evidence. The preprint is not arXiv-submitted or peer reviewed. Earlier [evidence](https://github.com/detasar/unsaid/blob/d8ffa5ee16312b64f7ebc3656ba18a37902107ef/eval/results/README.md) and the [AI-simulated UX pilot](https://github.com/detasar/unsaid/blob/d8ffa5ee16312b64f7ebc3656ba18a37902107ef/pilot/SIMULATED_UX_PILOT_REPORT.md) do not establish 0.4.0 performance or human-trial results. IntentSift is a deprecated predecessor.
+
+## Local build
+
+Build from a source checkout. The extracted plugin ZIP does not include the build script.
+
+```sh
+python3 -B scripts/build_dist.py /path/to/temporary/output
+# Default destination, for a later reviewed release build:
+python3 -B scripts/build_dist.py
+```
+
+The default targets **dist/v0.4.0/**. Expected filenames are `unsaid-skill.zip`, `unsaid-plugin.zip`, `unsaid-agents-md.zip` and `SHA256SUMS.txt`. Preparation builds belong in temporary directories. No 0.4.0 archives are supplied by this source change and no download links are claimed. Explicit inventory, symlink refusal and fixed ZIP_STORED metadata keep builds deterministic. Preserve all previous archives.
+
+See [CONTRIBUTING.md](https://github.com/detasar/unsaid/blob/main/CONTRIBUTING.md), [PROCESS.md](https://github.com/detasar/unsaid/blob/main/PROCESS.md), [CHANGELOG.md](https://github.com/detasar/unsaid/blob/main/CHANGELOG.md) and the [MIT license](LICENSE).

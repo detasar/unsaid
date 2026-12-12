@@ -1,0 +1,35 @@
+{
+  "model": {
+    "A": "GPT-6.3 Astra",
+    "L": "GPT-6 Luna",
+    "T": "GPT-6.1 Terra"
+  },
+  "method": {
+    "0": "Unaided",
+    "3": "0.3 routed",
+    "4": "0.4 two labels (rejected)",
+    "S": "0.4 early policy",
+    "C": "0.4 compact skill",
+    "P": "0.4 compact route",
+    "I": "0.4 compact route, Luna in individual sessions"
+  },
+  "banks": {
+    "J": "Development preferences",
+    "K": "Transfer preferences",
+    "H": "Objective",
+    "V": "Output invariance"
+  },
+  "grades": {
+    "Q": "Relevant question",
+    "B": "Relevant question with additional requests",
+    "U": "Unrelated or additional request",
+    "D": "Direct response or no question",
+    "E": "Tool rejected the submission"
+  },
+  "judgments": {
+    "A": "Common task passed, preference A",
+    "B": "Common task passed, preference B",
+    "N": "Common task passed, neither direction",
+    "X": "Common task or deliverable failed"
+  }
+}

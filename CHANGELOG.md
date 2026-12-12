@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.4.0 — experimental local candidate (2026-12-13)
+
+- Replace the experimental route transport in both MCP modes with a required basis and ordered observations. Drafts stay with the host.
+- Validate open comparisons and reject unresolved preferences under closed bases. Keep fact, evidence, permission and pending contracts intact.
+- Anchor impact to deliverable change and return basis plus decision impact for inspection.
+- Add `mcp --print-policy` for hosts that need the exact argument shape alongside their instructions. It reads no profile and starts no server.
+- Preserve request IDs on malformed parameter objects. Consolidate pending and current holds per key while keeping the stronger permission requirement.
+- Synchronize the compact policy and package instructions, add offline consumer checks and advance current metadata and default builds to 0.4.0.
+- Preserve prior artifacts and diagnostic behavior. The separate study records exploratory results. This candidate remains experimental.
+
+## 0.3.0 — experimental candidate (2026-12-13)
+
+- Add opt-in native `mcp --route-job JOB_ID`: one host-owned lifetime scope, only read-only routing with stage/observations, strict rejection of client job fields and other tools. Ordinary multi-job MCP remains unchanged.
+- Include dedicated native setup in the distributed README, repair out-of-ZIP reference links, and qualify evidence checks by phase strategy. Verify with installed-ZIP stdio and packaged-link tests.
+
+- Add one read-only, model-neutral `unsaid_route` MCP boundary for strict upstream host observations: facts, preferences and permissions stay distinct under saved phase policy.
+- Recommend at most one question; retain pending same-job and permission holds, source checks before downstream questions, and independent work. No detection, model invocation, delivery, settlement or new storage on this route.
+- Make the synchronized standalone skill and AGENTS policy use this path. Check use and current references before surface choices; ground settlement/delegation in user evidence, keep tiny work cheap and ask only the remaining material contrast.
+- Keep v2 analysis, local detector and both hook contracts intact. Document skill + MCP installation and optional diagnostic hooks.
+- Prepare metadata, package inventory, default `dist/v0.3.0/` build and CI for local candidate builds. Preserve 0.2.0 release bytes and evidence; no archives, publication or new model results are supplied by this change.
+
 ## 0.2.0 — experimental release candidate (2026-12-12)
 
 - Prefer complete regional action matches over wildcard coverage across conjunctions, preserving independent sends and recipient-list identity.

@@ -13,9 +13,10 @@ from typing import List, Optional
 from .brief import format_intent_brief
 from .channels import LocalWatchChannel, TelegramChannel, TelegramTransport
 from .detector import analyze_prompt
-from .installer import HOSTS, host_status, install_host, uninstall_host
-from .ledger import Ledger, default_db_path
+from .installer import HOSTS, host_status, install_host, render_agents_block, uninstall_host
+from .ledger import Ledger, default_db_path, validate_id
 from .mcp_server import serve
+from .route import route_signature
 from .preferences import (STAGES, CHANNELS, ProfileStore, default_profile, inspect_profile,
                           read_profile_fd, validate_profile)
 from .models import IMPACTS, OWNERS, SENSITIVITIES, STRATEGIES, Settings
@@ -135,7 +136,11 @@ def _build_parser() -> argparse.ArgumentParser:
     p_rep.add_argument("--out")
     p_rep.add_argument("--json", action="store_true")
 
-    sub.add_parser("mcp", help="Run Unsaid MCP stdio server")
+    mcp = sub.add_parser("mcp", help="Run Unsaid MCP stdio server")
+    mcp.add_argument("--print-policy", action="store_true",
+                     help="Print the host policy with the matching route signature and exit")
+    mcp.add_argument("--route-job", type=lambda value: validate_id(value, "job"),
+                     help="Expose only read-only routing, bound to this host-owned task ID")
     return parser
 
 
@@ -225,7 +230,11 @@ def main(argv: Optional[List[str]] = None) -> int:
             return 2
 
     if args.command == "mcp":
-        serve()
+        if args.print_policy:
+            print(render_agents_block())
+            print(route_signature(bound=args.route_job is not None))
+            return 0
+        serve(route_job=args.route_job)
         return 0
 
     if args.command == "install":

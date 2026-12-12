@@ -11,7 +11,7 @@ from typing import Dict, Iterable, List, Optional, Tuple
 
 FIXED_ZIP_TIME: Tuple[int, int, int, int, int, int] = (2026, 12, 10, 0, 0, 0)
 
-_SKILL_STANDALONE_README = """# Unsaid Standalone Skill (v0.2.0 experimental release)
+_SKILL_STANDALONE_README = """# Unsaid Standalone Skill (v0.4.0 experimental release)
 
 Copy `unsaid/SKILL.md` into a host-supported skill directory, or paste its
 contents into custom instructions. This archive contains instructions only.
@@ -24,7 +24,7 @@ PACKAGE_FILES = (
     "unsaid/__init__.py", "unsaid/__main__.py", "unsaid/brief.py",
     "unsaid/channels.py", "unsaid/cli.py", "unsaid/detector.py",
     "unsaid/installer.py", "unsaid/ledger.py", "unsaid/mcp_server.py",
-    "unsaid/models.py", "unsaid/pilot.py", "unsaid/preferences.py", "unsaid/voi.py",
+    "unsaid/route.py", "unsaid/models.py", "unsaid/pilot.py", "unsaid/preferences.py", "unsaid/voi.py",
     "unsaid/README.md", "hooks/antigravity_hook.py", "hooks/universal_hook.py",
     "hooks/README.md", "plugins/README.md", "plugins/antigravity/plugin.json",
     "plugins/antigravity/hooks.json", "plugins/antigravity/mcp_config.json",
@@ -146,9 +146,9 @@ def build_all(root: Path, out_dir: Path) -> Dict[str, str]:
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    """CLI entrypoint for building reproducible release archives in ``dist/v0.2.0/``."""
+    """CLI entrypoint for building reproducible release archives in ``dist/v0.4.0/``."""
     repo_root = Path(__file__).resolve().parent.parent
-    out_dir = Path(argv[0]) if argv else (repo_root / "dist" / "v0.2.0")
+    out_dir = Path(argv[0]) if argv else (repo_root / "dist" / "v0.4.0")
     checksums = build_all(repo_root, out_dir)
     for name in sorted(checksums):
         print(f"{checksums[name]}  {name}")
