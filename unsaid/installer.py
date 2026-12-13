@@ -6,11 +6,12 @@ import json
 import os
 import re
 import shlex
+import stat
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 HOSTS: Tuple[str, ...] = ("antigravity", "codex", "claude", "agents-md", "ollama")
 
 _START_MARKER = "<!-- UNSAID:START -->"
@@ -393,6 +394,29 @@ def uninstall_host(
     }
 
 
+def _installed_version(path: Path) -> Optional[str]:
+    """Read a small regular plugin manifest without trusting arbitrary metadata."""
+    try:
+        if not path.is_file():
+            return None
+        fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
+        with os.fdopen(fd, "rb") as manifest:
+            if not stat.S_ISREG(os.fstat(fd).st_mode):
+                return None
+            raw = manifest.read(16385)
+        if len(raw) > 16384:
+            return None
+        data = json.loads(raw.decode("utf-8"))
+    except (OSError, ValueError, RecursionError):
+        return None
+    if not isinstance(data, dict) or data.get("name") != "unsaid":
+        return None
+    version = data.get("version")
+    if isinstance(version, str) and re.fullmatch(r"[0-9]{1,8}\.[0-9]{1,8}\.[0-9]{1,8}", version):
+        return version
+    return None
+
+
 def host_status(host: str, target: Optional[Path] = None) -> Dict[str, Any]:
     """Inspect installation state for ``host`` at ``target``."""
     if host not in HOSTS:
@@ -441,7 +465,9 @@ def host_status(host: str, target: Optional[Path] = None) -> Dict[str, Any]:
     resolved = [_assert_safe_subpaths(dest, rel) for rel in candidates]
     present = [str(p) for p in resolved if p.exists()]
     installed = len(present) == len(resolved)
+    manifest = next((p for p in resolved if p.name == "plugin.json"), None)
     return {
+        "installed_version": _installed_version(manifest) if manifest is not None else None,
         "host": host,
         "installed": installed,
         "target": str(dest),

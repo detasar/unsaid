@@ -10,8 +10,9 @@ from .preferences import STAGES, resolve_policy
 
 BASIS_SCHEMA = {
     "type": "string", "enum": ["given", "delegated", "shared", "open"],
-    "description": "Given means evidence settles the choice, delegated means explicit delegation, "
-                   "shared means one result fits both uses, open means an unresolved decision changes the result.",
+    "description": "Given requires evidence selecting this outcome. Delegated requires explicit discretion. "
+                   "Shared means one result works unchanged. Open includes plausible differences even below "
+                   "the user's question threshold. A default alone is not evidence.",
 }
 
 OBSERVATION_PROPERTIES = {
@@ -19,7 +20,7 @@ OBSERVATION_PROPERTIES = {
             "pattern": r"^[a-zA-Z0-9][a-zA-Z0-9._:/-]{0,127}$"},
     "kind": {"type": "string", "enum": ["fact", "preference", "permission"]},
     "impact": {"type": "string", "enum": list(IMPACTS),
-               "description": "Change to the deliverable. Low minor edits, medium substantive rework, high unusable or costly to reverse."},
+               "description": "Change to the deliverable. Low minor edits, medium substantive rework or changed meaning, high unusable or costly to reverse."},
     "solvable_by": {"type": "string", "enum": list(SOLVABLE_SOURCES)},
     "question": {"type": "string", "minLength": 1, "maxLength": 320, "pattern": r"\S"},
     "dependent_action": {"type": "string", "minLength": 1, "maxLength": 200, "pattern": r"\S"},

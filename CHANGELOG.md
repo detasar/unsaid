@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 — experimental candidate (2026-12-13)
+
+- Distinguish a conventional default from evidence that settles the owner's choice. Check what would change if the same request served another plausible use. Report the impact before applying the saved question threshold.
+- Keep the compact observation schema. Preserve required facts, explicit permission, pending holds, phase settings and the single-question policy.
+- Add opt-in `mcp --route-session` for read-only routing without a reusable job identifier. Use `--route-job` for durable named work.
+- Distinguish the installed plugin manifest version from the inspecting runtime in host status.
+- Preserve the complete 0.4.0 record and add the separate follow-up experiment under research/v0.5.0.
+
 ## 0.4.0 — experimental local candidate (2026-12-13)
 
 - Replace the experimental route transport in both MCP modes with a required basis and ordered observations. Drafts stay with the host.

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "unsaid",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Contextual observation routing, scoped action holds, and async clarification.",
   "author": {
     "name": "Unsaid Contributors"

@@ -7,6 +7,7 @@ import json
 import os
 import sys
 import time
+import uuid
 from pathlib import Path
 from typing import List, Optional
 
@@ -139,7 +140,10 @@ def _build_parser() -> argparse.ArgumentParser:
     mcp = sub.add_parser("mcp", help="Run Unsaid MCP stdio server")
     mcp.add_argument("--print-policy", action="store_true",
                      help="Print the host policy with the matching route signature and exit")
-    mcp.add_argument("--route-job", type=lambda value: validate_id(value, "job"),
+    scope = mcp.add_mutually_exclusive_group()
+    scope.add_argument("--route-session", action="store_true",
+                       help="Use a fresh private routing scope per stdio process, without a shared job ID")
+    scope.add_argument("--route-job", type=lambda value: validate_id(value, "job"),
                      help="Expose only read-only routing, bound to this host-owned task ID")
     return parser
 
@@ -232,9 +236,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.command == "mcp":
         if args.print_policy:
             print(render_agents_block())
-            print(route_signature(bound=args.route_job is not None))
+            print(route_signature(bound=args.route_session or args.route_job is not None))
             return 0
-        serve(route_job=args.route_job)
+        # A session scope is intentionally disconnected from any durable job.
+        serve(route_job=uuid.uuid4().hex if args.route_session else args.route_job)
         return 0
 
     if args.command == "install":

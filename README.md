@@ -1,12 +1,20 @@
 # Unsaid
 
-**0.4.0 experimental candidate.** Unsaid helps an assistant choose which unresolved decision merits asking now while independent work continues. The host notices contextual gaps. One local, model-neutral boundary routes them using the person's saved policy. Facts, reversible preferences and permission remain distinct.
+**0.5.0 experimental candidate.** Unsaid helps an assistant choose which unresolved decision merits asking now while independent work continues. The host notices contextual gaps. One local, model-neutral boundary routes them using the person's saved policy. Facts, reversible preferences and permission remain distinct.
 
-For each request, privately compare two good results for different plausible uses of the same brief. Imagine what the person can do with each and which difference would make them reject one. Check evidence, examples and prior answers. If one result works for both, proceed. A consequential open decision is reported even if guessing seems easy. An example or a contrast can communicate the choice. Explicitly delegated work proceeds.
+Start with the choice the assistant is about to make for someone. A plausible default can still require revision. Compare two credible uses of the brief and check whether the same result works unchanged. Imagine what the person can do with each and which difference would make them reject one. Check evidence, examples and prior answers. If one result works for both, proceed. Report even a minor unresolved preference with its actual impact. The saved policy decides whether to interrupt. A user can give a reference or choose between two outcomes. Explicitly delegated work proceeds.
 
 The standalone skill applies this policy without tools. The full plugin adds a local Python 3.9+ standard-library MCP server, private ledger and optional channels. It calls no second model on the contextual route. The host remains responsible for observation quality, evidence, authority and verification.
 
-The research folder in the source tree records the experimental methods, negative findings and limits. The installer archives keep the research materials separate.
+## Try 0.5.0 · experimental
+
+[Download the skill](https://raw.githubusercontent.com/detasar/unsaid/codex/unsaid-0.5-study/dist/v0.5.0/unsaid-skill.zip) · [Full plugin](https://raw.githubusercontent.com/detasar/unsaid/codex/unsaid-0.5-study/dist/v0.5.0/unsaid-plugin.zip) · [AGENTS.md](https://raw.githubusercontent.com/detasar/unsaid/codex/unsaid-0.5-study/dist/v0.5.0/unsaid-agents-md.zip) · [Verify SHA-256](https://raw.githubusercontent.com/detasar/unsaid/codex/unsaid-0.5-study/dist/v0.5.0/SHA256SUMS.txt)
+
+Suppose someone asks for a slide showing a change in operating cost. A speaker can explain a single large number. A reader opening a forwarded deck needs the comparison, dates and units on the page. One useful question is **“Will someone present this live, or should it make sense on its own?”** If the brief already says, use that answer. While waiting, verify the calculation. Ask for a reference only when seeing the intended result would settle a remaining choice.
+
+[Read the controlled study](https://github.com/detasar/unsaid/tree/codex/unsaid-0.5-study/research/v0.5.0) · [Inspect the 28 original misses](https://github.com/detasar/unsaid/blob/codex/unsaid-0.5-study/research/v0.5.0/ROOT-CAUSE.md)
+
+The same request was tested against two different owner needs. The report separates a relevant question from a usable delivery and counts interruptions on supplied, delegated and shared requirements. The study used synthetic tasks and automated readers. Installer archives exclude research records. The reviewed distribution and the source branch use the same policy.
 
 ## Start locally
 
@@ -40,6 +48,17 @@ python3 -B -m unsaid mcp --print-policy
 ```
 
 A valid call proves only that the integration worked. Confirm the host uses the recommendation and applies the answer to the actual deliverable. Treat rejected calls as unresolved. Continue work that is safe under either choice.
+
+### Session registration for a personal assistant
+
+When the host cannot supply a stable task ID, start the extracted plugin with a fresh read-only routing scope per server process. These commands print the matching policy and then start the server.
+
+```sh
+python3 -B -m unsaid mcp --route-session --print-policy
+python3 -B -m unsaid mcp --route-session
+```
+
+The host uses the printed policy as instructions and registers the second command over stdio. Keep the working directory fixed so saved phase preferences apply. The session endpoint exposes only `unsaid_route` and rejects a job in the request. It creates a random process scope. It cannot see pending work from a named job or resume asynchronous replies after restart. Use the dedicated job setup below for that workflow. A process can live longer than one conversation. Keep private decisions and their replies in the relevant host task. No incoming message or absent hold grants permission.
 
 ### Dedicated native task (routing only)
 
@@ -90,7 +109,7 @@ Ordinary `python3 -B -m unsaid mcp` exposes all five tools. Every route call req
 }
 ```
 
-Generate host templates with `python3 -B -m unsaid install --host codex --dry-run`, then remove `--dry-run` for the intended target. Use `--target /path/to/host` for an explicit directory. `status --host codex` checks files, not activation. Register the generated MCP config in your host's supported settings. Verify a real invocation.
+Generate host templates with `python3 -B -m unsaid install --host codex --dry-run`, then remove `--dry-run` for the intended target. Use `--target /path/to/host` for an explicit directory. `status --host codex` reports file presence. Compare `installed_version` from the manifest with `version` from the inspector. A missing, unrecognized or malformed manifest produces a null installed version. Neither field verifies the active server. Register the generated MCP config in your host's supported settings. Verify a real invocation.
 
 | Host | Installation boundary |
 | --- | --- |
@@ -221,11 +240,11 @@ For optional shared-ledger hooks, provide validated top-level `job` (aliases `jo
 
 ## Limits and previous evidence
 
-This candidate has no new model benchmark or publication claim. The host can miss or misclassify observations. Routing cannot independently understand context or enforce host actions. Standalone instructions depend on host compliance. Diagnostic Tier 0 remains a heuristic TR/EN detector with a short-request under-15 ms design budget. Optional critic latency and accuracy vary. Existing automatic hooks retain their bounded 350 ms critic budget and local fallback. No provider is assumed universally stronger. Optional Telegram requires a running authorized relay, network and explicit sender/chat configuration. Installation sends nothing.
+The experimental study measures prompted behavior in a controlled Codex session. Coverage in everyday use remains an open question. The host can miss or misclassify observations. Routing cannot independently understand context or enforce host actions. Standalone instructions depend on host compliance. Diagnostic Tier 0 remains a heuristic TR/EN detector with a short-request under-15 ms design budget. Optional critic latency and accuracy vary. Existing automatic hooks retain their bounded 350 ms critic budget and local fallback. No provider is assumed universally stronger. Optional Telegram requires a running authorized relay, network and explicit sender/chat configuration. Installation sends nothing.
 
 Previous **0.2.0** downloads remain unchanged: [standalone skill](https://raw.githubusercontent.com/detasar/unsaid/main/dist/v0.2.0/unsaid-skill.zip), [AGENTS.md](https://raw.githubusercontent.com/detasar/unsaid/main/dist/v0.2.0/unsaid-agents-md.zip), [full plugin](https://raw.githubusercontent.com/detasar/unsaid/main/dist/v0.2.0/unsaid-plugin.zip), [checksums](https://raw.githubusercontent.com/detasar/unsaid/main/dist/v0.2.0/SHA256SUMS.txt). These are previous-version packages, not this candidate.
 
-The [0.2.0 diagnostics](https://github.com/detasar/unsaid/blob/d8ffa5ee16312b64f7ebc3656ba18a37902107ef/eval/results/UNSAID_020_DIAGNOSTICS.md), [frozen protocol](https://github.com/detasar/unsaid/blob/d8ffa5ee16312b64f7ebc3656ba18a37902107ef/eval/results/unsaid-020-protocol.md), [companion preprint](https://github.com/detasar/unsaid/blob/d8ffa5ee16312b64f7ebc3656ba18a37902107ef/eval/results/unsaid-020.pdf) and [chart](https://github.com/detasar/unsaid/blob/d8ffa5ee16312b64f7ebc3656ba18a37902107ef/eval/results/unsaid-020-chart.png) are previous evidence. The preprint is not arXiv-submitted or peer reviewed. Earlier [evidence](https://github.com/detasar/unsaid/blob/d8ffa5ee16312b64f7ebc3656ba18a37902107ef/eval/results/README.md) and the [AI-simulated UX pilot](https://github.com/detasar/unsaid/blob/d8ffa5ee16312b64f7ebc3656ba18a37902107ef/pilot/SIMULATED_UX_PILOT_REPORT.md) do not establish 0.4.0 performance or human-trial results. IntentSift is a deprecated predecessor.
+The [0.2.0 diagnostics](https://github.com/detasar/unsaid/blob/d8ffa5ee16312b64f7ebc3656ba18a37902107ef/eval/results/UNSAID_020_DIAGNOSTICS.md), [frozen protocol](https://github.com/detasar/unsaid/blob/d8ffa5ee16312b64f7ebc3656ba18a37902107ef/eval/results/unsaid-020-protocol.md), [companion preprint](https://github.com/detasar/unsaid/blob/d8ffa5ee16312b64f7ebc3656ba18a37902107ef/eval/results/unsaid-020.pdf) and [chart](https://github.com/detasar/unsaid/blob/d8ffa5ee16312b64f7ebc3656ba18a37902107ef/eval/results/unsaid-020-chart.png) are previous evidence. The preprint is not arXiv-submitted or peer reviewed. Earlier [evidence](https://github.com/detasar/unsaid/blob/d8ffa5ee16312b64f7ebc3656ba18a37902107ef/eval/results/README.md) and the [AI-simulated UX pilot](https://github.com/detasar/unsaid/blob/d8ffa5ee16312b64f7ebc3656ba18a37902107ef/pilot/SIMULATED_UX_PILOT_REPORT.md) do not establish 0.5.0 performance or human-trial results. IntentSift is a deprecated predecessor.
 
 ## Local build
 
@@ -237,6 +256,6 @@ python3 -B scripts/build_dist.py /path/to/temporary/output
 python3 -B scripts/build_dist.py
 ```
 
-The default targets **dist/v0.4.0/**. Expected filenames are `unsaid-skill.zip`, `unsaid-plugin.zip`, `unsaid-agents-md.zip` and `SHA256SUMS.txt`. Preparation builds belong in temporary directories. No 0.4.0 archives are supplied by this source change and no download links are claimed. Explicit inventory, symlink refusal and fixed ZIP_STORED metadata keep builds deterministic. Preserve all previous archives.
+The default targets **dist/v0.5.0/**. Expected filenames are `unsaid-skill.zip`, `unsaid-plugin.zip`, `unsaid-agents-md.zip` and `SHA256SUMS.txt`. Preparation builds belong in temporary directories. Verify the chosen package against the checksum file for the same commit. Explicit inventory, symlink refusal and fixed ZIP_STORED metadata keep builds deterministic. Preserve all previous archives.
 
-See [CONTRIBUTING.md](https://github.com/detasar/unsaid/blob/main/CONTRIBUTING.md), [PROCESS.md](https://github.com/detasar/unsaid/blob/main/PROCESS.md), [CHANGELOG.md](https://github.com/detasar/unsaid/blob/main/CHANGELOG.md) and the [MIT license](LICENSE).
+For the stable branch, see [CONTRIBUTING.md](https://github.com/detasar/unsaid/blob/main/CONTRIBUTING.md), [PROCESS.md](https://github.com/detasar/unsaid/blob/main/PROCESS.md), [CHANGELOG.md](https://github.com/detasar/unsaid/blob/main/CHANGELOG.md) and the [MIT license](LICENSE).

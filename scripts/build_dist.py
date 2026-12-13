@@ -11,7 +11,7 @@ from typing import Dict, Iterable, List, Optional, Tuple
 
 FIXED_ZIP_TIME: Tuple[int, int, int, int, int, int] = (2026, 12, 10, 0, 0, 0)
 
-_SKILL_STANDALONE_README = """# Unsaid Standalone Skill (v0.4.0 experimental release)
+_SKILL_STANDALONE_README = """# Unsaid Standalone Skill (v0.5.0 experimental release)
 
 Copy `unsaid/SKILL.md` into a host-supported skill directory, or paste its
 contents into custom instructions. This archive contains instructions only.
@@ -146,9 +146,9 @@ def build_all(root: Path, out_dir: Path) -> Dict[str, str]:
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    """CLI entrypoint for building reproducible release archives in ``dist/v0.4.0/``."""
+    """CLI entrypoint for building reproducible release archives in ``dist/v0.5.0/``."""
     repo_root = Path(__file__).resolve().parent.parent
-    out_dir = Path(argv[0]) if argv else (repo_root / "dist" / "v0.4.0")
+    out_dir = Path(argv[0]) if argv else (repo_root / "dist" / "v0.5.0")
     checksums = build_all(repo_root, out_dir)
     for name in sorted(checksums):
         print(f"{checksums[name]}  {name}")

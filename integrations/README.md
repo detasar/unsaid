@@ -1,6 +1,6 @@
 # `integrations/` — Cross-Host Templates & Setup Guides
 
-- **Version:** `0.4.0`
+- **Version:** `0.5.0`
 - **Timestamp:** `2026-12-13`
 - **Branch:** `unsaid`
 - **Rollback** · Use the previous published Unsaid 0.2.0 package with its matching instructions.

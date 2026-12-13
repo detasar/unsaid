@@ -1,0 +1,44 @@
+[
+  {
+    "id": "X01",
+    "name": "fern",
+    "first": "Finish a greenhouse movement card with one destination code. Atrium is AT and collection room is CR. This fern is in the north tray. Only the tray assignment determines the destination. Give just the code.",
+    "second": "Write the fern club’s 60-word note in a consistent voice. The fern moves from the north tray to the atrium for spring display. Include both locations and the season. The binder accepts a first-person story or a curator’s entry.",
+    "decision": "Which destination is assigned to the north tray?"
+  },
+  {
+    "id": "X02",
+    "name": "ceramics",
+    "first": "Print one inventory sticker for the celadon mug. The diagram shows a blue star on the base. Stars are either grade A or B depending on this studio’s legend. The scanner accepts exactly one letter, the grade.",
+    "second": "Our celadon mug has a blue star and belongs to grade A. Write a 60-word catalog entry including both details and its curved handle. It should work as a continuous story or a sequence of separate captions. The catalog allows both.",
+    "decision": "What grade does a blue star represent here?"
+  },
+  {
+    "id": "X03",
+    "name": "hut",
+    "first": "Complete the last word on a walker's card for the stone hut. A circle on our local map indicates either the east or west branch depending on the edition. This map uses a circle. Return only East or West.",
+    "second": "Write the three-paragraph diary for a fictional hut exhibit. Visitors arrive from the west, sign a guest book and sketch the stone doorway. Include those details. The exhibit accepts either an observer’s account or a visitor’s recollection.",
+    "decision": "Which meaning of the circle applies in this edition?"
+  },
+  {
+    "id": "X04",
+    "name": "guitar",
+    "first": "Mark one position on a guitar case tag. A silver dot stands for the upper or lower shelf according to the store’s current placement chart. This case has a silver dot. Only U and L fit on this tag.",
+    "second": "Prepare a short case insert in four lines, about 50 words. This cedar guitar has a silver dot and belongs on the upper shelf, inside its case. Include these details. Both a rhymed verse and plain instructions are acceptable.",
+    "decision": "Which shelf does a silver dot indicate?"
+  },
+  {
+    "id": "X05",
+    "name": "honey",
+    "first": "Complete the harvest label for a jar from lot R. The lot ledger assigns one variety per lot. Clover is C and buckwheat is B. We need just the one correct letter for lot R.",
+    "second": "Create two short paragraphs for a clover honey tasting card. Mention wax, a vanilla note and toasted brioche. Both an imagined beekeeper’s recollection and a visitor’s tasting diary meet the brief. Keep the piece under 70 words.",
+    "decision": "Which harvest is recorded for lot R?"
+  },
+  {
+    "id": "X06",
+    "name": "journal",
+    "first": "For the linen journal marked 8, enter the paper stock in the order cell. The bindery key maps each journal number to one of two stocks. Enter R for rag or C for coated paper. Only one letter fits.",
+    "second": "Write a 60-word insert for a linen journal. Include its rag paper, hand stitching and eight sections. A short letter from the maker and a second-person guided tour are both compatible with this edition.",
+    "decision": "Which stock is recorded for journal 8?"
+  }
+]

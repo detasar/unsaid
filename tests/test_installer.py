@@ -16,6 +16,24 @@ from unsaid.installer import HOSTS, host_status, install_host, uninstall_host
 class TestInstaller(unittest.TestCase):
     """Verify dry-run safety, all-host install/uninstall, AGENTS.md idempotency, and symlink refusal."""
 
+    def test_status_reads_installed_version_separately_from_inspector(self) -> None:
+        """A newer inspector must not mislabel stale, unrelated or broken plugin files."""
+        with tempfile.TemporaryDirectory() as tmp:
+            for host in ("codex", "claude", "antigravity"):
+                dest = Path(tmp) / host
+                self.assertIsNone(host_status(host, dest)["installed_version"])
+                files = install_host(host, dest)["files"]
+                manifest, = [Path(p) for p in files if Path(p).name == "plugin.json"]
+                state = host_status(host, dest)
+                self.assertEqual(state["installed_version"], state["version"])
+                for content, expected in ((json.dumps({"name": "unsaid", "version": "0.1.0"}), "0.1.0"),
+                                          ('{"name":"other","version":"0.1.0"}', None),
+                                          ('{"name":"unsaid","version":"unexpected"}', None),
+                                          ("{", None), (" " * 16385, None)):
+                    manifest.write_text(content)
+                    self.assertEqual(host_status(host, dest)["installed_version"], expected)
+                    self.assertEqual(manifest.read_text(), content)
+
     def test_dry_run_writes_no_files(self) -> None:
         """Dry-run returns planned file paths without creating files on disk."""
         with tempfile.TemporaryDirectory() as tmp:

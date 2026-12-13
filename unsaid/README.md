@@ -1,6 +1,6 @@
 # `unsaid/` — Core Engine
 
-- **Version:** `0.4.0`
+- **Version:** `0.5.0`
 - **Timestamp:** `2026-12-13`
 - **Branch:** `unsaid` (clean-slate architecture)
 - **Rollback** · Use the previous published Unsaid 0.2.0 package with its matching instructions.
@@ -9,7 +9,7 @@
 
 | File | Purpose |
 | :--- | :--- |
-| `__init__.py` | Package version (`0.4.0`) and public API exports. |
+| `__init__.py` | Package version (`0.5.0`) and public API exports. |
 | `__main__.py` | Module entry point (`python3 -m unsaid ...`). |
 | `preferences.py` | Version-1 saved phase profiles and validated human onboarding choices. |
 | `models.py` | Frozen dataclasses and strict schema validation for settings, uncertainties, VoI decisions, repair signals, and analysis results. |

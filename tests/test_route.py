@@ -588,6 +588,53 @@ install_host('codex', Path(sys.argv[1]))
             self.assertEqual(run.stdout, '')
             self.assertFalse(absent.parent.exists())
 
+    def test_session_scope_is_fresh_and_does_not_accept_a_named_job(self) -> None:
+        """Isolate a personal routing process and keep explicit scopes mutually exclusive."""
+        from unsaid.cli import main
+        with patch("unsaid.cli.serve") as start:
+            for _ in range(2):
+                self.assertEqual(main(["mcp", "--route-session"]), 0)
+            scopes = [c.kwargs["route_job"] for c in start.call_args_list]
+            self.assertNotEqual(scopes[0], scopes[1])
+            self.assertTrue(all(scopes))
+            with patch("sys.stderr", StringIO()), self.assertRaises(SystemExit) as raised:
+                main(["mcp", "--route-session", "--route-job", "existing"])
+            self.assertEqual(raised.exception.code, 2)
+            self.assertEqual(start.call_count, 2)
+
+    def test_session_install_respects_profile_without_importing_named_holds(self) -> None:
+        """Exercise the extracted personal endpoint with an unrelated job and a saved threshold."""
+        base = self.path.parent
+        build_all(ROOT, base / "session-dist")
+        package = base / "session package"
+        with zipfile.ZipFile(base / "session-dist/unsaid-plugin.zip") as archive:
+            archive.extractall(package)
+        self.ledger.enqueue_question("named", "source", 1, "Private?", dependent_action="Named hold")
+        profile = default_profile()
+        profile["stages"]["execution"]["sensitivity"] = "high"
+        with ProfileStore(self.path) as store:
+            store.save(profile, None)
+        command = [sys.executable, "-B", "-m", "unsaid", "mcp", "--route-session"]
+        opts = dict(cwd=str(package), env=dict(os.environ, PYTHONPATH=str(package),
+                    UNSAID_DB=str(self.path)), text=True, capture_output=True, check=True)
+        policy = subprocess.run(command + ["--print-policy"], **opts).stdout
+        self.assertIn("Omit job.", policy)
+        self.assertNotIn("Named hold", policy)
+        items = [observation()]
+        args = dict(stage="execution", basis="open", observations=items)
+        requests = [dict(jsonrpc="2.0", id=1, method="tools/list")]
+        for fields in (args, dict(args, job="named"), dict(args, stage="intake")):
+            requests.append(dict(jsonrpc="2.0", id=len(requests) + 1, method="tools/call",
+                                 params=dict(name="unsaid_route", arguments=fields)))
+        run = subprocess.run(command, input="".join(json.dumps(r) + "\n" for r in requests), **opts)
+        listed, sampled, injected, asked = [json.loads(line)["result"] for line in run.stdout.splitlines()]
+        self.assertEqual([t["name"] for t in listed["tools"]], ["unsaid_route"])
+        self.assertIsNone(sampled["structuredContent"]["next"])
+        self.assertEqual(sampled["structuredContent"]["decisions"][0]["action"], "reversible_sample")
+        self.assertTrue(injected["isError"])
+        self.assertEqual(asked["structuredContent"]["next"]["question"], items[0]["question"])
+        self.assertNotIn("Named hold", run.stdout)
+
     def test_packaged_host_policy_is_scoped_and_stateless(self) -> None:
         """A host can see the full route grammar without opening state or embedding job IDs."""
         base = self.path.parent

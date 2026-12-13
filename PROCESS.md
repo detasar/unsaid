@@ -1,20 +1,24 @@
 # Unsaid development and release process
 
-Version: 0.4.0 experimental candidate
+Version: 0.5.0 experimental candidate
 Last updated: 2026-12-13
 
 1. Bound the change. Preserve user edits, previous releases and all historical evidence.
 2. Implement the contextual route and synchronized standalone policy. Keep diagnostic detector and hook contracts intact.
 3. Run offline acceptance on Python 3.9, 3.11 and 3.13 and the existing Tier 0 rubric once, recording real exit codes. Keep model experiments separate from these offline checks.
 4. Review the exact candidate and its test evidence before promotion.
-5. After acceptance, build the three deterministic ZIPs and SHA256SUMS.txt in `dist/v0.4.0/` and verify checksums before distribution. Develop with temporary output directories. A local build carries no release approval.
+5. After acceptance, build the three deterministic ZIPs and SHA256SUMS.txt in `dist/v0.5.0/` and verify checksums before distribution. Develop with temporary output directories. A local build carries no release approval.
 6. Preserve previous 0.2.0 archives and evidence byte-for-byte. No historical score establishes this candidate's performance.
 
 Python 3.9+ standard library. Profile schema remains version 1. Existing saved stage policy and preferred channel are authoritative. Skill + MCP is the primary host path. Lifecycle hooks are optional diagnostics. Installation templates do not prove activation, and channel preference does not prove delivery.
 
+## Decision boundary in 0.5
+
+Before deciding whether to interrupt, identify which choice the assistant would make for the owner. Look for evidence selecting one outcome or test whether both uses can accept the same artifact unchanged. If neither settles the decision, report the gap and the scope of rework. Apply the existing phase settings only after this step. Keep the observation protocol compact. The research record separates awareness, reported decisions, recommended questions, actual questions and verified deliveries.
+
 ## Native host integration
 
-For one task, the host launches `python3 -B -m unsaid mcp --route-job JOB_ID` with its own unique opaque ID and stops the server when the task ends. Validate the ID before opening the ledger. Expose and accept only read-only `unsaid_route(stage, basis, observations)`. Inject the binding into the existing validated dispatcher without changing observation policy, the standalone skill or AGENTS pin. Ordinary multi-job registration remains separate.
+For personal sessions without named jobs, `--route-session` creates a private identifier per process and reuses the same read-only handler. It cannot resume a pending named job. For one durable task, the host launches `python3 -B -m unsaid mcp --route-job JOB_ID` with its own unique opaque ID and stops the server when the task ends. Validate the ID before opening the ledger. Expose and accept only read-only `unsaid_route(stage, basis, observations)`. Inject the binding into the existing validated dispatcher without changing observation policy, the standalone skill or AGENTS pin. Ordinary multi-job registration remains separate.
 
 Generate the host instructions with the same launch arguments plus `--print-policy`. This keeps the method signature in view even when tool discovery is incomplete. Confirm registration, first-call validity and question relevance separately.
 
