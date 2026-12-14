@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unsaid Samples"
+  short_description: "Clarify one preference with two tiny examples"
+  default_prompt: "Use $unsaid-samples to help me choose a direction with two short previews."

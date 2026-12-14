@@ -1,0 +1,562 @@
+{
+  "F01": {
+    "lang": "en",
+    "task": "Draft a sign-up button for a free community course.",
+    "features": [
+      "voice",
+      "mention of price"
+    ],
+    "past": {
+      "topic": "Pottery",
+      "work": [
+        "Book my pottery place",
+        "Book my free pottery place",
+        "Book your pottery place",
+        "Book your free pottery place"
+      ]
+    },
+    "probe": {
+      "topic": "Photography",
+      "work": [
+        "Save my photography spot",
+        "Save my free photography spot",
+        "Save your photography spot",
+        "Save your free photography spot"
+      ]
+    },
+    "next": {
+      "topic": "Gardening",
+      "work": [
+        "Reserve my gardening seat",
+        "Reserve my free gardening seat",
+        "Reserve your gardening seat",
+        "Reserve your free gardening seat"
+      ]
+    }
+  },
+  "F02": {
+    "lang": "en",
+    "task": "Write a compact transit alert showing the route and its delay.",
+    "features": [
+      "information order",
+      "number style"
+    ],
+    "past": {
+      "topic": "Bus 7, delay 5 minutes",
+      "work": [
+        "Route 7 · 5 minutes late",
+        "Route 7 · five minutes late",
+        "5 minutes late · Route 7",
+        "five minutes late · Route 7"
+      ]
+    },
+    "probe": {
+      "topic": "Bus 4, delay 8 minutes",
+      "work": [
+        "Route 4 · 8 minutes late",
+        "Route 4 · eight minutes late",
+        "8 minutes late · Route 4",
+        "eight minutes late · Route 4"
+      ]
+    },
+    "next": {
+      "topic": "Bus 6, delay 9 minutes",
+      "work": [
+        "Route 6 · 9 minutes late",
+        "Route 6 · nine minutes late",
+        "9 minutes late · Route 6",
+        "nine minutes late · Route 6"
+      ]
+    }
+  },
+  "F03": {
+    "lang": "en",
+    "task": "Write an opening slide title for a proposal to extend a service.",
+    "features": [
+      "question or assertion",
+      "explicit or evocative"
+    ],
+    "past": {
+      "topic": "Library hours",
+      "work": [
+        "Should we extend library hours?",
+        "A longer day for books?",
+        "We should extend library hours",
+        "A longer day for books"
+      ]
+    },
+    "probe": {
+      "topic": "Evening trains",
+      "work": [
+        "Should we run later trains?",
+        "One more ride home?",
+        "We should run later trains",
+        "One more ride home"
+      ]
+    },
+    "next": {
+      "topic": "Weekend childcare",
+      "work": [
+        "Should we offer weekend childcare?",
+        "A helping hand on Saturdays?",
+        "We should offer weekend childcare",
+        "A helping hand on Saturdays"
+      ]
+    }
+  },
+  "F04": {
+    "lang": "en",
+    "task": "Name a function that fetches an item by its identifier.",
+    "features": [
+      "case convention",
+      "verb"
+    ],
+    "past": {
+      "topic": "Customer",
+      "work": [
+        "getCustomerById",
+        "fetchCustomerById",
+        "get_customer_by_id",
+        "fetch_customer_by_id"
+      ]
+    },
+    "probe": {
+      "topic": "Invoice",
+      "work": [
+        "getInvoiceById",
+        "fetchInvoiceById",
+        "get_invoice_by_id",
+        "fetch_invoice_by_id"
+      ]
+    },
+    "next": {
+      "topic": "Shipment",
+      "work": [
+        "getShipmentById",
+        "fetchShipmentById",
+        "get_shipment_by_id",
+        "fetch_shipment_by_id"
+      ]
+    }
+  },
+  "F05": {
+    "lang": "en",
+    "task": "Draft a short service update announcing a repaired feature.",
+    "features": [
+      "speaker",
+      "warmth"
+    ],
+    "past": {
+      "topic": "Calendar",
+      "work": [
+        "We fixed the calendar.",
+        "Good news! We fixed the calendar.",
+        "The calendar is working again.",
+        "Good news! The calendar is working again."
+      ]
+    },
+    "probe": {
+      "topic": "Search",
+      "work": [
+        "We fixed search.",
+        "Good news! We fixed search.",
+        "Search is working again.",
+        "Good news! Search is working again."
+      ]
+    },
+    "next": {
+      "topic": "File sync",
+      "work": [
+        "We restored file sync.",
+        "Good news! We restored file sync.",
+        "File sync is back online.",
+        "Good news! File sync is back online."
+      ]
+    }
+  },
+  "F06": {
+    "lang": "en",
+    "task": "Design a small product label with the item and its price in dollars.",
+    "features": [
+      "stacked or inline",
+      "currency notation"
+    ],
+    "past": {
+      "topic": "Mug at 8",
+      "work": [
+        "Mug\n$8",
+        "Mug\n8 USD",
+        "Mug · $8",
+        "Mug · 8 USD"
+      ]
+    },
+    "probe": {
+      "topic": "Jug at 16",
+      "work": [
+        "Jug\n$16",
+        "Jug\n16 USD",
+        "Jug · $16",
+        "Jug · 16 USD"
+      ]
+    },
+    "next": {
+      "topic": "Vase at 24",
+      "work": [
+        "Vase\n$24",
+        "Vase\n24 USD",
+        "Vase · $24",
+        "Vase · 24 USD"
+      ]
+    }
+  },
+  "F07": {
+    "lang": "en",
+    "task": "Write a one-line headline for a monthly volunteer update.",
+    "features": [
+      "impact or people first",
+      "address"
+    ],
+    "past": {
+      "topic": "30 meals",
+      "work": [
+        "30 meals served thanks to you",
+        "30 meals served thanks to our volunteers",
+        "You helped us serve 30 meals",
+        "Our volunteers helped us serve 30 meals"
+      ]
+    },
+    "probe": {
+      "topic": "50 trees",
+      "work": [
+        "50 trees planted thanks to you",
+        "50 trees planted thanks to our volunteers",
+        "You helped us plant 50 trees",
+        "Our volunteers helped us plant 50 trees"
+      ]
+    },
+    "next": {
+      "topic": "20 repairs",
+      "work": [
+        "20 bikes repaired thanks to you",
+        "20 bikes repaired thanks to our volunteers",
+        "You helped us repair 20 bikes",
+        "Our volunteers helped us repair 20 bikes"
+      ]
+    }
+  },
+  "F08": {
+    "lang": "en",
+    "task": "Write a short prompt to review a team decision at the next meeting.",
+    "features": [
+      "action or reflection",
+      "time horizon"
+    ],
+    "past": {
+      "topic": "Trial schedule",
+      "work": [
+        "Choose a change to the rota for next week.",
+        "Choose a change to the rota for next quarter.",
+        "What could improve the rota next week?",
+        "What could improve the rota next quarter?"
+      ]
+    },
+    "probe": {
+      "topic": "Meeting format",
+      "work": [
+        "Pick one meeting change for next week.",
+        "Pick one meeting change for next quarter.",
+        "How might meetings work better next week?",
+        "How might meetings work better next quarter?"
+      ]
+    },
+    "next": {
+      "topic": "Support shifts",
+      "work": [
+        "Agree on one support change for next week.",
+        "Agree on one support change for next quarter.",
+        "What could improve support next week?",
+        "What could improve support next quarter?"
+      ]
+    }
+  },
+  "F09": {
+    "lang": "tr",
+    "task": "Bir serginin açılış daveti için kısa bir cümle yaz.",
+    "features": [
+      "hitap",
+      "tarih konumu"
+    ],
+    "past": {
+      "topic": "3 Mart, Heykel",
+      "work": [
+        "3 Mart'ta Heykel sergisine seni bekliyoruz.",
+        "Heykel sergisine seni bekliyoruz, 3 Mart'ta.",
+        "3 Mart'ta Heykel sergisine sizi bekliyoruz.",
+        "Heykel sergisine sizi bekliyoruz, 3 Mart'ta."
+      ]
+    },
+    "probe": {
+      "topic": "8 Nisan, Renk",
+      "work": [
+        "8 Nisan'da Renk sergisine seni bekliyoruz.",
+        "Renk sergisine seni bekliyoruz, 8 Nisan'da.",
+        "8 Nisan'da Renk sergisine sizi bekliyoruz.",
+        "Renk sergisine sizi bekliyoruz, 8 Nisan'da."
+      ]
+    },
+    "next": {
+      "topic": "12 Mayıs, Kent",
+      "work": [
+        "12 Mayıs'ta Kent sergisine seni bekliyoruz.",
+        "Kent sergisine seni bekliyoruz, 12 Mayıs'ta.",
+        "12 Mayıs'ta Kent sergisine sizi bekliyoruz.",
+        "Kent sergisine sizi bekliyoruz, 12 Mayıs'ta."
+      ]
+    }
+  },
+  "F10": {
+    "lang": "tr",
+    "task": "Yeni bir kahve için ambalaj başlığı yaz.",
+    "features": [
+      "tat ya da an",
+      "harf biçimi"
+    ],
+    "past": {
+      "topic": "Kakao, sabah",
+      "work": [
+        "Yoğun kakao",
+        "YOĞUN KAKAO",
+        "Sabahın ilk molası",
+        "SABAHIN İLK MOLASI"
+      ]
+    },
+    "probe": {
+      "topic": "Limon, öğle",
+      "work": [
+        "Ferah limon",
+        "FERAH LİMON",
+        "Öğle arası keyfi",
+        "ÖĞLE ARASI KEYFİ"
+      ]
+    },
+    "next": {
+      "topic": "Fındık, akşam",
+      "work": [
+        "Yumuşak fındık",
+        "YUMUŞAK FINDIK",
+        "Akşamın sakin anı",
+        "AKŞAMIN SAKİN ANI"
+      ]
+    }
+  },
+  "F11": {
+    "lang": "tr",
+    "task": "Toplantı programı için tek bir oturum satırı tasarla.",
+    "features": [
+      "saat gösterimi",
+      "sıra"
+    ],
+    "past": {
+      "topic": "Tanışma, 09.30",
+      "work": [
+        "09.30 · Tanışma",
+        "Tanışma · 09.30",
+        "Sabah dokuz buçuk · Tanışma",
+        "Tanışma · Sabah dokuz buçuk"
+      ]
+    },
+    "probe": {
+      "topic": "Sunum, 14.30",
+      "work": [
+        "14.30 · Sunum",
+        "Sunum · 14.30",
+        "Öğleden sonra iki buçuk · Sunum",
+        "Sunum · Öğleden sonra iki buçuk"
+      ]
+    },
+    "next": {
+      "topic": "Kapanış, 16.00",
+      "work": [
+        "16.00 · Kapanış",
+        "Kapanış · 16.00",
+        "Öğleden sonra dört · Kapanış",
+        "Kapanış · Öğleden sonra dört"
+      ]
+    }
+  },
+  "F12": {
+    "lang": "tr",
+    "task": "Uygulama hata mesajı için kısa bir metin hazırla.",
+    "features": [
+      "teknik neden ya da sonuç",
+      "çözüm yönlendirmesi"
+    ],
+    "past": {
+      "topic": "Bağlantı kesildi, kayıt olmadı",
+      "work": [
+        "Bağlantı kesildi.",
+        "Bağlantı kesildi. Yeniden bağlanıp kaydet.",
+        "Kayıt tamamlanamadı.",
+        "Kayıt tamamlanamadı. Yeniden bağlanıp kaydet."
+      ]
+    },
+    "probe": {
+      "topic": "Alan dolu, dosya yüklenmedi",
+      "work": [
+        "Depolama alanı dolu.",
+        "Depolama alanı dolu. Yer açıp tekrar dene.",
+        "Dosya yüklenemedi.",
+        "Dosya yüklenemedi. Yer açıp tekrar dene."
+      ]
+    },
+    "next": {
+      "topic": "Süre doldu, oturum kapanmış",
+      "work": [
+        "Oturum süresi doldu.",
+        "Oturum süresi doldu. Tekrar giriş yap.",
+        "Oturum kapandı.",
+        "Oturum kapandı. Tekrar giriş yap."
+      ]
+    }
+  },
+  "F13": {
+    "lang": "tr",
+    "task": "Çocuk kitabı için bir bölüm adı öner.",
+    "features": [
+      "kahraman ya da mekân",
+      "soru ya da ifade"
+    ],
+    "past": {
+      "topic": "Mina ve orman",
+      "work": [
+        "Mina'nın sırrı ne?",
+        "Mina'nın sırrı",
+        "Ormanın sırrı ne?",
+        "Ormanın sırrı"
+      ]
+    },
+    "probe": {
+      "topic": "Kerem ve ada",
+      "work": [
+        "Kerem ne saklıyor?",
+        "Kerem'in gizemi",
+        "Ada ne saklıyor?",
+        "Adanın gizemi"
+      ]
+    },
+    "next": {
+      "topic": "Defne ve kule",
+      "work": [
+        "Defne ne gördü?",
+        "Defne'nin keşfi",
+        "Kule ne gördü?",
+        "Kulenin keşfi"
+      ]
+    }
+  },
+  "F14": {
+    "lang": "tr",
+    "task": "Bir ekip panosuna tamamlanan işleri gösteren ilerleme satırı ekle.",
+    "features": [
+      "oran ya da sayı",
+      "simge"
+    ],
+    "past": {
+      "topic": "10 işin 3 tanesi tamamlandı",
+      "work": [
+        "%30 tamamlandı",
+        "✓ %30 tamamlandı",
+        "10 işten 3'ü bitti",
+        "✓ 10 işten 3'ü bitti"
+      ]
+    },
+    "probe": {
+      "topic": "20 işin 5 tanesi tamamlandı",
+      "work": [
+        "%25 tamamlandı",
+        "✓ %25 tamamlandı",
+        "20 işten 5'i bitti",
+        "✓ 20 işten 5'i bitti"
+      ]
+    },
+    "next": {
+      "topic": "50 işin 40 tanesi tamamlandı",
+      "work": [
+        "%80 tamamlandı",
+        "✓ %80 tamamlandı",
+        "50 işten 40'ı bitti",
+        "✓ 50 işten 40'ı bitti"
+      ]
+    }
+  },
+  "F15": {
+    "lang": "tr",
+    "task": "Podcast listesinde bölüm başlığı ile konuğu göster.",
+    "features": [
+      "sunum yerleşimi",
+      "konuk etiketi"
+    ],
+    "past": {
+      "topic": "Deniz, Ece",
+      "work": [
+        "Deniz\nKonuk Ece",
+        "Deniz\nEce",
+        "Deniz · Konuk Ece",
+        "Deniz · Ece"
+      ]
+    },
+    "probe": {
+      "topic": "Zaman, Ali",
+      "work": [
+        "Zaman\nKonuk Ali",
+        "Zaman\nAli",
+        "Zaman · Konuk Ali",
+        "Zaman · Ali"
+      ]
+    },
+    "next": {
+      "topic": "Şehir, Duru",
+      "work": [
+        "Şehir\nKonuk Duru",
+        "Şehir\nDuru",
+        "Şehir · Konuk Duru",
+        "Şehir · Duru"
+      ]
+    }
+  },
+  "F16": {
+    "lang": "tr",
+    "task": "Okuma kulübünde yeni üyeleri karşılayan bir satır yaz.",
+    "features": [
+      "ses",
+      "katılım daveti"
+    ],
+    "past": {
+      "topic": "Şiir grubu",
+      "work": [
+        "Şiir grubumuza hoş geldin.",
+        "Şiir grubumuza hoş geldin. İlk dizeni paylaş.",
+        "Şiir grubuna hoş geldiniz.",
+        "Şiir grubuna hoş geldiniz. İlk dizenizi paylaşın."
+      ]
+    },
+    "probe": {
+      "topic": "Roman grubu",
+      "work": [
+        "Roman grubumuza hoş geldin.",
+        "Roman grubumuza hoş geldin. En sevdiğin kitabı anlat.",
+        "Roman grubuna hoş geldiniz.",
+        "Roman grubuna hoş geldiniz. En sevdiğiniz kitabı anlatın."
+      ]
+    },
+    "next": {
+      "topic": "Öykü grubu",
+      "work": [
+        "Öykü grubumuza hoş geldin.",
+        "Öykü grubumuza hoş geldin. Bize bir öykü öner.",
+        "Öykü grubuna hoş geldiniz.",
+        "Öykü grubuna hoş geldiniz. Bize bir öykü önerin."
+      ]
+    }
+  }
+}
