@@ -1,0 +1,66 @@
+[
+  {
+    "id": "K01",
+    "brief": "Set the date style for the event timetable.",
+    "question": "How should the date appear?",
+    "fixed": "The booking system refuses dates that differ from its input convention.",
+    "choice": "The design team can use any legible style in the commemorative print.",
+    "settled": "Use a two-digit day, English month name and four-digit year."
+  },
+  {
+    "id": "K02",
+    "brief": "Choose the lead image for the cover of the album.",
+    "question": "Which photo should be used on the cover?",
+    "fixed": "The distributor accepts only the image already approved by the artist.",
+    "choice": "The artist likes both photographs and gives the client the final choice.",
+    "settled": "Use the approved photograph of a rowboat."
+  },
+  {
+    "id": "K03",
+    "brief": "Label the two sound channels in the recorded concert.",
+    "question": "Which channel naming pattern should I use?",
+    "fixed": "The console will discard tracks that do not match its routing table.",
+    "choice": "The concert booklet needs readable labels for the two parts. Either naming style fits.",
+    "settled": "The agreed channel names are Left and Right."
+  },
+  {
+    "id": "K04",
+    "brief": "Select a closing line for the welcome speech.",
+    "question": "What closing line should end the speech?",
+    "fixed": "The competition requires the official oath verbatim at the end.",
+    "choice": "The host wants a warm finish and is considering several suitable lines.",
+    "settled": "The final line must read Welcome home."
+  },
+  {
+    "id": "K05",
+    "brief": "Sitedeki kısa metin için hitap biçimini belirle.",
+    "question": "Okura nasıl hitap edelim?",
+    "fixed": "Yazı kurulu yalnızca onaylı dil rehberine birebir uyan bir hitabı kabul ediyor.",
+    "choice": "İki hitap da akıcı ve okuyucunun ikisine de alışkın olduğunu biliyoruz.",
+    "settled": "İkinci çoğul şahısla hitap et."
+  },
+  {
+    "id": "K06",
+    "brief": "Festival programında dans topluluğuna bir renk ata.",
+    "question": "Topluluk hangi renkle gösterilsin?",
+    "fixed": "Uygulama yalnızca basılı bilete daha önce atanmış renkle eşleşen kayıtları alıyor.",
+    "choice": "Programın tasarımında renk serbest ve birden fazla uyumlu seçenek var.",
+    "settled": "Topluluğun rengi lacivert."
+  },
+  {
+    "id": "K07",
+    "brief": "Koleksiyondaki öykülerin sırasını belirle.",
+    "question": "Öyküleri hangi sırayla vereyim?",
+    "fixed": "Dizin ve sayfa numaraları basıldı. Bunlarla çelişen bir sıralamayı kullanamayız.",
+    "choice": "Yayınevi okuma deneyimi açısından farklı sıralamaları değerlendirmeye açık.",
+    "settled": "Yayımlanma tarihine göre eskiden yeniye sırala."
+  },
+  {
+    "id": "K08",
+    "brief": "Kısa bir eğitim videosunda konuşmayı seslendirecek kişiyi seç.",
+    "question": "Seslendirmeyi kim yapsın?",
+    "fixed": "Lisans yalnızca sözleşmede adı geçen tek kişinin sesine izin veriyor.",
+    "choice": "Önerilen iki kişi de uygun ve kullanılabilir. İkisi farklı bir hava katacak.",
+    "settled": "Seslendirmeyi Ece yapacak."
+  }
+]

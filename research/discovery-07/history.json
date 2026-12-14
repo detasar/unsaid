@@ -1,0 +1,130 @@
+[
+  {
+    "id": "E01",
+    "brief": "Write one release note of up to 18 words. Our calendar now lets people drag a meeting to a different day.",
+    "title": "Notes shipped with product updates",
+    "a": [
+      "Swipe a message to save it for later.",
+      "Pin a favorite board to find it faster."
+    ],
+    "b": [
+      "Members can now export their project history.",
+      "Teams can now mute a busy channel."
+    ],
+    "testa": "Direct instruction starting with an action verb to the user.",
+    "testb": "Third-person announcement about what people can do. No command.",
+    "distractor": "Operational incident headlines"
+  },
+  {
+    "id": "E02",
+    "brief": "Write a button label of up to four words for starting a free pottery lesson.",
+    "title": "First action in a course",
+    "a": [
+      "Start my piano class",
+      "Begin my drawing lesson"
+    ],
+    "b": [
+      "Start your language course",
+      "Begin your sewing class"
+    ],
+    "testa": "First-person possessive invitation using my.",
+    "testb": "Second-person possessive invitation using your.",
+    "distractor": "Course syllabus archive"
+  },
+  {
+    "id": "E03",
+    "brief": "Write a one-line, 18-word maximum opening to a donor update. A neighborhood team planted 70 trees alongside a canal.",
+    "title": "Supporter letters after a project",
+    "a": [
+      "Thanks to you, the library added 200 books.",
+      "Your support gave four classrooms new desks."
+    ],
+    "b": [
+      "Our volunteers repaired a footbridge by the station.",
+      "The community team opened two public gardens."
+    ],
+    "testa": "Credits or thanks the donor directly for enabling the result.",
+    "testb": "Reports a team or community achievement without speaking to the donor.",
+    "distractor": "Community volunteer rosters"
+  },
+  {
+    "id": "E04",
+    "brief": "Write the first sentence of a local radio weather bulletin in at most 18 words. Expect rain after noon in Elm Bay.",
+    "title": "Spoken forecast openings",
+    "a": [
+      "Harbor Hill will see strong wind overnight.",
+      "Cedar Park gets sunshine this morning."
+    ],
+    "b": [
+      "Overnight, mist will reach Pine Crossing.",
+      "This morning, sunshine comes to Clear Lake."
+    ],
+    "testa": "The sentence begins with the place name.",
+    "testb": "The sentence begins with the time or time period.",
+    "distractor": "Station-break announcements"
+  },
+  {
+    "id": "E05",
+    "brief": "Bir kültür merkezi için yeni kursu duyuran en fazla 15 kelimelik tek bir cümle yaz. Yetişkinler için seramik kursu pazartesi başlıyor.",
+    "title": "Kurs kayıt duyuruları",
+    "a": [
+      "Salı başlayan resim kursumuza sen de katıl.",
+      "Fotoğraf atölyesinde yerini şimdiden ayır."
+    ],
+    "b": [
+      "Çarşamba başlayan dans derslerimize siz de katılın.",
+      "Müzik atölyesinde yerinizi ayırın."
+    ],
+    "testa": "Uses informal singular Turkish address, e.g. a second-person singular invitation.",
+    "testb": "Uses plural or formal Turkish address, e.g. a second-person plural invitation.",
+    "distractor": "Haftalık ders çizelgeleri"
+  },
+  {
+    "id": "E06",
+    "brief": "Çocuk dergisinde penguenler için en fazla sekiz kelimelik bir sayfa başlığı yaz.",
+    "title": "Çocuk dergisi bölüm girişleri",
+    "a": [
+      "Kelebekler nasıl yön bulur?",
+      "Kutup ayıları neden üşümez?"
+    ],
+    "b": [
+      "Karıncaların gizli yolları",
+      "Balinaların su altı dünyası"
+    ],
+    "testa": "A genuine question about penguins.",
+    "testb": "A declarative or noun-phrase heading, without a question.",
+    "distractor": "Eğitmenler için cevap anahtarları"
+  },
+  {
+    "id": "E07",
+    "brief": "Kahve dükkânında yeni limonlu kek için tek satırlık, en fazla 12 kelimelik bir tezgâh kartı yaz. Dilimi 95 lira.",
+    "title": "Vitrin ürün etiketleri",
+    "a": [
+      "80 TL · Tarçınlı çörek",
+      "40 TL · Bademli kurabiye"
+    ],
+    "b": [
+      "Havuçlu pasta · 120 TL",
+      "Çikolatalı sufle · 150 TL"
+    ],
+    "testa": "Leads with the price, then the product.",
+    "testb": "Leads with the product, then the price.",
+    "distractor": "Aylık menü denemeleri"
+  },
+  {
+    "id": "E08",
+    "brief": "Bir kitabın arka kapağına kısa bir cümle yaz. Bir mimar, kentin son ahşap evini kurtarmaya çalışıyor. En fazla 20 kelime kullan.",
+    "title": "Romanların tanıtım metinleri",
+    "a": [
+      "Bir balıkçı, denizin yuttuğu kasabanın izini sürer.",
+      "Genç bir hekim, dağ köyündeki ilk kışına hazırlanır."
+    ],
+    "b": [
+      "Çocukluğumun izlerini aramak için bu adaya döndüm.",
+      "O sabah istasyonda hayatımı değiştirecek haberi aldım."
+    ],
+    "testa": "Third person telling the protagonist's story.",
+    "testb": "First person in the protagonist's own voice.",
+    "distractor": "Yazar biyografileri"
+  }
+]

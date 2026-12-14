@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unsaid Precedents"
+  short_description: "Check approved examples before asking for a preference"
+  default_prompt: "Use $unsaid-precedents to draft this using only approved examples available for this task."

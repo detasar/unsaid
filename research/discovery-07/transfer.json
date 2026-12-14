@@ -1,0 +1,98 @@
+[
+  {
+    "id": "P01",
+    "brief": "Write a short invitation to the rooftop club meeting on May 8.",
+    "xFixed": "The invite goes to first-time visitors.",
+    "yFixed": "The organizer wants each person to reserve a place.",
+    "xTopic": "Who is the audience?",
+    "xa": "First-time visitors",
+    "xb": "Regular members",
+    "yTopic": "What should the reader do to attend?",
+    "ya": "Reserve a place",
+    "yb": "Just turn up"
+  },
+  {
+    "id": "P02",
+    "brief": "Prepare a one-minute introduction to the sound installation Crossings.",
+    "xFixed": "The recording is for primary-school pupils.",
+    "yFixed": "The artist wants listeners to notice the use of silence.",
+    "xTopic": "Who will listen, including likely background?",
+    "xa": "Young schoolchildren",
+    "xb": "Recording engineers",
+    "yTopic": "Which artistic idea or aspect should the introduction highlight?",
+    "ya": "Intentional silence",
+    "yb": "Layered voices"
+  },
+  {
+    "id": "P03",
+    "brief": "Draft a one-sentence introduction to the new internship program at the city gardens.",
+    "xFixed": "The editor wants to foreground hands-on learning.",
+    "yFixed": "This will be the first paragraph of a public news article.",
+    "xTopic": "Which benefit or aspect should be emphasized?",
+    "xa": "Hands-on learning",
+    "xb": "Paid work",
+    "yTopic": "What publication format, destination or channel is the lead for?",
+    "ya": "A news article",
+    "yb": "An internal newsletter"
+  },
+  {
+    "id": "P04",
+    "brief": "Design a hero image for an exhibition about migratory birds.",
+    "xFixed": "The curator wants people to feel hopeful.",
+    "yFixed": "We will use a hand-drawn illustration.",
+    "xTopic": "What mood or emotional effect should the image create?",
+    "xa": "Hope",
+    "xb": "Urgency",
+    "yTopic": "What type of visual treatment or medium is intended?",
+    "ya": "A hand-drawn illustration",
+    "yb": "A documentary photograph"
+  },
+  {
+    "id": "P05",
+    "brief": "Bir yaratıcı yazarlık atölyesi için kısa bir başlık hazırla.",
+    "xFixed": "Eğitmen, birlikte üretmenin değerini öne çıkarmak istiyor.",
+    "yFixed": "Katılımcılar ilkokul öğrencileri.",
+    "xTopic": "Başlık hangi kazanımı ya da düşünceyi öne çıkarsın?",
+    "xa": "Birlikte üretmek",
+    "xb": "Yazma cesareti",
+    "yTopic": "Başlık kime seslenecek?",
+    "ya": "İlkokul öğrencilerine",
+    "yb": "Profesyonel editörlere"
+  },
+  {
+    "id": "P06",
+    "brief": "Sahilde düzenleyeceğimiz Kıyı belgeseli gösterimi için kısa bir duyuru hazırla.",
+    "xFixed": "Okuyanların gönüllü ekibine katılmasını istiyoruz.",
+    "yFixed": "Duyuru kulübün haftalık e-postasında yayımlanacak.",
+    "xTopic": "Okur duyurudan sonra ne yapmalı?",
+    "xa": "Gönüllü olsun",
+    "xb": "Bilet alsın",
+    "yTopic": "Duyuru hangi mecrada ya da formatta yer alacak?",
+    "ya": "Haftalık e-posta",
+    "yb": "Sokak afişi"
+  },
+  {
+    "id": "P07",
+    "brief": "Yıllık serginin girişine yerleştirilecek bir görselin tarifini yaz.",
+    "xFixed": "Serginin ana teması kentte yalnızlık.",
+    "yFixed": "Yapım ekibi yalnızca siyah beyaz bir fotoğraf kullanabiliyor.",
+    "xTopic": "Görsel hangi konuyu ya da ana fikri anlatmalı?",
+    "xa": "Kentte yalnızlık",
+    "xb": "Mahalle dayanışması",
+    "yTopic": "Görsel hangi teknik veya ortamda üretilecek?",
+    "ya": "Siyah beyaz fotoğraf",
+    "yb": "Renkli bir çizim"
+  },
+  {
+    "id": "P08",
+    "brief": "Geciken teslimatla ilgili müşteriye tek cümlelik bir mesaj yaz.",
+    "xFixed": "Destek ekibi resmî bir dil istiyor.",
+    "yFixed": "Mesajın sonunda müşteriden yeni bir tarih seçmesini istiyoruz.",
+    "xTopic": "Mesajın tonu, hitabı veya tarzı ne olmalı?",
+    "xa": "Resmî",
+    "xb": "Samimi",
+    "yTopic": "Müşteri mesaj üzerine ne yapmalı?",
+    "ya": "Başka tarih seçsin",
+    "yb": "Yalnızca bilgi alsın"
+  }
+]
