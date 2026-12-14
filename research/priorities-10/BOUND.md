@@ -1,0 +1,7 @@
+# Where is the bottleneck? · Exploratory diagnostic
+
+Locked after seeing null downstream results. A direct answer to a question about a generic rubric may have little connection to specific work. Is there room for personalization in this fixed set of alternatives at all? Use exactly the complete cases and outcomes from CHOICE.md.
+
+Keep the default selected on training raters. Choose one backup privately, before consulting the held-out row, maximizing training coverage among people the default misses. Also evaluate a uniform random backup among the other three. For ties, average across all maximizers. Report the fraction of decisions where the backup alone works, the default alone works, both or neither. If an infallible signal identified the viable option, only backup-only cases could improve. Under a simplified symmetric probability of choosing the wrong side in the two discordant groups, compute the break-even accuracy. The oracle has access to the outcome, which the skill never sees. These are accounting bounds for these pairs, not performance.
+
+As a separate exposure diagnostic, compare the silent baseline with matching all same-prompt signs or all signed scores. Use the three nearest training rows by Hamming or mean absolute distance, fractional weighting for ties, and the same three pseudo-observations as the one-sign test. No identity, text, demographics or cross-task history. Extra information need not improve a misspecified predictor. This diagnostic is not a bound on possible predictors or an invitation to ask a questionnaire.

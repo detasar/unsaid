@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unsaid Focus"
+  short_description: "Find the decision that changes whether work is usable"
+  default_prompt: "Use $unsaid-focus to find the one unresolved choice that could change whether this result works."

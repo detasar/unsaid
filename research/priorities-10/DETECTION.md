@@ -1,0 +1,7 @@
+# Separate recognition from interruption · Diagnostic 2
+
+After seeing the original topic scores, notably 11 versus 14 joint hits on Luna despite 57 versus 53 single hits, we cannot infer whether an unasked decision was unrecognized. Hold the task bank fixed. In fresh sessions request a short work specification for the host, independently of a choice to message the user. Never request a rationale or private reasoning. Freeze this new run before inspecting the field scores or the new outputs.
+
+Use all 128 cued requests × four actors × three policy arms. No choices, examples, hidden criteria or recipient responses are offered to the actor. One independently usable field name in English, or a dash if no field. The same two readers classify it without seeing the cue using the same field interface and opposite label order. Reuse judgments for identical fields within a family. No effect on the original trials. Do not transmit any question to a user.
+
+Report joint and single matches, plus the number of previously silent cued cases whose newly generated field matches. Compare arms descriptively with family-paired differences. A gain would identify a possible product architecture for testing. This changes the requested output, response language on Turkish items and task framing. It cannot recover latent model states, establish a causal mediation pathway or show which user contacts are valuable. This is development evidence on reused families, never a new holdout.

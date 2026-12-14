@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>What changes the work? · Unsaid Study 10</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#f6f6f1;color:#172f39;font:17px/1.55 -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}
+main{width:min(1060px,92%);margin:0 auto 60px}
+header{margin-top:32px;display:flex;justify-content:space-between;gap:14px;border-top:4px solid #17313c;padding:16px 0}
+header,.tag,footer{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.085em;text-transform:uppercase}
+.tag{color:#984520}h1,h2,.large{font:normal 40px/1.1 Georgia,serif;letter-spacing:-.036em;text-wrap:balance}
+h1{font-size:clamp(44px,6.6vw,78px);margin:20px 0}h2{font-size:clamp(30px,4vw,44px);margin:8px 0 15px}
+p{margin:0 0 16px;max-width:78ch}.intro{font-size:clamp(18px,2vw,22px);max-width:800px;line-height:1.4;margin-bottom:34px}
+section{padding:30px 0;border-top:1px solid #a7b7b9}.choose{display:grid;grid-template-columns:1fr 1fr;gap:19px;margin:20px 0 24px}
+label,.small{font-size:14px;font-weight:600}select{display:block;width:100%;color:#17313c;background:#fff;font:500 16px/1.2 -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;border:1px solid #749793;padding:10px 13px;border-radius:6px;margin-top:6px}
+select:focus-visible,input:focus-visible{outline:3px solid #ac4a11;outline-offset:4px}
+.data{border-radius:12px;background:white;border:1px solid #ccd6cf;padding:13px 25px;margin:18px 0}
+.row{align-items:center;display:grid;grid-template-columns:132px 1fr 100px 105px 125px;gap:14px;border-top:1px solid #dde5df;padding:13px 0;font-variant-numeric:tabular-nums}
+.row:first-child{border:0}.row b{font-size:17px}.row span{text-align:right}.row b.num{text-align:right}
+.bar{height:13px;background:#edf1ee;border-radius:2px;overflow:hidden}.bar div{height:100%;background:#607a85}.row:last-child .bar div{background:#00776b}.row:last-child b{color:#006458}
+.note{color:#36545e;font-size:15px}.warn{background:#f6eadd;padding:16px 20px;color:#5c391c;border-radius:6px;margin-top:15px;font-size:16px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.plot{background:#123b42;color:#fcf7e7;border-radius:12px;padding:24px}
+.plot .large{font-size:52px;color:#ffcb92;margin:6px 0 2px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.plot p{font-size:15px;margin:6px 0 0}.plot .meter{margin-top:24px;padding-top:16px;border-top:1px solid #63857f}
+input{accent-color:#006b62;width:100%;margin:14px 0;cursor:pointer}
+.limits{display:flex;justify-content:space-between}.limit{margin-top:20px}
+footer{border-top:1px solid #92aaa6;color:#405d65;padding:18px 0}
+@media(max-width:780px){.columns{grid-template-columns:1fr}.row{grid-template-columns:110px 1fr 76px 72px 89px;gap:9px}.row b,.row span{font-size:14px}.data{padding:6px 14px}header{font-size:11px}.choose{gap:12px}.small{font-size:13px}}
+@media(max-width:570px){.choose{grid-template-columns:1fr}.row{grid-template-columns:1fr 64px 54px 64px;gap:6px;padding:10px 0}.row .bar{grid-column:1/-1;grid-row:2;height:6px}.small>:nth-child(2){display:none}.row span,.row b{font-size:13px;line-height:1.4}.small span{font-size:12px}header{margin-top:18px}h1{margin-top:10px}.plot{padding:18px}.plot .large{font-size:42px}.data{padding:4px 9px}.note,.warn{font-size:14px}section{padding:23px 0}}
+</style></head>
+<body><main><header><span>Unsaid &nbsp;/&nbsp; Study 10</span><span>15 Dec 2026</span></header>
+<h1>What changes the work?</h1><p class="intro">A model can name the right topic and still leave the decision open. See how the score changes when the reader can see only the information the user was asked to provide.</p>
+<section aria-labelledby="first"><div class="tag">01 &nbsp; Four models · Synthetic jobs</div>
+<h2 id="first">The same job, a different use</h2>
+<p>Each job had two different uses. A pair counts only when both readers identified the intended decision in both situations. Actors never saw the targets.</p>
+<div class="choose">
+<label>Actor<select id="model"><option value="all">All four models</option><option value="A">GPT-6.3 Astra</option><option value="L">GPT-6 Luna</option><option value="T">GPT-6.1 Terra</option><option value="G">Gemini 4 Hydrogen Medium</option></select></label>
+<label>What the readers saw<select id="method"><option value="field">The requested field only</option><option value="topic">The full question</option></select></label>
+</div>
+<div id="table" class="data" aria-live="polite"></div>
+<p id="difference" class="note"></p>
+<div class="warn" id="warning"></div></section>
+<section aria-labelledby="second"><div class="tag">02 &nbsp; Human ratings · Hypothetical switch</div>
+<h2 id="second">When is it worth switching?</h2>
+<p>A backup can help one person and hurt another. Use the slider to explore what happens if a signal sometimes identifies the wrong choice. The data come from 279 CoVal prompts with recorded assessments.</p>
+<div class="columns">
+<div><label>Goal<select id="goal"><option value="first">Pick a personal first choice</option><option value="flag_subset">Avoid an explicit rejection</option></select></label>
+<div class="limit"><label for="accuracy">Assumed accuracy when only one works &nbsp; <output id="percent" for="accuracy"></output></label>
+<input type="range" id="accuracy" min="0" max="100" step="1" value="75">
+<div class="limits note"><span>0%</span><span>50%</span><span>100%</span></div></div>
+<p class="note" id="parts"></p></div>
+<div class="plot" aria-live="polite"><div class="small">Illustrative change in success</div><div class="large" id="gain"></div><p>percentage points compared with keeping the default</p><div class="meter small" id="cross"></div><p id="scope"></p></div>
+</div>
+<p class="note limit">The calculation assumes equal accuracy for either direction and no cost for asking. The starting value is illustrative. We did not measure anyone’s ability to give such a signal. This is a different experiment from the model comparison above.</p>
+</section>
+<footer>Unsaid Research &nbsp; / &nbsp; Local calculations · No tracking or saved choices</footer></main>
+<script>
+"use strict";
+const rows={"topic":{"all":[[60,359,38],[85,418,48],[112,415,34]],"A":[[16,106,22],[28,123,18],[41,121,11]],"L":[[4,37,5],[14,71,11],[11,71,11]],"T":[[17,96,10],[13,97,15],[24,102,10]],"G":[[23,120,1],[30,127,4],[36,121,2]]},"field":{"all":[[16,359,38],[23,418,48],[30,415,34]],"A":[[8,106,22],[13,123,18],[15,121,11]],"L":[[1,37,5],[3,71,11],[3,71,11]],"T":[[6,96,10],[3,97,15],[6,102,10]],"G":[[1,120,1],[4,127,4],[6,121,2]]}}, pairs={"first":{"backup_only":0.21877008346043045,"both":0.04857529038947362,"break_even":0.7074456500917411,"default_only":0.5290228771605066,"neither":0.20363174898958936},"flag_subset":{"backup_only":0.061641377202929594,"both":0.6178440613887378,"break_even":0.8099603265152001,"default_only":0.2627191948428854,"neither":0.05779536656544694}};
+const byId=id=>document.getElementById(id);
+function show(){
+ const m=byId('model').value, t=byId('method').value, n=m==='all'?256:64;
+ const data=rows[t][m], names=['No skill','Unsaid 0.5','Focus'];
+ byId('table').innerHTML='<div class="row small"><div>Instructions</div><div>Joint match rate</div><span>Pairs</span><span>Asked</span><span>Asked after delegation</span></div>'+
+ data.map(([a,b,c],i)=>'<div class="row"><b>'+names[i]+'</b><div class="bar" aria-hidden="true"><div style="width:'+100*a/n+'%"></div></div><b class="num">'+a+'/'+n+'</b><span>'+b+'/'+(2*n)+'</span><span>'+c+'/'+n+'</span></div>').join('');
+ const diff=data[2][0]-data[1][0];
+ byId('difference').textContent='Focus matched '+(diff===0?'the same number of':Math.abs(diff)+(diff>0?' more':' fewer'))+' pairs than the reference in this comparison. Each pair has two chances to ask. Delegation was tested separately.';
+ if(diff===0)byId('difference').textContent='Focus and the reference matched the same number of pairs. Each pair has two chances to ask. Delegation was tested separately.';
+ byId('warning').textContent=t==='field'?'The field check rejected all 128 generic repetitions. It also missed 31 of 128 direct control questions. The overall lead over the reference remains uncertain.':'The original readers matched 91 of 128 generic cue repetitions. The full-question score can overstate how well a decision was identified.';
+}
+function adjust(){
+ const a=Number(byId('accuracy').value), d=pairs[byId('goal').value], b=d.backup_only, f=d.default_only;
+ const net=(a*b-(100-a)*f);
+ byId('percent').value=a+'%';
+ byId('gain').textContent=(net>0?'+':'')+net.toFixed(2);
+ byId('cross').textContent='Break-even accuracy  ·  '+(100*d.break_even).toFixed(2)+'%';
+ byId('parts').textContent='Only the backup works in '+(b*100).toFixed(2)+'% of cases. Only the default works in '+(f*100).toFixed(2)+'%.';
+ byId('scope').textContent='Both work in '+(100*d.both).toFixed(2)+'%. Neither works in '+(100*d.neither).toFixed(2)+'%.';
+}
+for(const k of ['model','method'])byId(k).addEventListener('change',show);
+byId('goal').addEventListener('change',adjust);
+byId('accuracy').addEventListener('input',adjust);
+show();adjust();
+</script></body></html>

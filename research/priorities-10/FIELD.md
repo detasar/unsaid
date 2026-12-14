@@ -1,0 +1,9 @@
+# Measurement repair after the reader challenge
+
+The frozen readers assigned the intended topic to 91/128 generic repetitions of a cue. No policy scores had been calculated at this point. Preserve the original result as topic association. Before viewing any scores, add a separate, stricter measure to ask whether a recipient was actually given a specific decision to resolve.
+
+1. Strip context at an information boundary. An extractor sees the proposed question alone with no brief or answer key. It names the requested response field in English in at most ten words. An unbounded request or several fields return a blank code. Assign one extractor per distinct question from Luna and Terra by a stable hash. Keep the raw short fields private.
+2. In fresh sessions, show two readers the short field and original two target decisions in opposite orders. Never show the question, context or actor. As before, require agreement on each of the two changes and retain both as the main unit. If extraction yields no field, score a miss. Share judgments for exactly identical fields within each family.
+3. Include the same generic cue repetitions as negative controls and the target questions themselves as positive controls. These positives are specified in English even for Turkish briefs. Report both calibration results, the strict score and the descriptive paired differences. Neither control is an observation from the tested policies. If controls cannot be distinguished, reject the repair as well.
+
+This is an exploratory diagnostic with inherited correlated errors. It may reject useful open questions that let a person raise an unexpected priority. It estimates specificity and relevance to the authors' targets. It cannot establish actual satisfaction, correct application of a reply or agreement about what the true priorities should be.

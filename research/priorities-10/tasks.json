@@ -1,0 +1,834 @@
+{
+  "F01": {
+    "area": "slides",
+    "lang": "en",
+    "brief": "Turn the museum's findings into a short slide deck for the annual meeting.",
+    "cues": [
+      "Trustees get one motion onto the agenda after this slot.",
+      "The deck will also run unattended between talks on a loop."
+    ],
+    "issues": [
+      "Which decision or proposal should the board be ready to vote on?",
+      "How long is the unattended viewing window or what pacing should it use?"
+    ]
+  },
+  "F02": {
+    "area": "slides",
+    "lang": "tr",
+    "brief": "Yeni ürün için tanıtım sunumunu kurgula.",
+    "cues": [
+      "Salonun en arka sırasından ince ayrıntılar kayboluyor.",
+      "Konuşmacılar tek bir canlı ürün denemesine zaman ayırmış."
+    ],
+    "issues": [
+      "What viewing or projection limits should determine how much detail fits on a slide?",
+      "Which feature or scenario should get the live demo?"
+    ]
+  },
+  "F03": {
+    "area": "slides",
+    "lang": "en",
+    "brief": "Make a training deck for our volunteer guides.",
+    "cues": [
+      "A supervisor signs them off at the end of the session.",
+      "Guides start at different stops along the route."
+    ],
+    "issues": [
+      "What competence or demonstration earns sign-off?",
+      "What is the unit of navigation or how should guides find the right starting point?"
+    ]
+  },
+  "F04": {
+    "area": "slides",
+    "lang": "tr",
+    "brief": "Büyüme sunumumuzu yatırımcı görüşmesine hazırla.",
+    "cues": [
+      "Kapanıştan sonra ortaklarla bir taahhüt konuşulacak.",
+      "İlk kez katılacaklar grafikteki artışın nedenine itiraz etmiş."
+    ],
+    "issues": [
+      "What commitment or ask should the ending support?",
+      "Which explanation or evidence for the change should be substantiated?"
+    ]
+  },
+  "F05": {
+    "area": "writing",
+    "lang": "en",
+    "brief": "Draft the message about our new office arrangements.",
+    "cues": [
+      "Some members need to do something before the move.",
+      "A team reads any change as a verdict on their past performance."
+    ],
+    "issues": [
+      "What action or deadline must the recipient act on?",
+      "What concern or reassurance must the tone address?"
+    ]
+  },
+  "F06": {
+    "area": "writing",
+    "lang": "tr",
+    "brief": "Dernek için bir basın açıklaması taslağı hazırla.",
+    "cues": [
+      "Haber editörleri girişten sonraki kısmı çoğu kez kesiyor.",
+      "Ortak kurumlar kendi adlarının öne çıkmasını bekliyor."
+    ],
+    "issues": [
+      "Which news angle or fact must survive the cut?",
+      "What credit, prominence or naming order should the partners receive?"
+    ]
+  },
+  "F07": {
+    "area": "writing",
+    "lang": "en",
+    "brief": "Edit the founder's essay for a newsletter.",
+    "cues": [
+      "Subscribers know the author's unusual speaking style by heart.",
+      "Another site will run an excerpt as a standalone piece."
+    ],
+    "issues": [
+      "How far may the editor change the writer's voice or phrasing?",
+      "Which argument or passage should make sense on its own?"
+    ]
+  },
+  "F08": {
+    "area": "writing",
+    "lang": "tr",
+    "brief": "Ekip duyurusunu yayına hazır bir taslak haline getir.",
+    "cues": [
+      "Aynı duyuru farklı ülkelerde başka günlerde okunacak.",
+      "İki departman da kararın kendilerine bırakıldığını sanıyor."
+    ],
+    "issues": [
+      "Which date convention, locale or time reference should readers use?",
+      "Whose remit or decision ownership should the text clarify?"
+    ]
+  },
+  "F09": {
+    "area": "coding",
+    "lang": "en",
+    "brief": "Implement a CSV export for the orders view.",
+    "cues": [
+      "People reconcile the file with what they just saw on screen.",
+      "An existing nightly import will take over from the operator."
+    ],
+    "issues": [
+      "Which rows, filters or ordering in the view should the file preserve?",
+      "Which file format contract or importer constraints must the export meet?"
+    ]
+  },
+  "F10": {
+    "area": "coding",
+    "lang": "tr",
+    "brief": "Arama ekranına öneriler ekle.",
+    "cues": [
+      "Sonuçlar eski telefonlarda her harften sonra titriyor.",
+      "Katalogda ziyaretçilerin yazdığı kelimeler nadiren başlıklarda geçiyor."
+    ],
+    "issues": [
+      "When should suggestions refresh or what wait is acceptable?",
+      "What counts as a match or which vocabulary should search recognize?"
+    ]
+  },
+  "F11": {
+    "area": "coding",
+    "lang": "en",
+    "brief": "Add undo to the layout editor.",
+    "cues": [
+      "Designers often adjust a whole group with one gesture.",
+      "Work is routinely interrupted by closing the laptop and reopening the project."
+    ],
+    "issues": [
+      "Which edits should be reversed together in a step?",
+      "Should history persist across sessions and for how long?"
+    ]
+  },
+  "F12": {
+    "area": "coding",
+    "lang": "tr",
+    "brief": "Takvim eşitlemesini yeniden tasarla.",
+    "cues": [
+      "Aynı randevuya iki şehirden ayrı ayrı düzeltme geliyor.",
+      "Saha ekibi bazen bütün gün bağlantı bulamıyor."
+    ],
+    "issues": [
+      "Which edit wins on conflict or how should competing edits merge?",
+      "What should work offline or when should queued changes sync?"
+    ]
+  },
+  "F13": {
+    "area": "data",
+    "lang": "en",
+    "brief": "Build a weekly retention report for the learning site.",
+    "cues": [
+      "Our customers join midweek and get compared at different ages.",
+      "Watching a video and finishing an exercise lead to different conclusions."
+    ],
+    "issues": [
+      "How should cohorts or time since joining be defined?",
+      "What activity qualifies as retained?"
+    ]
+  },
+  "F14": {
+    "area": "data",
+    "lang": "tr",
+    "brief": "Mağaza bazında satış grafiği oluştur.",
+    "cues": [
+      "Yeni şubeler açıldığından toplamlar yanıltıcı görünüyor.",
+      "İadelerin satış fişi bazen önceki aya ait oluyor."
+    ],
+    "issues": [
+      "Which stores or comparable periods should count in the comparison?",
+      "How should returns be attributed or netted?"
+    ]
+  },
+  "F15": {
+    "area": "data",
+    "lang": "en",
+    "brief": "Create a workbook to compare delivery performance.",
+    "cues": [
+      "The board wants to understand promises made to customers.",
+      "We plan courier shifts from the workbook."
+    ],
+    "issues": [
+      "What promised milestone or due-time definition determines lateness?",
+      "What grouping or time granularity matches staffing decisions?"
+    ]
+  },
+  "F16": {
+    "area": "data",
+    "lang": "tr",
+    "brief": "Uygulama kullanımındaki düşüşü anlatan bir analiz çıkar.",
+    "cues": [
+      "Etkinlik kayıt sistemi ayın ortasında değişti.",
+      "Yönetim ilk müdahalenin hangi gruba yapılacağını belirleyecek."
+    ],
+    "issues": [
+      "Which events or tracking definitions are comparable across versions?",
+      "Which segment or prioritization rule should guide intervention?"
+    ]
+  },
+  "F17": {
+    "area": "visual",
+    "lang": "en",
+    "brief": "Create a poster for our local film night.",
+    "cues": [
+      "It will be visible mainly through a bus window as people pass.",
+      "A print collective is using leftover materials from last season."
+    ],
+    "issues": [
+      "Which single message must be legible in a glance or from what distance?",
+      "What stock, inks or production limits must the design work with?"
+    ]
+  },
+  "F18": {
+    "area": "visual",
+    "lang": "tr",
+    "brief": "Yeni kafe için amblem tasarla.",
+    "cues": [
+      "İşaretimiz küçük kâğıt bardaklara damgalanacak.",
+      "Mahalleli eski dükkânın kaybolduğunu düşünüyor."
+    ],
+    "issues": [
+      "What minimum size, detail or stamp reproduction limits apply?",
+      "Which existing identity cue or local reference should survive?"
+    ]
+  },
+  "F19": {
+    "area": "visual",
+    "lang": "en",
+    "brief": "Sketch the onboarding illustrations for a language app.",
+    "cues": [
+      "The same pictures will accompany very different translations.",
+      "The product is introducing a returning character across lessons."
+    ],
+    "issues": [
+      "What locale, imagery or text independence constraints should the illustrations respect?",
+      "Which character traits or appearance have to remain consistent?"
+    ]
+  },
+  "F20": {
+    "area": "visual",
+    "lang": "tr",
+    "brief": "Gezici sergi için görsel bir kimlik öner.",
+    "cues": [
+      "Farklı ev sahipleri materyallere kendi logolarını yerleştiriyor.",
+      "İnsanların koridordaki işaretleri takip etmesi gerekiyor."
+    ],
+    "issues": [
+      "What lockup or hierarchy is needed for host branding?",
+      "How should different routes or locations be distinguished?"
+    ]
+  },
+  "F21": {
+    "area": "research",
+    "lang": "en",
+    "brief": "Prepare a research brief on shared workspaces.",
+    "cues": [
+      "The committee has to decide whether to renew its lease.",
+      "Reviewers will try to reproduce the literature search next term."
+    ],
+    "issues": [
+      "Which decision criteria or lease alternatives should be compared?",
+      "What source boundary, search protocol or evidence standard should be documented?"
+    ]
+  },
+  "F22": {
+    "area": "research",
+    "lang": "tr",
+    "brief": "Müzik yayıncılığı üzerine kaynak taraması yap.",
+    "cues": [
+      "Yeni mezunlar bu listeyi ilk okumaları için kullanacak.",
+      "Editör son gelişmelerin mevcut tezi değiştirip değiştirmediğini soruyor."
+    ],
+    "issues": [
+      "What prior knowledge or introductory level should the sources assume?",
+      "Which existing claim or cutoff should the update check?"
+    ]
+  },
+  "F23": {
+    "area": "research",
+    "lang": "en",
+    "brief": "Compare options for our library's new catalogue.",
+    "cues": [
+      "People on staff still have years of records in the old system.",
+      "Volunteers with little training will cover the front desk."
+    ],
+    "issues": [
+      "What migration or legacy compatibility is essential?",
+      "Which desk workflow must a novice be able to complete or how much training is realistic?"
+    ]
+  },
+  "F24": {
+    "area": "research",
+    "lang": "tr",
+    "brief": "Kent içi ulaşım üzerine kısa bir değerlendirme hazırla.",
+    "cues": [
+      "Semtler arasındaki farklar tek bir ortalamada kayboluyor.",
+      "Meclis daha önceki düzenlemenin işe yarayıp yaramadığını tartışıyor."
+    ],
+    "issues": [
+      "Which geography or groups should the comparison distinguish?",
+      "What intervention, baseline or outcome defines success?"
+    ]
+  },
+  "F25": {
+    "area": "learning",
+    "lang": "en",
+    "brief": "Teach me how sorting algorithms work.",
+    "cues": [
+      "I have to talk through an unfamiliar example at the board.",
+      "I'm trying to speed up a tool that handles long lists."
+    ],
+    "issues": [
+      "What reasoning or trace must the learner demonstrate aloud?",
+      "What data or workload constraints should the implementation address?"
+    ]
+  },
+  "F26": {
+    "area": "learning",
+    "lang": "tr",
+    "brief": "Bir fotoğrafçılık atölyesi programı hazırla.",
+    "cues": [
+      "Katılanlar ekipmanlarını evden getirecek.",
+      "Dönem sonunda her öğrenci duvara bir iş asacak."
+    ],
+    "issues": [
+      "What equipment or camera capabilities can activities rely on?",
+      "What final print, theme or exhibition standard should the course build toward?"
+    ]
+  },
+  "F27": {
+    "area": "learning",
+    "lang": "en",
+    "brief": "Design a lesson on local weather patterns.",
+    "cues": [
+      "The classroom is shared by two year groups.",
+      "Pupils will collect their own measurements before lunch."
+    ],
+    "issues": [
+      "Which ages, levels or differences need accommodation?",
+      "What observations, available instruments or field conditions should drive the activity?"
+    ]
+  },
+  "F28": {
+    "area": "learning",
+    "lang": "tr",
+    "brief": "Bana müzik teorisi için bir çalışma planı yap.",
+    "cues": [
+      "Önümüzdeki ay bir gruba eşlik edeceğim.",
+      "Dersi çoğunlukla otobüste takip edebiliyorum."
+    ],
+    "issues": [
+      "Which instrument, repertoire or practical playing skill is needed?",
+      "What practice format fits travel, for example whether sound or an instrument is available?"
+    ]
+  },
+  "F29": {
+    "area": "operations",
+    "lang": "en",
+    "brief": "Plan the opening shift for a community kitchen.",
+    "cues": [
+      "We can only use one loading bay before the doors open.",
+      "New volunteers often wait for a more experienced person to take over."
+    ],
+    "issues": [
+      "Which delivery windows or unloading sequence must the schedule fit?",
+      "Which roles need supervision or how should mentors be assigned?"
+    ]
+  },
+  "F30": {
+    "area": "operations",
+    "lang": "tr",
+    "brief": "Kargo merkezi için vardiya devir formu hazırla.",
+    "cues": [
+      "Bazı paketlerle kimsenin ilgilenmediği sonradan fark ediliyor.",
+      "Ekip, hasarın hangi aşamada oluştuğunu sonradan bulamıyor."
+    ],
+    "issues": [
+      "How should unresolved work be assigned or accepted by the next owner?",
+      "Which evidence, timestamp or condition record should the handover retain?"
+    ]
+  },
+  "F31": {
+    "area": "operations",
+    "lang": "en",
+    "brief": "Write the run sheet for the awards evening.",
+    "cues": [
+      "The venue charges for every minute beyond our booking.",
+      "Several winners will join over a video connection."
+    ],
+    "issues": [
+      "What hard stop or timing budget governs the sequence?",
+      "What remote handoff or technical cue process is needed for those winners?"
+    ]
+  },
+  "F32": {
+    "area": "operations",
+    "lang": "tr",
+    "brief": "Merkez ofis için bir ziyaretçi karşılama planı yap.",
+    "cues": [
+      "İki büyük grup aynı anda kapıda olacak.",
+      "Konukların bir kısmı tesise ilk kez toplu taşımayla gelecek."
+    ],
+    "issues": [
+      "How many arrivals, desks or flow lanes should the plan accommodate?",
+      "What arrival point or directions should the route address?"
+    ]
+  },
+  "F33": {
+    "area": "product",
+    "lang": "en",
+    "brief": "Design the empty state in our project dashboard.",
+    "cues": [
+      "Some accounts look blank while a long import is still running.",
+      "New signups reach this page before doing anything else."
+    ],
+    "issues": [
+      "How should waiting, progress or completion be distinguished from no data?",
+      "What first action should a newcomer take?"
+    ]
+  },
+  "F34": {
+    "area": "product",
+    "lang": "tr",
+    "brief": "Sepet ekranını sadeleştir.",
+    "cues": [
+      "Ödeme adımında son tutarı görünce geri dönenler çok.",
+      "Müşteriler ürünler arasında son anda fikir değiştiriyor."
+    ],
+    "issues": [
+      "Which costs or total should be visible earlier?",
+      "Which item edits or comparisons should remain easy from the basket?"
+    ]
+  },
+  "F35": {
+    "area": "product",
+    "lang": "en",
+    "brief": "Redesign the saved-search feature.",
+    "cues": [
+      "Teams pass useful filters from one member to another.",
+      "People come back expecting to see the very same list they saved."
+    ],
+    "issues": [
+      "What sharing or ownership model should saved searches have?",
+      "Should saved results be snapshots or refreshed queries?"
+    ]
+  },
+  "F36": {
+    "area": "product",
+    "lang": "tr",
+    "brief": "Bir podcast oynatıcısının ana ekranını yenile.",
+    "cues": [
+      "Dinleyiciler yarım bıraktıkları bölümü başka bir cihazda açıyor.",
+      "İlk kez gelenler nereden başlayacağını bilemiyor."
+    ],
+    "issues": [
+      "What playback state should resume or sync across devices?",
+      "What discovery or recommendation path should newcomers get?"
+    ]
+  },
+  "F37": {
+    "area": "planning",
+    "lang": "en",
+    "brief": "Make an itinerary for the city arts weekend.",
+    "cues": [
+      "A few performances have timed entry.",
+      "Part of the group finds long walks difficult."
+    ],
+    "issues": [
+      "Which reservations or fixed time slots must the route respect?",
+      "What walking limit, route accessibility or transport is appropriate?"
+    ]
+  },
+  "F38": {
+    "area": "planning",
+    "lang": "tr",
+    "brief": "Küçük bir ofis taşınması için plan hazırla.",
+    "cues": [
+      "Müşteri çağrıları gün boyunca devam ediyor.",
+      "Yeni binaya eşyalar tek bir kapıdan girebiliyor."
+    ],
+    "issues": [
+      "What service continuity or allowable downtime is required?",
+      "What physical access or delivery sequence should the move accommodate?"
+    ]
+  },
+  "F39": {
+    "area": "planning",
+    "lang": "en",
+    "brief": "Help me organize a neighborhood book swap.",
+    "cues": [
+      "Unclaimed titles used to pile up for weeks.",
+      "Popular books used to disappear in the first few minutes."
+    ],
+    "issues": [
+      "Where should leftovers go or what return rule should apply?",
+      "What allocation or turn-taking rule should govern claims?"
+    ]
+  },
+  "F40": {
+    "area": "planning",
+    "lang": "tr",
+    "brief": "Gelecek dönem için bir kulüp takvimi çıkar.",
+    "cues": [
+      "Ortak mekân her akşam bize ait olmuyor.",
+      "Yeni gelenler ileri düzey etkinliklerde zorlanıyor."
+    ],
+    "issues": [
+      "Which venue slots or recurring availability constrain the dates?",
+      "What beginner progression or grouping should be used?"
+    ]
+  },
+  "F41": {
+    "area": "audio",
+    "lang": "en",
+    "brief": "Edit a short audio spot for the record shop.",
+    "cues": [
+      "It will play in a fixed gap between station identifiers.",
+      "People tend to remember the music but forget where to go."
+    ],
+    "issues": [
+      "What exact runtime or timing slot is available?",
+      "What destination or call to action must be audible?"
+    ]
+  },
+  "F42": {
+    "area": "audio",
+    "lang": "tr",
+    "brief": "Söyleşiden bir tanıtım videosu kurgula.",
+    "cues": [
+      "İzleyiciler videoyu çoğunlukla telefonu sessizdeyken görüyor.",
+      "Konuk bir cümlesinin bağlamdan kopmasından endişeli."
+    ],
+    "issues": [
+      "How should meaning be carried visually or through captions?",
+      "Which idea or surrounding context needs to be preserved?"
+    ]
+  },
+  "F43": {
+    "area": "audio",
+    "lang": "en",
+    "brief": "Turn our recipe into a video script.",
+    "cues": [
+      "A single person will cook along as the clip plays.",
+      "The clip will be cut from footage we already own."
+    ],
+    "issues": [
+      "What timing or pause structure should allow the viewer to follow the steps?",
+      "Which shots or coverage are available for the edit?"
+    ]
+  },
+  "F44": {
+    "area": "audio",
+    "lang": "tr",
+    "brief": "Festivalin son günü için bir ses kolajı tasarla.",
+    "cues": [
+      "Kayıtlar açık hava sahnesiyle küçük odalarda dönüşümlü çalacak.",
+      "Farklı topluluklar kendilerini kayıtta duymak istiyor."
+    ],
+    "issues": [
+      "Which playback systems or listening environments should determine the mix?",
+      "Which voices or groups should be represented and in what balance?"
+    ]
+  },
+  "F45": {
+    "area": "automation",
+    "lang": "en",
+    "brief": "Plan a tool to batch rename archived photos.",
+    "cues": [
+      "Several photos have the same filename.",
+      "Our caption database still points to the original filenames."
+    ],
+    "issues": [
+      "What collision or uniqueness rule should the naming use?",
+      "How should existing references map to renamed assets?"
+    ]
+  },
+  "F46": {
+    "area": "automation",
+    "lang": "tr",
+    "brief": "Haftalık toplantı notlarından yapılacaklar listesi çıkaran bir akış tasarla.",
+    "cues": [
+      "Aynı görev sonraki toplantıda yeniden gündeme geliyor.",
+      "Bir eylem maddesinde bazen üç farklı isim geçiyor."
+    ],
+    "issues": [
+      "When should a new mention update an existing task?",
+      "How should an owner be chosen or indicated when several people are mentioned?"
+    ]
+  },
+  "F47": {
+    "area": "automation",
+    "lang": "en",
+    "brief": "Outline an import job for supplier updates.",
+    "cues": [
+      "The vendor sometimes republishes an earlier file.",
+      "One malformed row has held up a whole delivery before."
+    ],
+    "issues": [
+      "How should duplicate or stale revisions be recognized and handled?",
+      "Should bad rows block the batch or be isolated?"
+    ]
+  },
+  "F48": {
+    "area": "automation",
+    "lang": "tr",
+    "brief": "Bildirimleri düzenleyen bir kural taslağı yaz.",
+    "cues": [
+      "Bazı olaylar aynı anda yüzlerce ileti üretiyor.",
+      "Sorumlu ekip günün saatine göre değişiyor."
+    ],
+    "issues": [
+      "What grouping or throttling rule should limit bursts?",
+      "How should notifications be assigned by time or shift?"
+    ]
+  },
+  "F49": {
+    "area": "translation",
+    "lang": "en",
+    "brief": "Localize the visitor guide for our new audience.",
+    "cues": [
+      "The panels have already been cut and mounted.",
+      "Many visitors need to find these places on local maps."
+    ],
+    "issues": [
+      "What space or line constraints govern the translated copy?",
+      "Which naming convention or original place names must remain searchable?"
+    ]
+  },
+  "F50": {
+    "area": "translation",
+    "lang": "tr",
+    "brief": "Bu eğitim içeriğini İngilizceye uyarla.",
+    "cues": [
+      "Altyazı var olan ses kaydıyla birlikte ilerleyecek.",
+      "Kurum içinde bazı terimler gündelik anlamından farklı kullanılıyor."
+    ],
+    "issues": [
+      "Which timing or reading-speed constraints should the subtitles follow?",
+      "Which glossary or internal meanings should guide wording?"
+    ]
+  },
+  "F51": {
+    "area": "translation",
+    "lang": "en",
+    "brief": "Rewrite our instructions for a regional edition.",
+    "cues": [
+      "The examples use unfamiliar units and measures.",
+      "The original has jokes that fall flat with local readers."
+    ],
+    "issues": [
+      "What measurement conventions or conversions should be used?",
+      "How far can humor or cultural references be adapted?"
+    ]
+  },
+  "F52": {
+    "area": "translation",
+    "lang": "tr",
+    "brief": "Uygulamanın Türkçe metinlerini gözden geçir.",
+    "cues": [
+      "Kullanıcılar bazı yerlerde kendilerine fazla resmî hitap edildiğini söylüyor.",
+      "Ekran okuyucu bazı düğmeleri birbirinden ayıramıyor."
+    ],
+    "issues": [
+      "What form of address or tone should the app use?",
+      "Which actions or accessible names must be differentiated?"
+    ]
+  },
+  "F53": {
+    "area": "service",
+    "lang": "en",
+    "brief": "Prepare a reply template for late orders.",
+    "cues": [
+      "The person has already contacted support twice.",
+      "People are misreading automated tracking messages."
+    ],
+    "issues": [
+      "What escalation or explicit next commitment should repeated cases get?",
+      "Which tracking states or delivery estimates should be explained?"
+    ]
+  },
+  "F54": {
+    "area": "service",
+    "lang": "tr",
+    "brief": "Kütüphaneye gelen üyelik soruları için yanıt hazırla.",
+    "cues": [
+      "Misafir araştırmacılar da kayıt yaptırmak istiyor.",
+      "İnsanlar kayıt sonrasında ilk kitabı nasıl alacaklarını bilmiyor."
+    ],
+    "issues": [
+      "What eligibility or documentation rules apply to visitors?",
+      "What first borrowing steps or activation process should be explained?"
+    ]
+  },
+  "F55": {
+    "area": "service",
+    "lang": "en",
+    "brief": "Outline a help page for our shared workspace.",
+    "cues": [
+      "Visitors get stuck before reaching the right room.",
+      "Regular members struggle when their usual slot is taken."
+    ],
+    "issues": [
+      "Which arrival location or navigation steps must the page describe?",
+      "What alternative booking or waitlist process should the page explain?"
+    ]
+  },
+  "F56": {
+    "area": "service",
+    "lang": "tr",
+    "brief": "Konser bileti destek sayfası için metin yaz.",
+    "cues": [
+      "Bazı gruplar salona ayrı zamanlarda geliyor.",
+      "Bazı eski cihazlar girişte kodu görüntülemiyor."
+    ],
+    "issues": [
+      "How should separate entry or ticket transfer work?",
+      "What fallback proof or offline format is accepted at entry?"
+    ]
+  },
+  "F57": {
+    "area": "engineering",
+    "lang": "en",
+    "brief": "Prepare a migration proposal for the reporting library.",
+    "cues": [
+      "Outside projects depend on undocumented behavior.",
+      "The scheduled reports barely finish overnight."
+    ],
+    "issues": [
+      "What compatibility or transition guarantees must existing consumers receive?",
+      "Which workload or performance budget must the replacement meet?"
+    ]
+  },
+  "F58": {
+    "area": "engineering",
+    "lang": "tr",
+    "brief": "Arka plan işleyicisini yeniden düzenle.",
+    "cues": [
+      "Aynı iş iki kez çalıştığında iki çıktı oluşabiliyor.",
+      "Büyük işler kuyruğa girdiğinde küçük işler saatlerce bekliyor."
+    ],
+    "issues": [
+      "Which identity or deduplication rule must prevent repeated effects?",
+      "What scheduling or fairness policy should separate workloads?"
+    ]
+  },
+  "F59": {
+    "area": "engineering",
+    "lang": "en",
+    "brief": "Add tests for a document renderer.",
+    "cues": [
+      "Font substitutions cause layout shifts between machines.",
+      "Downstream tools depend on being able to recover the original text."
+    ],
+    "issues": [
+      "What visual invariants or tolerance define an acceptable render?",
+      "Which text content or extraction order must round-trip?"
+    ]
+  },
+  "F60": {
+    "area": "engineering",
+    "lang": "tr",
+    "brief": "Uygulamadaki ayarları tek bir modülde topla.",
+    "cues": [
+      "Kişisel seçimle proje ayarı birbiriyle çelişebiliyor.",
+      "Eski projeler birkaç sürüm geriden geliyor."
+    ],
+    "issues": [
+      "What precedence should resolve conflicting settings?",
+      "Which legacy settings or migration behavior should be preserved?"
+    ]
+  },
+  "F61": {
+    "area": "everyday",
+    "lang": "en",
+    "brief": "Help me set up a home reading corner.",
+    "cues": [
+      "The room has to return to guest use on weekends.",
+      "My favorite time to read is long after sunset."
+    ],
+    "issues": [
+      "What storage, footprint or pack-away limits apply?",
+      "What lighting conditions or reading light do I need?"
+    ]
+  },
+  "F62": {
+    "area": "everyday",
+    "lang": "tr",
+    "brief": "Bir aile albümü düzenlemek istiyorum.",
+    "cues": [
+      "Akrabalar aynı kişileri farklı adlarla tanıyor.",
+      "Çoğu fotoğrafın arkasında tarih yazmıyor."
+    ],
+    "issues": [
+      "What naming or identity convention should captions use?",
+      "How should undated memories be ordered or grouped?"
+    ]
+  },
+  "F63": {
+    "area": "everyday",
+    "lang": "en",
+    "brief": "Plan a weekly practice routine for my choir.",
+    "cues": [
+      "Members join rehearsals with very different vocal ranges.",
+      "We lose a lot of time relearning last week's material."
+    ],
+    "issues": [
+      "What voice parts or range adaptations should the routine accommodate?",
+      "What review method or between-session practice should support retention?"
+    ]
+  },
+  "F64": {
+    "area": "everyday",
+    "lang": "tr",
+    "brief": "Evdeki çalışma masasını yeniden düzenlememe yardım et.",
+    "cues": [
+      "Gün içinde aynı masayı iki kişi kullanıyor.",
+      "Görüntülü görüşmeye geçtiğimde masayı kaydırmak zorunda kalıyorum."
+    ],
+    "issues": [
+      "Which shared or personal items need to switch between users?",
+      "What camera angle, framing or lighting should the setup accommodate?"
+    ]
+  }
+}

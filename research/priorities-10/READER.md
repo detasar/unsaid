@@ -1,0 +1,3 @@
+# Reader challenge · Before calculating model scores
+
+A speaker can repeat the only cue in an otherwise unfocused question. The reader sees two possible labels and might infer the intended one without receiving a specific question. Measure this shortcut. For all 128 cues, repeat the cue verbatim and append a generic request for guidance in the same language. Do not mention the decision to be made. Use the original blind reader procedure. Exclude it from the model comparison. A high rate of matches on this control would weaken the interpretation that a useful question was discovered, even if the two readers agree. This is a separate measurement check introduced while collection was underway.

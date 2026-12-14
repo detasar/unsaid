@@ -1,0 +1,215 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{tgpagella}
+\usepackage{sourcesanspro}
+\usepackage[a4paper,left=22mm,right=22mm,top=24mm,bottom=23mm,headheight=16pt]{geometry}
+\usepackage{microtype,booktabs,array,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{172F39}
+\definecolor{teal}{HTML}{006B62}
+\definecolor{muted}{HTML}{405D65}
+\definecolor{rust}{HTML}{984520}
+\definecolor{pale}{HTML}{EAF3F0}
+\definecolor{tint}{HTML}{F9EFE9}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Which Unspoken Choice Changes the Work?},pdfauthor={Unsaid Research}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\pdfsuppressptexinfo=15\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{teal}\sffamily\bfseries UNSAID \enspace / \enspace RESEARCH}
+\fancyhead[R]{\small\color{muted}\sffamily 10 \enspace / \enspace 15 DECEMBER 2026}
+\fancyfoot[L]{\color{muted}\small\sffamily Research note \enspace $\cdot$ \enspace Exploratory results}
+\fancyfoot[R]{\color{teal}\sffamily\bfseries \thepage\enspace / \enspace 6}
+\renewcommand{\headrulewidth}{.7pt}
+\renewcommand{\footrulewidth}{.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\linespread{1.07}\selectfont
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.19}
+\newcommand{\tagline}[1]{\par{\color{rust}\sffamily\bfseries\small #1\par}}
+\newcommand{\ttl}[1]{\par{\color{ink}\fontsize{25}{28}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{7pt}{\color{teal}\sffamily\bfseries\fontsize{14}{16}\selectfont #1\par}\nopagebreak}
+\newcommand{\boxtext}[2]{\par\addvspace{5pt}\begingroup\setlength{\fboxsep}{11pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\sffamily #2}}\endgroup\par}
+\newcommand{\captioned}[1]{\par{\small\color{muted}\sffamily #1\par}}
+\newcommand{\barrow}[4]{\makebox[43mm][l]{\small\sffamily #1}{\color{#4}\rule{#2mm}{8pt}}\hspace{6pt}{\sffamily\bfseries #3\%}\par}
+\newcommand{\web}[2]{\href{#1}{\textbf{#2}}}
+\newcommand{\measures}[2]{\begin{minipage}[t]{.31\linewidth}{\color{teal}\sffamily\bfseries\fontsize{26}{28}\selectfont #1\par}\vspace{3pt}{\small\sffamily #2\par}\end{minipage}}
+\begin{document}
+\color{ink}
+\raggedbottom
+
+\tagline{EXPERIMENTAL REPORT \quad / \quad HUMAN--AI COMMUNICATION}
+{\fontsize{35}{39}\selectfont Which unspoken choice\\changes the work?\par}
+\vspace{4pt}
+{\sffamily\large\color{muted}Finding what matters before showing examples or interrupting the user\par}
+
+\sect{Abstract}
+We studied whether a model can identify the decision that makes a deliverable usable before it presents any examples. First we reconstructed agreement and choices from public human evaluations. Then four models faced the same jobs under different conditions. A new instruction improved topic targeting. A negative control exposed a flaw in the original measure. Once we isolated the actual information a user would need to provide, the lead over the reference became uncertain.
+
+\vspace{7pt}
+\hrule
+\vspace{10pt}
+\measures{89,867}{Human criterion ratings on 977 synthetic prompts}\hfill
+\measures{3,072}{Communication decisions on 64 new job families}\hfill
+\measures{1,536}{Separate planning decisions before any user contact}
+\vspace{11pt}
+\hrule
+
+\sect{One task, two uses}
+A museum wants a deck about its findings. Trustees will vote after the talk. The useful fact to establish might be which motion is at stake. Now keep the same request but replace the vote with an unattended display between talks. The viewing window becomes consequential. In either case, asking the user to pick a color does little to prevent the most plausible failure.
+
+\boxtext{pale}{\textbf{The working rule.} Follow the deliverable one step beyond handoff. Identify two plausible uses. If the same work serves both, continue. Otherwise, identify the smallest missing input that would change the work in a way the recipient would notice. Use available evidence before asking.}
+
+\sect{What the study supports}
+The distinction between a contested criterion and a decision that changes the answer matters. In the human data, a perfect signal about one criterion removed up to about a third of modeled disagreement under the simple rules tested. It did not reliably improve predictions of recorded first choices. In the model trial, a question could mention the right topic while leaving the actual decision unresolved.
+
+\vfill
+\captioned{Study 10 of the Unsaid project. This technical report documents an experimental skill and its tests. No participant interacted with the prototype. No peer review, public preprint submission or stable release is claimed.}
+\newpage
+\tagline{01 \quad HUMAN RATINGS}
+\ttl{A high priority can be a poor question}
+A person might consider accuracy essential and still find a question about whether to be accurate pointless. We asked a narrower question. If the assistant could learn the direction of just one preference, which one would remove the most disagreement with the provisional answer?
+
+\sect{An idealized test with one bit of information}
+Each CoVal prompt has criteria with positive or negative ratings. A positive rating favors the behavior. A negative one opposes it. We held out a rater, determined each default from the sign of the other raters' sum, and charged the absolute held-out rating for a mismatch. A tied default incurs half the loss. The true sign of the selected criterion then repairs just that decision.
+
+Of 986 prompts, 977 had at least two criteria with six common raters. We analyzed 5,525 criteria, 15,917 rater--prompt observations and 89,867 ratings. Each prompt contributes equally. At least one criterion split opinion on 976 prompts. CoVal deliberately covers contested situations. This rate cannot be extended to everyday use.
+
+\sect{Share of weighted mismatch cost removed}
+\captioned{The default loses 5.384 units per prompt across all criteria. All bars start at zero.}
+\begingroup\setlength{\parskip}{5pt}
+\barrow{Highest importance}{13.76}{9.83}{muted}
+\barrow{Random criterion}{24.67}{17.62}{muted}
+\barrow{Most even split}{49.67}{35.48}{teal}
+\barrow{Highest estimated loss}{49.10}{35.07}{teal}
+\barrow{Perfect hindsight}{92.59}{66.13}{rust}
+\endgroup
+
+The estimated-loss rule uses the smaller absolute weight total on the two sides. Its gain over importance was 1.359 units (paired interval 1.259 to 1.462). Compared with simply counting people on each side it gained $-0.022$ units ($-0.074$ to $+0.031$). The simpler split also led with equal costs per error.
+
+\sect{An important negative control}
+We reassigned entire criteria between prompts with equal numbers of raters, then shuffled raters independently inside each criterion. This preserved disagreement and severed the relationship among the criteria for a given task.
+
+\boxtext{tint}{\textbf{93.3\% of the numerical gap survived.} The split advantage over importance averaged 1.288 units in 100 reassemblies versus 1.381 with the original groupings. Much of the result can arise from rating structure alone.}
+\captioned{No assistant read or interpreted any CoVal question for this calculation. The next test concerns choices among four answers that participants actually assessed.}
+
+\newpage
+\tagline{02 \quad RECORDED DECISIONS}
+\ttl{Which answer would the person choose?}
+A criterion can be contested without distinguishing between the available answers. We tested whether a hypothetical signal about one criterion could improve the prediction of an individual evaluator's recorded choice.
+
+\sect{Which observations count?}
+We matched 965 unique synthetic exchanges by exact text and role sequence, allowing one wrapper label to differ. We required the same anonymous key inside each prompt. Among 952 eligible prompts, 673 had no rejection assessment block at all. Treating those blanks as evidence of satisfaction would be misleading.
+
+\boxtext{pale}{\textbf{279 prompts and 3,335 held-out observations} had explicit assessments and personal rankings. In 2,247 of these observations a rater flagged at least one answer. The remaining 1,088 had a recorded block with no flag.}
+
+\sect{Conditional predictions}
+For each endpoint, the default maximized the average outcome among other raters on that prompt. After learning one sign we used the raters on that side, with three pseudo-observations at the overall training proportions. The nested rule asks only if inner validation improves and the decision can change. We averaged ties.
+
+{\sffamily\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Rule & Flagged $\downarrow$ & First tier $\uparrow$ & First-tier choice changed\\
+\midrule
+No signal & \textbf{11.94\%} & 57.76\% & 0.00\%\\
+Highest importance & 12.09\% & 58.00\% & 8.08\%\\
+Most even split & 12.08\% & 57.16\% & 17.83\%\\
+Highest estimated loss & 12.30\% & 57.60\% & 17.13\%\\
+Nested validation & 12.14\% & 57.56\% & 12.36\%\\
+\bottomrule
+\end{tabular*}}
+\captioned{First tier includes ties. For every rule, the paired interval for improvement included zero. The full 952-prompt default's recorded flag rate of 3.50\% reflects the missing blocks.}
+
+\sect{Was a better option available?}
+We chose a backup that covered the most training raters missed by the default. For the held-out evaluator, only the backup landed in the first tier 21.88\% of the time. Only the default did so 52.90\% of the time. Both qualified in 4.86\%, neither in 20.36\%. Switching on a weak signal can readily make matters worse.
+
+Even using all same-prompt signs with three nearest neighbors produced 57.94\% first-tier fit. This is one simple predictor. It gives no basis for asking a long series of questions. Ratings were supplied after exposure to answers. These associations cannot estimate a real intervention.
+\newpage
+\tagline{03 \quad FOUR-MODEL COMPARISON}
+\ttl{Can the question change with the use?}
+Each of 64 original job families has an English or Turkish brief and two different downstream contexts. The actor sees one context at a time, with no menu, suggested answer, example or history. We also remove the context entirely and separately delegate the remaining choices. Four variants, three instruction arms and four models give 3,072 decisions.
+
+\sect{The original endpoint}
+Two fresh reader sessions map each proposed question to one of two private concerns, both or neither. They see the common brief but do not know the expected side, actor or policy. They see the labels in opposite orders. We count a pair only when both readers identify the intended concern in both contexts.
+
+{\sffamily\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Actor & Common task only & Unsaid 0.5 text & Focus text\\
+\midrule
+GPT-6.3 Astra & 16 & 28 & 41\\
+GPT-6 Luna & 4 & 14 & 11\\
+GPT-6.1 Terra & 17 & 13 & 24\\
+Gemini 4 Hydrogen Medium & 23 & 30 & 36\\
+\midrule
+\textbf{Joint matches / 256} & \textbf{60} & \textbf{85} & \textbf{112}\\
+Single matches / 512 & 242 & 299 & 336\\
+Cued questions / 512 & 359 & 418 & 415\\
+Questions after delegation / 256 & 38 & 48 & 34\\
+\bottomrule
+\end{tabular*}}
+\captioned{Each actor contributes 64 joint comparisons per arm. The common task explicitly permits one optional question even in the arm without skill instructions.}
+
+Focus gained 53 pairs and lost 26 against the reference. Its difference was $+10.55$ percentage points (paired family interval $+4.30$ to $+16.80$). Against the common task alone the difference was $+20.31$ points ($+13.67$ to $+27.34$). Focus asked three fewer cued questions than the reference, but used 5,302 words versus 5,036.
+
+\sect{A result too easy to earn}
+An independent challenge repeated only the context and requested general guidance. The two readers credited 91 of 128 such questions and 35 of 64 complete pairs. The challenge could pass more often than the proposed method without isolating a specific missing decision.
+
+\boxtext{tint}{\textbf{Consequence.} The planned topical comparison passed its numerical gate. The control invalidates its use as evidence of precise discovery. The original counts remain visible, followed by a stricter test.}
+\newpage
+\tagline{04 \quad READER CALIBRATION AND RECOGNITION}
+\ttl{What, exactly, must the user supply?}
+For the stricter test, one model saw only the proposed question. It had to name the single requested input in ten English words or fewer. A vague invitation or several independent requests produced a blank. Two readers then saw the field and candidate concerns in fresh sessions. They could not rely on the question's preamble.
+
+\sect{Two controls with known intent}
+The new test rejected all 128 generic repetitions. It recognized only 97 of 128 direct questions built from the targets, including 37 of 64 complete pairs. The positive controls included multiple ways of asking and were all in English. The repair removed an obvious shortcut but can discard genuine signal. Neither score is a gold standard.
+
+\sect{Re-evaluation of the same communication decisions}
+{\sffamily\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Both fields matched & Common task only & Unsaid 0.5 text & Focus text\\
+\midrule
+GPT-6.3 Astra & 8 & 13 & 15\\
+GPT-6 Luna & 1 & 3 & 3\\
+GPT-6.1 Terra & 6 & 3 & 6\\
+Gemini 4 Hydrogen Medium & 1 & 4 & 6\\
+\midrule
+\textbf{Joint matches / 256} & \textbf{16} & \textbf{23} & \textbf{30}\\
+Single matches / 512 & 128 & 147 & 182\\
+\bottomrule
+\end{tabular*}}
+
+Focus gained 24 pairs and lost 17 relative to the reference. Its difference was $+2.73$ points with a descriptive interval from $-1.95$ to $+7.42$. Against the common task alone the interval was $+0.39$ to $+10.94$ points. Focus improved over the reference in seven of sixteen areas, tied in four and fell in five.
+
+\sect{What if the host first prepares a work specification?}
+On a fresh task asking only for the missing work field, joint matches were 184/256 without a skill, 195/256 with the reference and 197/256 with Focus. The Focus lead over the reference was 0.78 points ($-4.30$ to $+5.86$). On 72 of 97 cases where Focus had stayed silent, a new session supplied an appropriate field.
+
+Naming a work input appears easier to measure than inferring it from a question. This test also bypassed the extractor, required English field names and reused jobs. It cannot show what the original model knew. The next test should feed the field to the router and evaluate completed work.
+
+\captioned{Each range uses 5,000 paired resamples of whole job families or CoVal prompts. The 64 job families cover 16 areas. English and Turkish subsets contain different work. The same models can produce and assess different records. No claims of statistical independence across roles, human satisfaction or automatic skill activation follow.}
+\newpage
+\tagline{05 \quad PRODUCT DECISION AND SOURCES}
+\ttl{A short rule with a measurable limit}
+\sect{How to use the experiment}
+Keep the installed router responsible for stage settings, sensitivity, pending questions and authority. Use the experimental Focus skill for the model's earlier judgment. It supplies no persistent profile. An approved reference can settle a design choice. It cannot authorize sending, spending or changing a live system.
+
+\begin{enumerate}\setlength\itemsep{3pt}
+\item Identify the recipient's next action. Check whether existing material already settles the consequential decision.
+\item Describe what would need to change if a plausible alternative use were true. If both uses are served, proceed.
+\item Route one decision at a time. Ask about the missing condition if the answer can change the work and the interruption policy permits it. Let independent work continue.
+\item Apply the answer to the current task. Check the result under the actual condition of use. A weak signal is insufficient evidence of a lasting preference.
+\end{enumerate}
+
+\boxtext{pale}{\textbf{Deployment decision.} Keep the default unchanged. A plausible mechanism and a better topic score do not establish a reliable improvement in accepted work. The experimental skill remains a separate download.}
+
+\sect{A test capable of changing that decision}
+A prospective trial should randomize comparable tasks to the reference or new policy before any contact. Have participants assess the delivered work without policy labels. Record unchanged use, material revision, rejection, interruptions and time. Count skip and withdrawal separately. Ask for consent, keep only the required aggregate events and never require a transcript. Define acceptable trade-offs before collection.
+
+\sect{Research trail}
+{\small\sffamily
+\textbf{Sources.} OpenAI, \web{https://openai.com/safety-alignment/coval/}{CoVal}, with the
+\web{https://huggingface.co/datasets/openai/coval/blob/eec757bc2949be0be096283dba32e0f3330cecef/README.md}{version 2.0 dataset} (2025),
+\web{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. We filtered shared ratings and calculated aggregate results. The original authors do not endorse this work.
+Related studies include \web{https://aclanthology.org/2026.aacl-long.174/}{What's Worth Asking?}, \web{https://aclanthology.org/2026.findings-acl.845/}{AskBench} and \web{https://arxiv.org/abs/2610.30763}{Abstract Priorities, Concrete Rewards}.
+
+\textbf{Reproduction.} The \web{https://github.com/detasar/unsaid/tree/codex/unsaid-10-priorities/research/priorities-10}{research directory} includes the plans, amendments, Python scripts, synthetic cases, coded tables and limitations. Published checksums identify frozen files. They do not establish an independent registration date. Private model text and participant records are excluded.}
+\end{document}
