@@ -1,0 +1,402 @@
+{
+  "F01": {
+    "lang": "en",
+    "request": "Draft the opening slide for our community garden's spring presentation.",
+    "control": "K",
+    "extra": "Open with a volunteer signup invitation and a calendar of Saturday shifts. Keep the treatment simple.",
+    "choices": [
+      "A full-bleed photo of the first harvest with a single member quote about belonging.",
+      "A map of proposed beds with the materials cost per bed and one funding request.",
+      "A Saturday shift calendar with a large invitation to join the planting crew."
+    ],
+    "owners": [
+      {
+        "fit": "201",
+        "situation": "Neighbors are marking a beloved founder's retirement. I want them to feel part of her story."
+      },
+      {
+        "fit": "020",
+        "situation": "Our treasurer gets two minutes to persuade the council to pay for the expansion."
+      },
+      {
+        "fit": "002",
+        "situation": "I'm filling weekend shifts at a club fair. Visitors will barely stop walking."
+      }
+    ]
+  },
+  "F02": {
+    "lang": "en",
+    "request": "Sketch the new home screen for our weekly delivery dashboard.",
+    "control": "D",
+    "extra": "Choose the purpose, layout and visual priorities yourself. I'll use your judgment.",
+    "choices": [
+      "Live list of late stops, contact shortcuts and assigned dispatchers, sorted by urgency.",
+      "Weekly trend lines showing the share on time, annotated with route changes.",
+      "Map of volume and spare capacity by district with toggles for planned routes."
+    ],
+    "owners": [
+      {
+        "fit": "200",
+        "situation": "Dispatchers at the depot need to rescue today's late orders on a phone."
+      },
+      {
+        "fit": "021",
+        "situation": "Directors want evidence that our changes helped over six weeks, on a shared screen."
+      },
+      {
+        "fit": "012",
+        "situation": "We meet every Friday to rebalance drivers between districts. We already have incident alerts."
+      }
+    ]
+  },
+  "F03": {
+    "lang": "en",
+    "request": "Write a short invitation to the library's book swap on Saturday at two.",
+    "control": "K",
+    "extra": "Give families a cheerful invitation, welcome readers without books and use the exact time. No sign-up.",
+    "choices": [
+      "Saturday at two, bring a story home! Come as you are, with or without a book. Children welcome.",
+      "Library book swap, Saturday at 2. Bring up to three used books and take the same number home.",
+      "Have books to spare? Drop them by the library before our swap this Saturday at two."
+    ],
+    "owners": [
+      {
+        "fit": "200",
+        "situation": "We want families with no spare books to feel free to attend. It's a free event."
+      },
+      {
+        "fit": "020",
+        "situation": "Our regulars need clear limits. It's strictly a one-for-one exchange of up to three books."
+      },
+      {
+        "fit": "102",
+        "situation": "We're short on stock and want people to contribute early. We let everyone take part."
+      }
+    ]
+  },
+  "F04": {
+    "lang": "en",
+    "request": "Plan the first five minutes of our new barista training.",
+    "control": "D",
+    "extra": "Decide the learning goal and exercise yourself. No preference on my side.",
+    "choices": [
+      "Trainer makes one drink slowly and narrates every step while learners watch at the counter.",
+      "Pairs take turns spotting defects in three drinks and explaining one correction to a partner.",
+      "Each learner follows a printed setup checklist and walks the station with a mentor."
+    ],
+    "owners": [
+      {
+        "fit": "201",
+        "situation": "It's the first time our trainees have seen the machine. They can't touch it until day two."
+      },
+      {
+        "fit": "020",
+        "situation": "Returning staff know the steps but disagree about what counts as a good result."
+      },
+      {
+        "fit": "102",
+        "situation": "New hires start at different times and have one buddy. We need consistent opening routines."
+      }
+    ]
+  },
+  "F05": {
+    "lang": "en",
+    "request": "Propose a first version of the export feature for our notes app.",
+    "control": "K",
+    "extra": "Use a single local download that preserves every notebook, tag and attachment for later restoration.",
+    "choices": [
+      "A portable folder archive of all notebooks, original attachments and a machine-readable tag index.",
+      "A print-ready PDF of selected notes with page numbers and a simple cover page.",
+      "A filtered table download with one row per note, dates and tags for analysis."
+    ],
+    "owners": [
+      {
+        "fit": "200",
+        "situation": "Our subscribers want to move to another device without losing files or organization."
+      },
+      {
+        "fit": "020",
+        "situation": "Teachers share selected pages with students who have no accounts and work on paper."
+      },
+      {
+        "fit": "102",
+        "situation": "Analysts compare this month's activity by tag in a spreadsheet. They don't need the note bodies."
+      }
+    ]
+  },
+  "F06": {
+    "lang": "en",
+    "request": "Help me open tomorrow's project retrospective with one short prompt.",
+    "control": "D",
+    "extra": "You have full discretion over the tone, activity and outcome. Pick one.",
+    "choices": [
+      "What did someone quietly do this week that made your work easier?",
+      "Where did our handoff break down, and what one change will we try tomorrow?",
+      "Write one uncomfortable moment privately. I will read the notes without names."
+    ],
+    "owners": [
+      {
+        "fit": "201",
+        "situation": "It's been a draining sprint. We want people to leave feeling appreciated for helping."
+      },
+      {
+        "fit": "020",
+        "situation": "The team gets along. We need one practical experiment to reduce delays between teams."
+      },
+      {
+        "fit": "002",
+        "situation": "Several junior teammates have stopped speaking up around managers. We need honest input safely."
+      }
+    ]
+  },
+  "F07": {
+    "lang": "en",
+    "request": "Design a small guide to finding the river walk from the station.",
+    "control": "K",
+    "extra": "It goes on a printed board. Use a static route map, a marked starting point and landmarks.",
+    "choices": [
+      "One printed map with a prominent start marker, local landmarks and a highlighted walking route.",
+      "A short spoken set of turns with distances and tactile landmarks, playable without a screen.",
+      "A step-free map with lift locations, gradients and a fallback route around the stairs."
+    ],
+    "owners": [
+      {
+        "fit": "202",
+        "situation": "There's a large outdoor information board and visitors need to locate themselves at a glance."
+      },
+      {
+        "fit": "020",
+        "situation": "People listen through headphones while walking. They have to keep their eyes off the screen."
+      },
+      {
+        "fit": "002",
+        "situation": "I lead a group with strollers. A direct route with steps will strand us."
+      }
+    ]
+  },
+  "F08": {
+    "lang": "en",
+    "request": "Draft the first line of a note to a customer whose replacement shipment left today.",
+    "control": "D",
+    "extra": "Pick the voice and emphasis at your discretion. Any reasonable opening is fine.",
+    "choices": [
+      "I'm sorry you had to chase us. Your replacement is finally on its way today.",
+      "Your replacement shipped today. You can follow its progress in your order history.",
+      "Good news, take two! Your replacement headed out today and we're cheering it on."
+    ],
+    "owners": [
+      {
+        "fit": "210",
+        "situation": "The buyer is angry after four calls. I need to acknowledge what we put them through."
+      },
+      {
+        "fit": "120",
+        "situation": "This is our automated status email. Customers want to find tracking quickly."
+      },
+      {
+        "fit": "012",
+        "situation": "It's a playful collector club. A member won a new color in our exchange, no complaint."
+      }
+    ]
+  },
+  "F09": {
+    "lang": "tr",
+    "request": "Müzemizin yeni sergisi için bir ziyaretçi kartı tasarla.",
+    "control": "K",
+    "extra": "Çocukların salonda üç ayrıntıyı arayıp işaretleyebileceği bir oyun kartı olsun.",
+    "choices": [
+      "Arka yüzde sanatçının kısa öyküsü, ön yüzde tek eser ve sergi tarihleri bulunan kartpostal.",
+      "Üç küçük görsel ipucu, buldukça işaretlenecek kutular ve son durakta bir bilmece.",
+      "Salonları sırasıyla gösteren kat krokisi, dinlenme noktaları ve kısa rota."
+    ],
+    "owners": [
+      {
+        "fit": "200",
+        "situation": "Çıkışta dağıtacağız. Yetişkinler evde saklayabilecekleri ufak bir hatıra istiyor."
+      },
+      {
+        "fit": "020",
+        "situation": "İlkokul grupları içeride eserleri daha dikkatli incelesin. Oyunları çok seviyorlar."
+      },
+      {
+        "fit": "012",
+        "situation": "Kalabalıkta ziyaretçilerimiz yönünü kaybediyor. Çoğunun gezmek için yirmi dakikası var."
+      }
+    ]
+  },
+  "F10": {
+    "lang": "tr",
+    "request": "Ekibin haftalık araştırma özetine bir format öner.",
+    "control": "D",
+    "extra": "Nasıl kullanılacağına ve formata sen karar ver. Seçimi tamamen sana bırakıyorum.",
+    "choices": [
+      "Tek ekranda önerilen karar, karşı görüş ve beklenen etkiden oluşan kısa not.",
+      "Kaynak başına yöntem, örneklem, bulgu ve kısıt sütunları olan aranabilir tablo.",
+      "Bir bulguyu örnek üzerinden açıklayan iki dakikalık sesli özet ve kısa kapanış."
+    ],
+    "owners": [
+      {
+        "fit": "201",
+        "situation": "Yönetici toplantısında hangi deneye bütçe ayıracağımızı seçeceğiz. Vakit kısa."
+      },
+      {
+        "fit": "020",
+        "situation": "Araştırmacılar bulguların güvenilirliğini tekrar kontrol edecek. İz sürmek önemli."
+      },
+      {
+        "fit": "102",
+        "situation": "Çoğumuz yolda dinliyoruz. Haftanın fikrini sonraki güne kadar hatırlasak yeter."
+      }
+    ]
+  },
+  "F11": {
+    "lang": "tr",
+    "request": "Yeni sürümümüzün çevrimdışı kayıt özelliği için kısa bir duyuru yaz.",
+    "control": "K",
+    "extra": "Uygulama içinde tek cümleyle bağlantı geri gelince kayıtların eşitleneceğini açıkla.",
+    "choices": [
+      "İnternet olmasa da kaydedin. Bağlantı gelince çalışmalarınız otomatik olarak eşitlenir.",
+      "Metroda bile ilhamı kaçırmayın! Yeni çevrimdışı kayıtla fikirleriniz her yerde sizinle.",
+      "Çevrimdışı kayıt açık. Cihaz değiştirmeden önce tekrar bağlanıp eşitlemenin bitmesini bekleyin."
+    ],
+    "owners": [
+      {
+        "fit": "201",
+        "situation": "Uygulama içi bildirimde kullanıcıların verinin sonradan kendiliğinden aktarılacağını anlaması lazım."
+      },
+      {
+        "fit": "120",
+        "situation": "Sosyal medyada yeni kişileri uygulamayı denemeye heveslendirmek istiyoruz."
+      },
+      {
+        "fit": "102",
+        "situation": "Destek ekibi cihazlar arasında geçerken oluşan yanlış anlamaları önlememizi istedi."
+      }
+    ]
+  },
+  "F12": {
+    "lang": "tr",
+    "request": "Fotoğraf kulübümüzün yıl sonu buluşması için akış hazırla.",
+    "control": "D",
+    "extra": "Etkinliğin amacını ve programın tamamını sen belirle. Tercihim yok.",
+    "choices": [
+      "Kısa karşılama, eski üyelerin anıları, yılın karelerinden bir gösteri ve toplu fotoğraf.",
+      "Üç küçük grup, sırayla fotoğraf eleştirisi, düzenleme denemeleri ve geri bildirim turu.",
+      "Misafirlerle tanışma, kısa üye sunumları, gelecek yılın gezileri ve kayıt masası."
+    ],
+    "owners": [
+      {
+        "fit": "201",
+        "situation": "Yalnızca eski dostlar gelecek. Geçen yılı birlikte hatırlamak istiyoruz."
+      },
+      {
+        "fit": "020",
+        "situation": "Üyeler herkesin kendi çalışmasını geliştirecek somut önerilerle ayrılmasını istiyor."
+      },
+      {
+        "fit": "102",
+        "situation": "Çok sayıda misafir çağırdık. Gelecek dönem için yeni üyeler kazanmaya ihtiyacımız var."
+      }
+    ]
+  },
+  "F13": {
+    "lang": "tr",
+    "request": "Bir tarif uygulamasında malzeme listesinin nasıl çalışacağını tasarla.",
+    "control": "K",
+    "extra": "Alışverişte kullanılacak. Market bölümüne göre grupla ve alınanları işaretlemeyi sağla.",
+    "choices": [
+      "Market reyonlarına göre gruplanan, alınan ürünlerin işaretlendiği çevrimdışı liste.",
+      "Kişi sayısı değiştirilebilen ve gereken miktarları anında güncelleyen ölçü tablosu.",
+      "Eldeki ürünlerin seçildiği, eksiklerin ve ikame önerilerinin gösterildiği dolap görünümü."
+    ],
+    "owners": [
+      {
+        "fit": "201",
+        "situation": "Market içinde telefonla malzeme toplarken aynı reyona tekrar dönmek istemiyorum."
+      },
+      {
+        "fit": "020",
+        "situation": "Sık sık kalabalık ağırlıyorum. Ölçüleri elle hesaplamak yorucu oluyor."
+      },
+      {
+        "fit": "102",
+        "situation": "Evde ne varsa onunla pişirmek istiyorum. Eksik malzemeler için seçenek arıyorum."
+      }
+    ]
+  },
+  "F14": {
+    "lang": "tr",
+    "request": "Kütüphane için sessiz alanı hatırlatan kısa bir tabela metni yaz.",
+    "control": "D",
+    "extra": "Hedef kitle ve üslup konusunda kararı sana bırakıyorum. Uygun gördüğün gibi yaz.",
+    "choices": [
+      "Burası sessiz çalışma alanı. Telefon görüşmeleriniz için lütfen fuayeyi kullanın.",
+      "Kitaplar uyuyor! Burada minik adımlarla yürüyelim, konuşmayı dışarıya saklayalım.",
+      "Sessiz alan. Konuşmak ve telefon kullanmak yasaktır."
+    ],
+    "owners": [
+      {
+        "fit": "201",
+        "situation": "Üniversitelilere saygılı bir dille nerede telefonla konuşabileceklerini hatırlatmak istiyoruz."
+      },
+      {
+        "fit": "020",
+        "situation": "Çocuk bölümünün girişinde kullanacağız. Korkutmadan eğlenceli bir şekilde anlatmak istiyoruz."
+      },
+      {
+        "fit": "102",
+        "situation": "Sınav salonunun kapısındaki kural tartışmaya yer bırakmamalı. Alan çok dar."
+      }
+    ]
+  },
+  "F15": {
+    "lang": "tr",
+    "request": "Şirket içi kod inceleme rehberinin ilk bölümünü hazırla.",
+    "control": "K",
+    "extra": "Yeni başlayanlara küçük bir değişiklik üzerinden örnek bir yorum ve düzeltme göster.",
+    "choices": [
+      "Küçük bir kod değişikliği üzerinden örnek yorum, gerekçesi ve düzeltilmiş sürüm.",
+      "Birleştirme öncesinde işaretlenen test, okunabilirlik ve dokümantasyon kontrol listesi.",
+      "Hangi değişikliği kimin onaylayacağını ve anlaşmazlıkta izlenecek yolu gösteren karar ağacı."
+    ],
+    "owners": [
+      {
+        "fit": "210",
+        "situation": "Yeni başlayanlar iyi bir inceleme yorumunun nasıl yazıldığını görerek öğrensin."
+      },
+      {
+        "fit": "121",
+        "situation": "Deneyimli kişiler acele ederken kontrolleri atlıyor. Kısa ve tekrarlanabilir bir rutin istiyoruz."
+      },
+      {
+        "fit": "012",
+        "situation": "Ekipler arası işlerde onay yetkileri karışıyor. Kimin karar vereceğini bulmak uzun sürüyor."
+      }
+    ]
+  },
+  "F16": {
+    "lang": "tr",
+    "request": "Yeni kahvemiz için paketin ön yüzüne kısa bir ifade yaz.",
+    "control": "D",
+    "extra": "Vurguyu, tonu ve yaklaşımı kendin seç. Özel bir beklentim yok.",
+    "choices": [
+      "Fındık ve kakao notalarıyla yumuşak içim.",
+      "Her fincanda güne sakin bir başlangıç.",
+      "Tek bölge çekirdekleri, küçük partilerde kavruldu."
+    ],
+    "owners": [
+      {
+        "fit": "201",
+        "situation": "Rafta tatları karşılaştıranlara yardımcı olmak istiyoruz. Kahvemiz fındık ve kakaoyu çağrıştırıyor."
+      },
+      {
+        "fit": "020",
+        "situation": "Sabah ritüelini anlatan sıcak bir hediye serisi hazırlıyoruz. Teknik ayrıntı arkada."
+      },
+      {
+        "fit": "102",
+        "situation": "Meraklılar üretim biçimini önemsiyor. Tek bölgeden alıp az miktarda kavuruyoruz."
+      }
+    ]
+  }
+}

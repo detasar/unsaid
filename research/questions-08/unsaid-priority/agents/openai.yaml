@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unsaid Priority"
+  short_description: "Find the one preference that changes the draft"
+  default_prompt: "Use $unsaid-priority to find the most important unresolved preference before drafting."

@@ -1,0 +1,5 @@
+# A smaller interruption budget
+
+Exploratory follow-up, after seeing the menu totals. Neon suggested using the short rule's question opportunities and conditioning on the availability of an answer. We first checked the latter in the local data. With a usable answer to both G and V, G had 53 immediate acceptances and V had 55 across 55 cells. Conditioning on a post-question outcome is descriptive only.
+
+Spend the 36 R interruptions on either G or I instead of R. Keep B on all R silences. Reuse menu observations for the 34 interruptions shared with V. For the two remaining actor and family pairs, Terra on F01 and F10, obtain new menu choices from Terra only when the input is new. These families already have the same short replies from each of the two responders. Use both assignments and no additional owner information. Preserve all original scores. Compare the resulting policies to R and to the 49-interruption policies. They inherit R's control triggers and any model-specific silences. This is a matched replay with supplemental inference, not an independent trial.
