@@ -1,5 +1,11 @@
 # Changelog
 
+## Documentation and research · 2026-12-15
+
+- Separate the [quickstart](docs/README.md), [examples](docs/examples.md) and [host reference](docs/reference.md) from the homepage. Add a [repository map](CONTRIBUTING.md#repository-map).
+- Index the [research record](research/README.md), including the separate Focus experiment and its scoring limitations.
+- Preserve 0.2.0 download bytes by building from the [original manuals](scripts/manual/README.md). Keep the runtime, skill and AGENTS.md policy unchanged.
+
 ## 0.2.0 — experimental release candidate (2026-12-12)
 
 - Prefer complete regional action matches over wildcard coverage across conjunctions, preserving independent sends and recipient-list identity.

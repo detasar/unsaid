@@ -1,12 +1,7 @@
-# `skills/` — Portable Agent Skill
+# Skill
 
-- **Version:** `0.2.0`
-- **Timestamp:** `2026-12-12`
-- **Branch:** `unsaid`
-- **Rollback:** `git checkout v0.2.0-exp-archive` or `git checkout main`
+[Read SKILL.md](unsaid/SKILL.md) · [Download the ZIP](https://raw.githubusercontent.com/detasar/unsaid/main/dist/v0.2.0/unsaid-skill.zip) · [Quickstart](../docs/README.md)
 
-## Contents Index
+Copy [the unsaid folder](unsaid/) into a supported skills directory. For a host with an instruction field, copy the text below the metadata. Test a clear request and an ambiguous one using [these examples](../docs/examples.md).
 
-| File | Purpose |
-| :--- | :--- |
-| `unsaid/SKILL.md` | Frozen portable instructions. Host support and manual setup are described in the [release guide](../README.md#connect-your-host). |
+This skill gives the assistant instructions. For persistent preferences, a local inbox or MCP, use the [plugin](../docs/README.md#run-the-local-plugin). The experimental [Focus skill](../research/README.md) belongs to a separate study.

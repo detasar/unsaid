@@ -19,7 +19,7 @@ from contextlib import redirect_stdout
 from io import StringIO
 from unittest.mock import patch
 
-from scripts.build_dist import PACKAGE_FILES, build_all, main as build_main
+from scripts.build_dist import PACKAGE_FILES, build_all, main as build_main, package_source_name
 from unsaid import __version__
 from unsaid.brief import format_intent_brief
 from unsaid.detector import analyze_prompt, detect_tier0
@@ -170,7 +170,7 @@ class ReleaseContract(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             base = Path(temporary).resolve()
             source = base / 'source'
-            for name in PACKAGE_FILES:
+            for name in map(package_source_name, PACKAGE_FILES):
                 target = source / name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(root / name, target)
@@ -182,6 +182,20 @@ class ReleaseContract(unittest.TestCase):
             build_all(source, base / 'output')
             with zipfile.ZipFile(base / 'output/unsaid-plugin.zip') as archive:
                 self.assertEqual(set(archive.namelist()), set(PACKAGE_FILES))
+                with zipfile.ZipFile(root / 'dist/v0.2.0/unsaid-plugin.zip') as published:
+                    for name in published.namelist():
+                        if name.endswith('README.md'):
+                            self.assertEqual(archive.read(name), published.read(name), name)
+            manual = source / 'scripts/manual/plugin.md'
+            manual.unlink()
+            (source / 'README.md').write_text('changing homepage')
+            with self.assertRaisesRegex(ValueError, 'Missing package source'):
+                build_all(source, base / 'missing-manual')
+            manual.symlink_to(source / 'README.md')
+            with self.assertRaisesRegex(ValueError, 'Refusing symlink package source'):
+                build_all(source, base / 'linked-manual')
+            manual.unlink()
+            shutil.copyfile(root / 'scripts/manual/plugin.md', manual)
             original = source / 'unsaid'
             original.rename(source / 'real-package')
             original.symlink_to(source / 'real-package', target_is_directory=True)
@@ -308,7 +322,7 @@ assert not Path('missing').exists()
         root = Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory() as temporary:
             source = Path(temporary).resolve() / "source"
-            for name in PACKAGE_FILES:
+            for name in map(package_source_name, PACKAGE_FILES):
                 target = source / name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(root / name, target)

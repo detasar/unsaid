@@ -46,10 +46,12 @@ def _source(root: Path, relative: str) -> Path:
     return path
 
 
-def _iter_tree_files(base: Path, rel_root: Path) -> List[Tuple[str, Path]]:
-    """Collect sorted relative archive paths under ``base``, excluding build/cache/DB noise."""
-    return [(name, _source(rel_root, name)) for name in PACKAGE_FILES
-            if name.startswith(base.relative_to(rel_root).as_posix() + "/")]
+def package_source_name(member: str) -> str:
+    """Keep the shipped manuals independent of the repository's navigation pages."""
+    path = Path(member)
+    if path.name == "README.md":
+        return f"scripts/manual/{path.parent.name or 'plugin'}.md"
+    return member
 
 
 def _write_deterministic_zip(out_zip: Path, entries: Iterable[Tuple[str, bytes]]) -> str:
@@ -106,20 +108,10 @@ def build_all(root: Path, out_dir: Path) -> Dict[str, str]:
     ]
 
     # 2. unsaid-plugin.zip
-    plugin_pairs: List[Tuple[str, Path]] = []
-    for folder in ("unsaid", "hooks", "plugins", "skills", "integrations"):
-        plugin_pairs.extend(_iter_tree_files(root / folder, root))
-    for top_name in ("README.md", "LICENSE"):
-        top_path = _source(root, top_name)
-        if top_path.exists() and not os.path.islink(top_path):
-            plugin_pairs.append((top_name, top_path))
-    seen = set()
-    plugin_entries: List[Tuple[str, bytes]] = []
-    for arcname, src in sorted(plugin_pairs, key=lambda item: item[0]):
-        if arcname in seen:
-            continue
-        seen.add(arcname)
-        plugin_entries.append((arcname, src.read_bytes()))
+    plugin_entries = [
+        (name, _source(root, package_source_name(name)).read_bytes())
+        for name in PACKAGE_FILES
+    ]
 
     # 3. unsaid-agents-md.zip
     agents_entries = [

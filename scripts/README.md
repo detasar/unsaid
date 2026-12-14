@@ -1,13 +1,17 @@
-# `scripts/` — Build & Release Automation
+# Build the downloads
 
-- **Version:** `0.2.0`
-- **Timestamp:** `2026-12-12`
-- **Branch:** `unsaid`
-- **Rollback:** `git checkout v0.2.0-exp-archive` or `git checkout main`
+[Contributing](../CONTRIBUTING.md) · [Published packages](../dist/v0.2.0/) · [Frozen manuals](manual/README.md)
 
-## Contents Index
+From the repository root, use a temporary destination. This keeps the reviewed archives intact.
 
-| File | Purpose |
-| :--- | :--- |
-| `__init__.py` | Marks `scripts` as an importable Python package for tests and automation. |
-| `build_dist.py` | Deterministic builder generating `dist/v0.2.0/unsaid-skill.zip`, `dist/v0.2.0/unsaid-plugin.zip`, `dist/v0.2.0/unsaid-agents-md.zip`, and `dist/v0.2.0/SHA256SUMS.txt`. |
+```sh
+tmp=$(mktemp -d)
+out=$(cd "$tmp" && pwd -P)
+python3 -B scripts/build_dist.py "$out"
+diff -u dist/v0.2.0/SHA256SUMS.txt "$out/SHA256SUMS.txt"
+(cd "$out" && shasum -a 256 -c SHA256SUMS.txt)
+```
+
+[build_dist.py](build_dist.py) has a fixed file list, timestamps, permissions, ordering and storage method. It refuses symbolic links in required sources and output paths. The skill and project rules ship separately and inside the plugin. Each manual in the plugin comes from [manual/](manual/README.md).
+
+Without an argument the builder writes to `dist/v0.2.0/`. Keep the historical archives in the parent directory unchanged.

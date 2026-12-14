@@ -1,21 +1,10 @@
-# `plugins/` — Host Plugin Manifests
+# Host templates
 
-- **Version:** `0.2.0`
-- **Timestamp:** `2026-12-12`
-- **Branch:** `unsaid`
-- **Rollback:** `git checkout v0.2.0-exp-archive` or `git checkout main`
+[Setup and activation checks](../docs/integrations.md#host-templates) · [Hook scope](../docs/reference.md#hook-scope)
 
-## Contents Index
+| Host | Manifest | Optional events | Tool server |
+| --- | --- | --- | --- |
+| Antigravity | [plugin.json](antigravity/plugin.json) | [hooks.json](antigravity/hooks.json) | [mcp_config.json](antigravity/mcp_config.json) |
+| Claude Code and Codex CLI | [plugin.json](universal/plugin.json) | [hooks.json](universal/hooks.json) | [mcp.json](universal/mcp.json) |
 
-| Folder / File | Target Host | Purpose |
-| :--- | :--- | :--- |
-| `antigravity/plugin.json` | Google Antigravity | Native plugin manifest (`unsaid`). |
-| `antigravity/hooks.json` | Google Antigravity | `PreInvocation` + `PreToolUse` lifecycle hook wiring. |
-| `antigravity/mcp_config.json` | Google Antigravity | Stdio MCP server configuration (`python3 -B -m unsaid mcp`). |
-| `universal/plugin.json` | OpenAI Codex CLI / Claude Code | Portable plugin manifest (`unsaid`). |
-| `universal/hooks.json` | OpenAI Codex CLI / Claude Code | `UserPromptSubmit`, `PostToolUse`, `PreToolUse` lifecycle hooks. |
-| `universal/mcp.json` | OpenAI Codex CLI / Claude Code | Stdio MCP server configuration. |
-
-These are **0.2.0 experimental release** templates. Installation does not prove activation. Register MCP and wire only host-supported hooks and verify a real host invocation. See the [host guide](../README.md#connect-your-host).
-
-Read the [release diagnostics](https://github.com/detasar/unsaid/blob/main/eval/results/UNSAID_020_DIAGNOSTICS.md), [preprint](https://github.com/detasar/unsaid/blob/main/eval/results/unsaid-020.pdf) and [chart](https://github.com/detasar/unsaid/blob/main/eval/results/unsaid-020-chart.png). The preprint is not arXiv-submitted or peer reviewed. Earlier measurements remain in the [historical evidence index](https://github.com/detasar/unsaid/blob/main/eval/results/README.md).
+These templates illustrate the intended wiring. The [installer](../unsaid/installer.py) generates commands for the retained plugin directory and a separate TOML snippet for Codex. Inspect the actual paths, register supported events and verify a real invocation. File presence alone tells you nothing about host activation.

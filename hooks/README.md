@@ -1,22 +1,17 @@
-# `hooks/` — Cross-Host Lifecycle Hooks
+# Lifecycle hooks
 
-- **Version:** `0.2.0`
-- **Timestamp:** `2026-12-12`
-- **Branch:** `unsaid`
-- **Rollback:** `git checkout v0.2.0-exp-archive` or `git checkout main`
+[Connect a host](../docs/integrations.md) · [Scope and fallback](../docs/reference.md#hook-scope) · [Tests](../tests/test_hooks_and_mcp.py)
 
-## Contents Index
+Both scripts accept host JSON on stdin and return advice on stdout. Keep the host’s normal approval checks.
 
-| File | Purpose |
-| :--- | :--- |
-| `antigravity_hook.py` | Antigravity camelCase `PreInvocation` (`invocationNum==0` prompt analysis + `invocationNum>0` once-only async reply injection) and `PreToolUse` safety gate. |
-| `universal_hook.py` | Codex CLI & Claude Code `UserPromptSubmit`, `PostToolUse`, and `PreToolUse` handler that reads real `stdin` prompt text and injects concise dynamic briefs only when needed. |
+| Adapter | Events handled |
+| --- | --- |
+| [Universal](universal_hook.py) | `UserPromptSubmit`, `PostToolUse`, `PreToolUse` |
+| [Antigravity](antigravity_hook.py) | `PreInvocation` and `PreToolUse` |
 
-## Explicit host scope
+## Isolate independent work
 
-Both consumers accept top-level `job`, `job_key` or `jobKey`, and optional `decision` when a job is present. The integration supplies these IDs; they are never inferred from prompt text, tool arguments or quoted data. Aliases must agree and each ID must pass ledger ID validation. Missing IDs retain the conservative unscoped contract. Invalid, empty or conflicting IDs deliver no replies and return a generic scope question before a tool step, without stored question text.
-
-Universal event example (use `toolCall: {"name":"write_file","args":{}}` instead of `tool_name`/`tool_input` for Antigravity):
+Suppose publishing the edition is waiting on a recipient. This universal event identifies an independent summary step.
 
 ```json
 {
@@ -28,6 +23,6 @@ Universal event example (use `toolCall: {"name":"write_file","args":{}}` instead
 }
 ```
 
-While `edition/recipient` holds publication, this separately tagged summary step can continue. A different tagged job, such as `budget`, is also independent. A matching `edition/recipient` gate still applies with an unknown tool name or stale revision hint; a job alone conservatively gates risky calls within that job. Reply events use the same validated tags and only consume matching replies, in batches of at most four.
+For Antigravity, supply `"toolCall": {"name":"write_file","args":{}}` in place of `tool_name` and `tool_input`. Only trusted top-level tags can scope jobs. The same recipient decision stays on hold even if the tool name changes. A job alone conservatively gates risky calls within that job.
 
-Hosts must check authority and retain their normal approval flow: plugin records are advisory, not consent. Use a separate ledger for each concurrent job if the integration cannot tag work.
+Reply events deliver up to four matching replies at a time. Empty, invalid or conflicting tags expose no stored question text and consume no replies. Use separate ledgers if your host cannot reliably tag concurrent jobs.
