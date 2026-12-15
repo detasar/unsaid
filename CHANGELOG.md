@@ -2,6 +2,8 @@
 
 ## Documentation and research · 2026-12-15
 
+- Publish [Study 11](https://github.com/detasar/unsaid/tree/b23e8ebfa55b3ef3fc235a5d4a990c6e2c61be28/research/delivery-11) with paired file checks, a four-model comparison, Luna follow-ups and a blind review exercise. The released skill and plugin are unchanged.
+- Show how one question changes a board presentation on the homepage, with separate desktop and mobile illustrations.
 - Separate the [quickstart](docs/README.md), [examples](docs/examples.md) and [host reference](docs/reference.md) from the homepage. Add a [repository map](CONTRIBUTING.md#repository-map).
 - Index the [research record](research/README.md), including the separate Focus experiment and its scoring limitations.
 - Preserve 0.2.0 download bytes by building from the [original manuals](scripts/manual/README.md). Keep the runtime, skill and AGENTS.md policy unchanged.

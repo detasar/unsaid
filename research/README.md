@@ -1,6 +1,22 @@
 # Unsaid research
 
-[Home](../README.md) · [Release evidence](#release-evidence) · [Study guide](#study-guide) · [Reproduction](#reproduce-study-10)
+[Home](../README.md) · [Release evidence](#release-evidence) · [Study guide](#study-guide) · [Reproduce Study 11](https://github.com/detasar/unsaid/tree/b23e8ebfa55b3ef3fc235a5d4a990c6e2c61be28/research/delivery-11#reproduce-the-scores)
+
+## Can someone use the file unchanged?
+
+**Study 11** tested four models on 64 short English and Turkish orders. Each order fit two people who needed different results. We checked the exact files against both sets of requirements. These were fictional assignments. No person rated or used a delivery.
+
+| Instructions | Uses that passed / 512 | Questions / 256 |
+| --- | ---: | ---: |
+| No skill | 433 | 199 |
+| Unsaid 0.2.0 | 436 | 196 |
+| Focus candidate | 446 | 214 |
+
+The released skill gained three uses. Its lead disappeared on a repeat subset. Focus gained thirteen with fifteen more questions. Removing one subjective task family cut that gain to five. Neither result supports changing the default.
+
+**Where the work went wrong.** In 68 of 256 decisions with the released skill, the assistant never learned which use mattered. Under the paired design that cost at least 68 of the 76 missed uses. Eight more were lost in delivery.
+
+[Read the paper](https://github.com/detasar/unsaid/blob/b23e8ebfa55b3ef3fc235a5d4a990c6e2c61be28/research/delivery-11/report.pdf) · [Results by model](https://github.com/detasar/unsaid/blob/b23e8ebfa55b3ef3fc235a5d4a990c6e2c61be28/research/delivery-11/RESULTS.md) · [Download the interactive chart](https://raw.githubusercontent.com/detasar/unsaid/b23e8ebfa55b3ef3fc235a5d4a990c6e2c61be28/research/delivery-11/explore.html) · [Blind review exercise](https://github.com/detasar/unsaid/blob/b23e8ebfa55b3ef3fc235a5d4a990c6e2c61be28/research/delivery-11/HUMAN.md)
 
 ## What makes a good answer unusable?
 
@@ -33,6 +49,7 @@ The questions changed over time. Each link opens its preserved evidence. Scores 
 
 | Record | Research question |
 | --- | --- |
+| [11 · Delivery](https://github.com/detasar/unsaid/tree/b23e8ebfa55b3ef3fc235a5d4a990c6e2c61be28/research/delivery-11) | Does the file meet the recipient’s needs without edits? |
 | [10 · Priorities](https://github.com/detasar/unsaid/tree/8b073e99edb8951d949a3de1837c925f8e332e16/research/priorities-10) | Can a model identify the deciding difference before offering examples? |
 | [09 · Examples](https://github.com/detasar/unsaid/tree/8b073e99edb8951d949a3de1837c925f8e332e16/research/examples-09) | Can two small previews help someone express a preference? |
 | [08 · Questions](https://github.com/detasar/unsaid/tree/8b073e99edb8951d949a3de1837c925f8e332e16/research/questions-08) | Which single answer would change the work most? |
@@ -48,7 +65,7 @@ The questions changed over time. Each link opens its preserved evidence. Scores 
 2. Open the [pinned study folder](https://github.com/detasar/unsaid/tree/8b073e99edb8951d949a3de1837c925f8e332e16/research/priorities-10). Follow its offline instructions from that revision. The notebook includes checksums, coded observations and the report source. Recounting the records makes no live model calls.
 3. To explore the candidate separately, inspect the [skill text](https://github.com/detasar/unsaid/blob/8b073e99edb8951d949a3de1837c925f8e332e16/research/priorities-10/unsaid-focus/SKILL.md) or download the [Focus skill ZIP](https://raw.githubusercontent.com/detasar/unsaid/8b073e99edb8951d949a3de1837c925f8e332e16/research/priorities-10/unsaid-focus.zip). Copy the extracted folder to a supported skills directory and invoke `$unsaid-focus`. The planning experiment used a separate [instrument](https://github.com/detasar/unsaid/blob/8b073e99edb8951d949a3de1837c925f8e332e16/research/priorities-10/detect.py). Installing the skill alone does not reproduce that intervention.
 
-The next test should measure whether people can use the delivered work unchanged, with consent and a fixed budget for interruptions.
+[Study 11](https://github.com/detasar/unsaid/tree/b23e8ebfa55b3ef3fc235a5d4a990c6e2c61be28/research/delivery-11) follows this question through to file delivery. Measuring how much people actually edit their own work remains open.
 
 ## Release evidence
 
