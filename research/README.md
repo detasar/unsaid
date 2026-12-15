@@ -1,6 +1,22 @@
 # Unsaid research
 
-[Home](../README.md) · [Release evidence](#release-evidence) · [Study guide](#study-guide) · [Reproduce Study 11](https://github.com/detasar/unsaid/tree/b23e8ebfa55b3ef3fc235a5d4a990c6e2c61be28/research/delivery-11#reproduce-the-scores)
+[Home](../README.md) · [Release evidence](#release-evidence) · [Study guide](#study-guide) · [Reproduce Study 12](https://github.com/detasar/unsaid/blob/834566202b34cc434715f33517ac277e4f6b2279/research/intervention-12/DATA.md)
+
+## When should an assistant ask?
+
+Two venues can appear on a flyer. One has more seats and a shorter walk. Both priorities lead to the same choice. Move the smaller venue closer and the client's preference now changes the name on the flyer.
+
+**Study 12** gave four assistants the same contact budget. Each had four slots per group of twelve orders. After excluding incomplete panels across every condition, each model retained 20 slots. Only 76 of 80 contacts could target unresolved choices.
+
+| Instructions | Well-placed contacts / 80 | Questions earning a simulated reply / 80 |
+| --- | ---: | ---: |
+| No skill | 75 | 63 |
+| Unsaid 0.2.0 | 75 | 60 |
+| Focus candidate | 74 | 59 |
+
+Selection was close to the ceiling. The candidate gained no clear advantage. A separate replay covers all 96 orders at 32 slots per model. The jobs were fictional. No participants rated the work. The downloads remain unchanged.
+
+[Read the paper](https://github.com/detasar/unsaid/blob/834566202b34cc434715f33517ac277e4f6b2279/research/intervention-12/report.pdf) · [Results and exclusions](https://github.com/detasar/unsaid/blob/834566202b34cc434715f33517ac277e4f6b2279/research/intervention-12/RESULTS.md) · [Try the offline explorer](https://raw.githubusercontent.com/detasar/unsaid/834566202b34cc434715f33517ac277e4f6b2279/research/intervention-12/explore.html) · [Reproduce](https://github.com/detasar/unsaid/blob/834566202b34cc434715f33517ac277e4f6b2279/research/intervention-12/DATA.md)
 
 ## Can someone use the file unchanged?
 
@@ -49,6 +65,7 @@ The questions changed over time. Each link opens its preserved evidence. Scores 
 
 | Record | Research question |
 | --- | --- |
+| [12 · Intervention](https://github.com/detasar/unsaid/tree/834566202b34cc434715f33517ac277e4f6b2279/research/intervention-12) | Which missing decisions deserve a question under an equal budget? |
 | [11 · Delivery](https://github.com/detasar/unsaid/tree/b23e8ebfa55b3ef3fc235a5d4a990c6e2c61be28/research/delivery-11) | Does the file meet the recipient’s needs without edits? |
 | [10 · Priorities](https://github.com/detasar/unsaid/tree/8b073e99edb8951d949a3de1837c925f8e332e16/research/priorities-10) | Can a model identify the deciding difference before offering examples? |
 | [09 · Examples](https://github.com/detasar/unsaid/tree/8b073e99edb8951d949a3de1837c925f8e332e16/research/examples-09) | Can two small previews help someone express a preference? |
