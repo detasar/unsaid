@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Unsaid · Files that worked unchanged</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7fc;color:#201e3d;font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:995px;margin:auto;padding:32px}header,.filters,.labels,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}header{padding-bottom:18px;border-bottom:1px solid #deddee;font-size:14px}header strong{font-size:19px;color:#6445d5}.tag{background:#ece8fc;padding:5px 12px;border-radius:18px;color:#483595;font-size:13px}h1{font:600 clamp(36px,5vw,60px)/1.06 Georgia,serif;letter-spacing:-.034em;margin:36px 0 16px}p{margin:0;color:#575570;max-width:760px}.filters{margin:26px 0 14px}label{font-weight:550;font-size:14px}select{font:inherit;padding:10px 26px 10px 10px;border:1px solid #b7b4d1;border-radius:9px;color:inherit;background:white;margin-left:8px}input{accent-color:#684dd9;width:17px;height:17px;vertical-align:middle}section{border:1px solid #e1e0ef;border-radius:17px;background:#fff;padding:26px 30px;margin-bottom:16px;box-shadow:0 4px 14px #26175405}h2{font-size:19px;line-height:1.35;margin:0 0 12px}.labels{margin:0 0 21px}.labels h2{margin:0}small{color:#575570;font-size:13px}.data{margin:18px 0}.top{display:flex;gap:10px;justify-content:space-between;font-variant-numeric:tabular-nums}.top b{font-weight:640}.track{height:14px;overflow:hidden;display:flex;border-radius:6px;margin:7px 0;background:#efebf5}.track span{background:var(--fill)}.score{font-weight:660}.change{border-top:1px solid #e4e2f1;margin-top:24px;padding:18px 0 0}.change strong{color:#6241cb}.split{display:grid;grid-template-columns:1fr 1fr;gap:22px}.split div{padding:18px;border-radius:12px;background:#f4f1ff}.split b{font:650 36px/1.2 Georgia,serif;color:#5439b4}.split h3{font-size:15px;margin:5px 0}.split p,footer{font-size:14px}footer{margin:22px 0;color:#5e5a71}a{color:#583ec2}#limit{margin-top:17px;font-size:14px}@media(max-width:650px){main{padding:18px}section{padding:18px}h1{margin-top:27px}.labels{gap:6px}.top{font-size:14px}.split{grid-template-columns:1fr;gap:10px}select{margin-left:0;max-width:100%;display:block}header{gap:6px}.tag{font-size:12px}.score{white-space:nowrap}}
+</style></head><body><main>
+<header><strong>Unsaid.</strong><span>Study 11 &nbsp; / &nbsp; 15 Dec 2026</span><span class="tag">Automated file tests</span></header>
+<h1>Could they use the file unchanged?</h1>
+<p>Two clients gave the same brief but needed different outcomes. Each assistant had one chance to ask. These are checks against fictional requirements. No person rated these files.</p>
+<div class="filters"><label>Model <select id="actor"><option value="all">All four models</option><option value="A">GPT-6.3 Astra</option><option value="L">GPT-6 Luna</option><option value="T">GPT-6.1 Terra</option><option value="G">Gemini 4 Hydrogen Medium</option></select></label><label><input type="checkbox" id="omit"> Exclude the subjective event cards</label></div>
+<section aria-live="polite"><div class="labels"><h2>Passed without edits</h2><small id="size"></small></div><div id="bars"></div><p id="delta" class="change"></p></section>
+<section aria-live="polite"><h2 id="losstitle">Where the released skill lost uses</h2>
+<div class="split"><div><b id="info"></b><h3>Missing information</h3><p>Each unresolved pair must lose at least one use because both clients receive an identical file.</p></div><div><b id="execution"></b><h3>Additional file failures</h3><p>The remaining gap from the best possible score given the replies the assistant obtained.</p></div></div>
+<p id="limit"></p></section>
+<footer>64 jobs · English and Turkish · Two uses per job <a href="https://github.com/detasar/unsaid/tree/codex/unsaid-11-delivery/research/delivery-11">Methods and data ↗</a></footer>
+</main><script>
+const data={"all0":[[433,199,188,256],[436,196,188,256],[446,214,205,256],[414,191,171,256]],"all1":[[396,188,182,224],[399,188,183,224],[401,198,192,224],[375,177,164,224]],"A0":[[111,56,51,64],[119,58,56,64],[120,58,57,64],[116,58,54,64]],"A1":[[103,56,51,56],[109,56,54,56],[110,56,55,56],[106,56,52,56]],"L0":[[86,31,29,64],[83,26,24,64],[89,44,39,64],[80,31,24,64]],"L1":[[77,28,27,56],[75,26,24,56],[76,38,34,56],[70,27,22,56]],"T0":[[112,48,48,64],[113,52,50,64],[112,48,48,64],[105,42,41,64]],"T1":[[104,48,48,56],[105,50,50,56],[104,48,48,56],[96,40,40,56]],"G0":[[124,64,60,64],[121,60,58,64],[125,64,61,64],[113,60,52,64]],"G1":[[112,56,56,56],[110,56,55,56],[111,56,55,56],[103,54,50,56]]};
+const names=['No skill','Unsaid 0.2.0','Focus candidate','Generic care'],colors=['#637389','#6849db','#078377','#987135'];
+const get=id=>document.getElementById(id);
+function render(){
+ const all=get('actor').value==='all',cut=get('omit').checked;
+ const set=data[get('actor').value+Number(cut)], n=set[0][3];
+ get('size').textContent=n+' model–job pairs · '+n*2+' uses';
+ get('bars').innerHTML=set.map(([success,questions,answered],i)=>{
+  let rate=success*50/n;
+  return '<div class="data"><div class="top"><b>'+names[i]+'</b><span class="score">'+success+' / '+(2*n)+'　'+rate.toFixed(2)+'%</span></div><div class="track"><span style="--fill:'+colors[i]+';width:'+rate+'%"></span></div><small>'+questions+' questions · '+answered+' matched replies</small></div>'
+ }).join('');
+ const diff=set[1][0]-set[0][0],word=diff===0?'the same number of':Math.abs(diff)+(diff>0?' more':' fewer');
+ get('delta').innerHTML='<strong>Unsaid 0.2.0</strong> produced '+word+' successful uses compared with the baseline. '+(all?(cut?'After excluding the cards, the difference is +0.67 percentage points. The resampling range is −0.22 to +1.79.':'The difference is +0.59 percentage points. The family resampling range is −0.20 to +1.56.'):'Single-model results are descriptive. Try another model to see how the pattern changes.');
+ get('info').textContent=n-set[1][2];get('execution').textContent=n+set[1][2]-set[1][0];
+ get('limit').textContent='The released skill could pass at most '+(n+set[1][2])+' of '+2*n+' uses with the information it received. This bound depends on the paired design. '+(cut?'The excluded cards allowed two approved messages.':'The event cards are sensitive to how strictly a preference is scored.');
+}
+get('actor').onchange=render;get('omit').onchange=render;render();
+</script></body></html>

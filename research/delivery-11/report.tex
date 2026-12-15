@@ -1,0 +1,155 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{tgpagella}
+\usepackage{sourcesanspro}
+\usepackage[a4paper,left=22mm,right=22mm,top=24mm,bottom=23mm,headheight=16pt]{geometry}
+\usepackage{microtype,booktabs,array,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{1E1C38}
+\definecolor{teal}{HTML}{5741B3}
+\definecolor{muted}{HTML}{405D65}
+\definecolor{rust}{HTML}{984520}
+\definecolor{pale}{HTML}{F0EEFC}
+\definecolor{tint}{HTML}{F9EFE9}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Can They Use It Unchanged?},pdfauthor={Unsaid Research}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\pdfsuppressptexinfo=15\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{teal}\sffamily\bfseries UNSAID \enspace / \enspace RESEARCH}
+\fancyhead[R]{\small\color{muted}\sffamily 11 \enspace / \enspace 15 DECEMBER 2026}
+\fancyfoot[L]{\color{muted}\small\sffamily Research note \enspace $\cdot$ \enspace Exploratory results}
+\fancyfoot[R]{\color{teal}\sffamily\bfseries \thepage\enspace / \enspace 5}
+\renewcommand{\headrulewidth}{.7pt}
+\renewcommand{\footrulewidth}{.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\linespread{1.07}\selectfont
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.19}
+\newcommand{\tagline}[1]{\par{\color{rust}\sffamily\bfseries\small #1\par}}
+\newcommand{\ttl}[1]{\par{\color{ink}\fontsize{25}{28}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{7pt}{\color{teal}\sffamily\bfseries\fontsize{14}{16}\selectfont #1\par}\nopagebreak}
+\newcommand{\boxtext}[2]{\par\addvspace{5pt}\begingroup\setlength{\fboxsep}{11pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\sffamily #2}}\endgroup\par}
+\newcommand{\captioned}[1]{\par{\small\color{muted}\sffamily #1\par}}
+\newcommand{\barrow}[4]{\makebox[43mm][l]{\small\sffamily #1}{\color{#4}\rule{#2mm}{8pt}}\hspace{6pt}{\sffamily\bfseries #3\%}\par}
+\newcommand{\web}[2]{\href{#1}{\textbf{#2}}}
+\newcommand{\measures}[2]{\begin{minipage}[t]{.31\linewidth}{\color{teal}\sffamily\bfseries\fontsize{26}{28}\selectfont #1\par}\vspace{3pt}{\small\sffamily #2\par}\end{minipage}}
+\begin{document}
+\color{ink}
+\tagline{11 \enspace / \enspace FILE DELIVERY AND USER INTENT}
+\ttl{Can They Use It Unchanged?}
+{\sffamily\large A paired study of clarification and file delivery across four language models\par}
+\vspace{3pt}
+
+\measures{84.57\%}{No skill\\433 of 512 uses}\hfill
+\measures{85.16\%}{Released skill\\436 of 512 uses}\hfill
+\measures{87.11\%}{Focus candidate\\446 of 512 uses}
+
+\sect{Abstract}
+A useful clarification should change what a person can do with the finished work. We tested this claim with 64 fictional jobs in English and Turkish. Each job had two clients with incompatible requirements and the same visible brief. Each assistant could ask one question. We then used the returned files without manual correction.
+
+Adding the released Unsaid skill produced three more successful uses and three fewer contacts than the common host alone. The difference was 0.59 percentage points, with a family resampling range of $-0.20$ to $+1.56$. The Focus candidate gained 13 uses and required 15 additional contacts. Most of the apparent gain came from a task family whose acceptance criterion was open to challenge.
+
+\boxtext{pale}{\textbf{Interpretation.} The default skill did not show a reliable overall advantage. Each use represents a file check against a fictional requirement. No human participant has rated the delivered work in this study.}
+
+\sect{Why the endpoint changed}
+Earlier work measured whether the assistant named a relevant unanswered question. A question can earn credit while leaving the file unusable. Conversely, an assistant can choose the correct answer without asking. We therefore made the downstream consumer, the recipient's intended use and the cost of contact separate observations.
+
+\captioned{Unsaid Research \enspace $\cdot$ \enspace 15 December 2026. Technical report and prospective local protocol with follow-up analyses. No peer review or arXiv submission. Companion data include fictional inputs and coded results.}
+
+\newpage
+\tagline{01 \enspace / \enspace DESIGN}
+\ttl{The same brief can require two files}
+\boxtext{tint}{\textbf{A date on a legacy schedule reads 01/11/2027.} One client means 1 November and another means 11 January. The receiving system requires ISO dates. Both strings can be formatted correctly. One answer cannot satisfy both clients.}
+
+\sect{Orders and interventions}
+Each model received eight orders per family, four in English and four in Turkish. The families covered group totals, ranked choices, schedules, captions, event copy, database queries, playlists and date conversion. The two hidden needs had equal weight. We intentionally oversampled cases where asking could help.
+
+The common host allowed one short question or silence. B used that host alone. S added the distributed 0.2.0 instructions. F added the Focus research text. P added general work-quality guidance, approximately matched to S in length. The model received a policy as text. We did not run a resident plugin, notification service or memory system.
+
+\sect{From question to delivery}
+Two readers, Luna and Terra, saw the proposed question, the brief and the two customer replies, with the actor and condition hidden. They considered whether both replies would directly answer the same focused question. Opposite reply orders reduced a fixed position cue. Agreement on yes unlocked the corresponding answer. Otherwise the two customers supplied the same information.
+
+The assistant then delivered the actual file contents in a new session with the relevant history. When the inputs matched, we used one file for both clients. For a matched question we generated two separate responses. A file had to pass the specified parser and content checks without repair.
+
+\sect{Unit of analysis}
+A job contributes the average of its two outcomes. Each policy covers 256 model--job pairs and 512 possible uses. We resampled the eight families together with all paired outcomes 10,000 times using seed 11011. The percentile ranges are descriptive. Only eight families, shared templates and batch effects limit generalization.
+
+\newpage
+\tagline{02 \enspace / \enspace PRIMARY OUTCOME}
+\ttl{An average hides opposite effects}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\textsf{Uses passing out of 128} & \textsf{B} & \textsf{S} & \textsf{F} & \textsf{P} & \textsf{S minus B}\\
+\midrule
+GPT-6.3 Astra & 111 & 119 & 120 & 116 & $+8$\\
+GPT-6 Luna & 86 & 83 & 89 & 80 & $-3$\\
+GPT-6.1 Terra & 112 & 113 & 112 & 105 & $+1$\\
+Gemini 4 Hydrogen Medium & 124 & 121 & 125 & 113 & $-3$\\
+\midrule
+\textbf{Total out of 512} & \textbf{433} & \textbf{436} & \textbf{446} & \textbf{414} & \textbf{+3}\\
+\bottomrule
+\end{tabular*}
+\captioned{B = common host. S = released Unsaid. F = Focus. P = generic care. No missing observations in this table. Comparisons across providers are descriptive.}
+
+\sect{Paired changes}
+S improved 29 model--job pairs and worsened 25. F improved 27 and worsened 17 against B. The estimated F difference was $+2.54$ points with a range from $-1.56$ to $+6.84$. Relative to S, the F difference was $+1.95$ points with a range from $-1.95$ to $+6.25$. Generic care produced 19 fewer successes than B. That comparison cannot isolate the causal effect of instruction length.
+
+\sect{The cost of a useful answer}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \textsf{Contacts} & \textsf{Words} & \textsf{Useful replies} & \textsf{Both uses passed}\\
+\midrule
+B & 199 & 1,952 & 188 & 183\\
+S & 196 & 1,907 & 188 & 186\\
+F & 214 & 2,187 & 205 & 194\\
+P & 191 & 1,811 & 171 & 167\\
+\bottomrule
+\end{tabular*}
+\captioned{Each condition had 256 opportunities to contact someone. A useful reply means both readers accepted the question. Word counts measure proposed contact volume. No reading time or annoyance rating was observed.}
+
+\boxtext{pale}{\textbf{Repeated subset.} On 16 jobs across all models, the no-skill counts were 109, 112 and 114 out of 128. The released skill scored 111, 113 and 103. Its small initial lead did not hold in the third run.}
+
+\newpage
+\tagline{03 \enspace / \enspace ERROR ANALYSIS}
+\ttl{Was the missing choice recoverable?}
+If a policy obtains $r$ useful replies, it can pass at most $256+r$ uses. Every unresolved pair shares one file and cannot satisfy both reference outputs. This gives an exact bound for these instruments. A model may still produce a file that serves neither client.
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \textsf{Upper bound} & \textsf{Passed} & \textsf{Lost to ambiguity} & \textsf{Gap below bound}\\
+\midrule
+B & 444 & 433 & 68 & 11\\
+S & 444 & 436 & 68 & 8\\
+F & 461 & 446 & 51 & 15\\
+P & 427 & 414 & 85 & 13\\
+\bottomrule
+\end{tabular*}
+
+\sect{A closer look at Luna}
+On Luna, S obtained five fewer useful replies than B. The gap below the attainable score narrowed by two uses. Together these account for the three-use decline in the main comparison. They cannot tell us why a model chose silence or generated a particular file.
+
+With the intended use supplied in advance, B passed 30/32 on Luna and S passed 25/32. Three other actors passed all 32 under both policies. In a follow-up with single-file delivery on Luna, B again achieved 30 and S achieved 25, but only two S failures repeated on the same jobs. Three new grouped runs gave B scores of 32, 26 and 30, and S scores of 32, 30 and 29. Isolating jobs did not remove the original deficit.
+
+\sect{Does removing instructions help?}
+A second follow-up fixed every Luna Focus question and reply. With full correspondence, fresh delivery calls passed 96/128 with Focus and 100 without. Passing only the settled note gave 97 with Focus and 95 without. The direction reversed. Repeating full correspondence alone moved the initial 89 successes to 96. We cannot justify a general handoff rule from this evidence.
+
+\captioned{These two analyses were selected after observing Luna's results. They used the same jobs, kept the existing evidence and added new calls.}
+
+\newpage
+\tagline{04 \enspace / \enspace VALIDITY AND NEXT STEPS}
+\ttl{Where the evidence ends}
+\sect{A defensible alternative}
+An event-card brief supplied two approved lines. One helped visitors find the event and the other invited registrations. A person could reasonably accept either in some contexts. The primary measure enforced the designated choice. Independent review flagged this as an especially strong assumption.
+
+Dropping that family gave 396, 399, 401 and 375 successful uses out of 448 for B, S, F and P. The Focus advantage over B dropped from thirteen to five uses. Its revised difference was $+1.12$ points, with a range of $-2.68$ to $+5.13$. We retained the original outcomes and published both calculations.
+
+\sect{Measurement checks}
+Both readers accepted 64 direct controls and rejected 64 generic requests. Their 40 disagreements among 820 distinct questions leave less obvious formulations uncertain. Varying only the outcomes of disputed questions can move the S versus B comparison between $-1.17$ and $+2.34$ points. Readers may also share mistakes.
+
+All 1,776 main file strings were written and read back under their requested names. The 2,048 use scores were unchanged. Separate JSON and subtitle tools parsed the corresponding samples. Some checks remain deliberately narrow, including exact copy and playlist filenames. Sixteen auxiliary Gemini Focus controls were lost when a helper rejected one batch. No partial reply was scored.
+
+\sect{Decision}
+Keep the distributed policy unchanged. The next decisive observation is a consenting requester actually using their work, with edit time and abandonment recorded. A separate offline exercise supports masked review of fictional samples. It cannot replace a trial involving real requests.
+
+\sect{Research context}
+\captioned{\web{https://openai.com/index/gdpval/}{GDPval} emphasizes expert review of work products. \web{https://arxiv.org/abs/2406.12045}{Tau-bench} evaluates final states after interactions. \web{https://aclanthology.org/2026.aacl-long.174/}{What's Worth Asking?} investigates the value of preference elicitation. These studies motivated the design. All work orders here are original. The \web{https://github.com/detasar/unsaid/tree/codex/unsaid-11-delivery/research/delivery-11}{companion repository} includes protocols, scoring code and coded observations.}
+\end{document}

@@ -1,0 +1,140 @@
+{
+  "isolation": {
+    "B16r0": {
+      "success": 32,
+      "n": 32
+    },
+    "B16r1": {
+      "success": 26,
+      "n": 32
+    },
+    "B16r2": {
+      "success": 30,
+      "n": 32
+    },
+    "B1r0": {
+      "success": 30,
+      "n": 32
+    },
+    "P16r0": {
+      "success": 31,
+      "n": 32
+    },
+    "P16r1": {
+      "success": 28,
+      "n": 32
+    },
+    "P16r2": {
+      "success": 29,
+      "n": 32
+    },
+    "P1r0": {
+      "success": 30,
+      "n": 32
+    },
+    "S16r0": {
+      "success": 32,
+      "n": 32
+    },
+    "S16r1": {
+      "success": 30,
+      "n": 32
+    },
+    "S16r2": {
+      "success": 29,
+      "n": 32
+    },
+    "S1r0": {
+      "success": 25,
+      "n": 32
+    }
+  },
+  "handoff": {
+    "BH": {
+      "success": 100,
+      "n": 128
+    },
+    "BN": {
+      "success": 95,
+      "n": 128
+    },
+    "FH": {
+      "success": 96,
+      "n": 128
+    },
+    "FN": {
+      "success": 97,
+      "n": 128
+    }
+  },
+  "vs_full": {
+    "BH": {
+      "n": 128,
+      "wins": 8,
+      "losses": 4
+    },
+    "BN": {
+      "n": 128,
+      "wins": 6,
+      "losses": 7
+    },
+    "FN": {
+      "n": 128,
+      "wins": 9,
+      "losses": 8
+    }
+  },
+  "singleton_vs_batch": {
+    "B": [
+      {
+        "n": 32,
+        "wins": 0,
+        "losses": 2
+      },
+      {
+        "n": 32,
+        "wins": 5,
+        "losses": 1
+      },
+      {
+        "n": 32,
+        "wins": 1,
+        "losses": 1
+      }
+    ],
+    "S": [
+      {
+        "n": 32,
+        "wins": 0,
+        "losses": 7
+      },
+      {
+        "n": 32,
+        "wins": 1,
+        "losses": 6
+      },
+      {
+        "n": 32,
+        "wins": 1,
+        "losses": 5
+      }
+    ],
+    "P": [
+      {
+        "n": 32,
+        "wins": 1,
+        "losses": 2
+      },
+      {
+        "n": 32,
+        "wins": 4,
+        "losses": 2
+      },
+      {
+        "n": 32,
+        "wins": 3,
+        "losses": 2
+      }
+    ]
+  }
+}

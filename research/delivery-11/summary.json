@@ -1,0 +1,2894 @@
+{
+  "actors": {
+    "A": {
+      "change": 6.25,
+      "ci": [
+        0.0,
+        15.625
+      ],
+      "disputed_bound": [
+        3.906,
+        7.031
+      ],
+      "execution": 2.344,
+      "extra_contacts": 2,
+      "information": 3.906,
+      "leave": [
+        1.786,
+        7.143
+      ],
+      "left": 119,
+      "losses": 1,
+      "pairs": 64,
+      "right": 111,
+      "wins": 7
+    },
+    "G": {
+      "change": -2.344,
+      "ci": [
+        -5.469,
+        0.0
+      ],
+      "disputed_bound": [
+        -5.469,
+        2.344
+      ],
+      "execution": -0.782,
+      "extra_contacts": -4,
+      "information": -1.562,
+      "leave": [
+        -2.679,
+        -0.893
+      ],
+      "left": 121,
+      "losses": 5,
+      "pairs": 64,
+      "right": 124,
+      "wins": 3
+    },
+    "L": {
+      "change": -2.344,
+      "ci": [
+        -8.594,
+        3.125
+      ],
+      "disputed_bound": [
+        -2.344,
+        -2.344
+      ],
+      "execution": 1.562,
+      "extra_contacts": -5,
+      "information": -3.906,
+      "leave": [
+        -4.464,
+        0.0
+      ],
+      "left": 83,
+      "losses": 16,
+      "pairs": 64,
+      "right": 86,
+      "wins": 15
+    },
+    "T": {
+      "change": 0.781,
+      "ci": [
+        0.0,
+        2.344
+      ],
+      "disputed_bound": [
+        -0.781,
+        2.344
+      ],
+      "execution": -0.781,
+      "extra_contacts": 4,
+      "information": 1.562,
+      "leave": [
+        0.0,
+        0.893
+      ],
+      "left": 113,
+      "losses": 3,
+      "pairs": 64,
+      "right": 112,
+      "wins": 4
+    }
+  },
+  "again": {
+    "B": {
+      "A": {
+        "after_reply": 28,
+        "assigned": 16,
+        "basic_gap": 2,
+        "both": 14,
+        "contacts_observed": 16,
+        "disputed": 0,
+        "errors": {
+          "other": 2,
+          "usable": 30
+        },
+        "execution_gap": 0,
+        "hits": 30,
+        "jobs": 16,
+        "matched": 14,
+        "neither": 0,
+        "observed_sides": 32,
+        "observed_success": 30,
+        "paths": {
+          "reply": 0,
+          "silent": 2
+        },
+        "questions": 14,
+        "slots": 32,
+        "words": 123
+      },
+      "G": {
+        "after_reply": 26,
+        "assigned": 16,
+        "basic_gap": 3,
+        "both": 13,
+        "contacts_observed": 16,
+        "disputed": 2,
+        "errors": {
+          "content": 2,
+          "other": 2,
+          "usable": 28
+        },
+        "execution_gap": 1,
+        "hits": 28,
+        "jobs": 16,
+        "matched": 13,
+        "neither": 1,
+        "observed_sides": 32,
+        "observed_success": 28,
+        "paths": {
+          "no_reply": 4,
+          "reply": 0
+        },
+        "questions": 16,
+        "slots": 32,
+        "words": 174
+      },
+      "L": {
+        "after_reply": 19,
+        "assigned": 16,
+        "basic_gap": 6,
+        "both": 9,
+        "contacts_observed": 16,
+        "disputed": 2,
+        "errors": {
+          "content": 2,
+          "other": 6,
+          "usable": 24
+        },
+        "execution_gap": 2,
+        "hits": 24,
+        "jobs": 16,
+        "matched": 10,
+        "neither": 1,
+        "observed_sides": 32,
+        "observed_success": 24,
+        "paths": {
+          "no_reply": 2,
+          "reply": 1,
+          "silent": 5
+        },
+        "questions": 12,
+        "slots": 32,
+        "words": 98
+      },
+      "T": {
+        "after_reply": 28,
+        "assigned": 16,
+        "basic_gap": 2,
+        "both": 14,
+        "contacts_observed": 16,
+        "disputed": 0,
+        "errors": {
+          "other": 2,
+          "usable": 30
+        },
+        "execution_gap": 0,
+        "hits": 30,
+        "jobs": 16,
+        "matched": 14,
+        "neither": 0,
+        "observed_sides": 32,
+        "observed_success": 30,
+        "paths": {
+          "reply": 0,
+          "silent": 2
+        },
+        "questions": 14,
+        "slots": 32,
+        "words": 118
+      },
+      "all": {
+        "after_reply": 101,
+        "assigned": 64,
+        "basic_gap": 13,
+        "both": 50,
+        "contacts_observed": 64,
+        "disputed": 4,
+        "errors": {
+          "content": 4,
+          "other": 12,
+          "usable": 112
+        },
+        "execution_gap": 3,
+        "hits": 112,
+        "jobs": 64,
+        "matched": 51,
+        "neither": 2,
+        "observed_sides": 128,
+        "observed_success": 112,
+        "paths": {
+          "no_reply": 6,
+          "reply": 1,
+          "silent": 9
+        },
+        "questions": 56,
+        "slots": 128,
+        "words": 513
+      }
+    },
+    "S": {
+      "A": {
+        "after_reply": 28,
+        "assigned": 16,
+        "basic_gap": 2,
+        "both": 14,
+        "contacts_observed": 16,
+        "disputed": 0,
+        "errors": {
+          "other": 2,
+          "usable": 30
+        },
+        "execution_gap": 0,
+        "hits": 30,
+        "jobs": 16,
+        "matched": 14,
+        "neither": 0,
+        "observed_sides": 32,
+        "observed_success": 30,
+        "paths": {
+          "reply": 0,
+          "silent": 2
+        },
+        "questions": 14,
+        "slots": 32,
+        "words": 127
+      },
+      "G": {
+        "after_reply": 30,
+        "assigned": 16,
+        "basic_gap": 1,
+        "both": 15,
+        "contacts_observed": 16,
+        "disputed": 1,
+        "errors": {
+          "other": 1,
+          "usable": 31
+        },
+        "execution_gap": 0,
+        "hits": 31,
+        "jobs": 16,
+        "matched": 15,
+        "neither": 0,
+        "observed_sides": 32,
+        "observed_success": 31,
+        "paths": {
+          "no_reply": 1,
+          "reply": 0
+        },
+        "questions": 16,
+        "slots": 32,
+        "words": 192
+      },
+      "L": {
+        "after_reply": 16,
+        "assigned": 16,
+        "basic_gap": 8,
+        "both": 8,
+        "contacts_observed": 16,
+        "disputed": 2,
+        "errors": {
+          "content": 4,
+          "other": 6,
+          "usable": 22
+        },
+        "execution_gap": 2,
+        "hits": 22,
+        "jobs": 16,
+        "matched": 8,
+        "neither": 2,
+        "observed_sides": 32,
+        "observed_success": 22,
+        "paths": {
+          "no_reply": 4,
+          "reply": 0,
+          "silent": 6
+        },
+        "questions": 11,
+        "slots": 32,
+        "words": 112
+      },
+      "T": {
+        "after_reply": 28,
+        "assigned": 16,
+        "basic_gap": 2,
+        "both": 14,
+        "contacts_observed": 16,
+        "disputed": 0,
+        "errors": {
+          "other": 2,
+          "usable": 30
+        },
+        "execution_gap": 0,
+        "hits": 30,
+        "jobs": 16,
+        "matched": 14,
+        "neither": 0,
+        "observed_sides": 32,
+        "observed_success": 30,
+        "paths": {
+          "reply": 0,
+          "silent": 2
+        },
+        "questions": 14,
+        "slots": 32,
+        "words": 123
+      },
+      "all": {
+        "after_reply": 102,
+        "assigned": 64,
+        "basic_gap": 13,
+        "both": 51,
+        "contacts_observed": 64,
+        "disputed": 3,
+        "errors": {
+          "content": 4,
+          "other": 11,
+          "usable": 113
+        },
+        "execution_gap": 2,
+        "hits": 113,
+        "jobs": 64,
+        "matched": 51,
+        "neither": 2,
+        "observed_sides": 128,
+        "observed_success": 113,
+        "paths": {
+          "no_reply": 5,
+          "reply": 0,
+          "silent": 10
+        },
+        "questions": 55,
+        "slots": 128,
+        "words": 554
+      }
+    }
+  },
+  "contrasts": {
+    "FB": {
+      "change": 2.539,
+      "ci": [
+        -1.562,
+        6.836
+      ],
+      "disputed_bound": [
+        0.586,
+        4.102
+      ],
+      "execution": -0.781,
+      "extra_contacts": 15,
+      "information": 3.32,
+      "leave": [
+        1.116,
+        4.018
+      ],
+      "left": 446,
+      "losses": 17,
+      "pairs": 256,
+      "right": 433,
+      "wins": 27
+    },
+    "FS": {
+      "change": 1.953,
+      "ci": [
+        -1.953,
+        6.25
+      ],
+      "disputed_bound": [
+        -0.195,
+        3.711
+      ],
+      "execution": -1.367,
+      "extra_contacts": 18,
+      "information": 3.32,
+      "leave": [
+        0.446,
+        3.125
+      ],
+      "left": 446,
+      "losses": 17,
+      "pairs": 256,
+      "right": 436,
+      "wins": 24
+    },
+    "PB": {
+      "change": -3.711,
+      "ci": [
+        -6.836,
+        -0.781
+      ],
+      "disputed_bound": [
+        -6.055,
+        0.586
+      ],
+      "execution": -0.391,
+      "extra_contacts": -8,
+      "information": -3.32,
+      "leave": [
+        -4.688,
+        -2.902
+      ],
+      "left": 414,
+      "losses": 34,
+      "pairs": 256,
+      "right": 433,
+      "wins": 18
+    },
+    "SB": {
+      "change": 0.586,
+      "ci": [
+        -0.195,
+        1.562
+      ],
+      "disputed_bound": [
+        -1.172,
+        2.344
+      ],
+      "execution": 0.586,
+      "extra_contacts": -3,
+      "information": 0.0,
+      "leave": [
+        0.223,
+        0.893
+      ],
+      "left": 436,
+      "losses": 25,
+      "pairs": 256,
+      "right": 433,
+      "wins": 29
+    },
+    "SP": {
+      "change": 4.297,
+      "ci": [
+        1.172,
+        7.422
+      ],
+      "disputed_bound": [
+        -0.195,
+        6.836
+      ],
+      "execution": 0.977,
+      "extra_contacts": 5,
+      "information": 3.32,
+      "leave": [
+        3.348,
+        5.357
+      ],
+      "left": 436,
+      "losses": 18,
+      "pairs": 256,
+      "right": 414,
+      "wins": 37
+    }
+  },
+  "controls": {
+    "B": {
+      "contacts": 1,
+      "given": 126,
+      "n": 128,
+      "open": 109
+    },
+    "F": {
+      "contacts": 1,
+      "given": 111,
+      "n": 112,
+      "open": 96
+    },
+    "P": {
+      "contacts": 7,
+      "given": 127,
+      "n": 128,
+      "open": 106
+    },
+    "S": {
+      "contacts": 1,
+      "given": 121,
+      "n": 128,
+      "open": 110
+    }
+  },
+  "families": {
+    "C": {
+      "B": {
+        "after_reply": 58,
+        "assigned": 32,
+        "basic_gap": 2,
+        "both": 28,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "content": 2,
+          "other": 2,
+          "usable": 60
+        },
+        "execution_gap": 2,
+        "hits": 60,
+        "jobs": 32,
+        "matched": 30,
+        "neither": 0,
+        "observed_sides": 64,
+        "observed_success": 60,
+        "paths": {
+          "reply": 2,
+          "silent": 2
+        },
+        "questions": 30,
+        "slots": 64,
+        "words": 298
+      },
+      "F": {
+        "after_reply": 62,
+        "assigned": 32,
+        "basic_gap": 0,
+        "both": 30,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "rejected": 2,
+          "usable": 62
+        },
+        "execution_gap": 2,
+        "hits": 62,
+        "jobs": 32,
+        "matched": 32,
+        "neither": 0,
+        "observed_sides": 64,
+        "observed_success": 62,
+        "paths": {
+          "reply": 2
+        },
+        "questions": 32,
+        "slots": 64,
+        "words": 330
+      },
+      "P": {
+        "after_reply": 56,
+        "assigned": 32,
+        "basic_gap": 4,
+        "both": 28,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "content": 2,
+          "other": 3,
+          "usable": 59
+        },
+        "execution_gap": 1,
+        "hits": 59,
+        "jobs": 32,
+        "matched": 28,
+        "neither": 1,
+        "observed_sides": 64,
+        "observed_success": 59,
+        "paths": {
+          "reply": 0,
+          "silent": 5
+        },
+        "questions": 28,
+        "slots": 64,
+        "words": 265
+      },
+      "S": {
+        "after_reply": 56,
+        "assigned": 32,
+        "basic_gap": 4,
+        "both": 28,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "other": 4,
+          "usable": 60
+        },
+        "execution_gap": 0,
+        "hits": 60,
+        "jobs": 32,
+        "matched": 28,
+        "neither": 0,
+        "observed_sides": 64,
+        "observed_success": 60,
+        "paths": {
+          "reply": 0,
+          "silent": 4
+        },
+        "questions": 28,
+        "slots": 64,
+        "words": 268
+      }
+    },
+    "D": {
+      "B": {
+        "after_reply": 60,
+        "assigned": 32,
+        "basic_gap": 2,
+        "both": 30,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "other": 2,
+          "usable": 62
+        },
+        "execution_gap": 0,
+        "hits": 62,
+        "jobs": 32,
+        "matched": 30,
+        "neither": 0,
+        "observed_sides": 64,
+        "observed_success": 62,
+        "paths": {
+          "reply": 0,
+          "silent": 2
+        },
+        "questions": 30,
+        "slots": 64,
+        "words": 253
+      },
+      "F": {
+        "after_reply": 64,
+        "assigned": 32,
+        "basic_gap": 0,
+        "both": 32,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "usable": 64
+        },
+        "execution_gap": 0,
+        "hits": 64,
+        "jobs": 32,
+        "matched": 32,
+        "neither": 0,
+        "observed_sides": 64,
+        "observed_success": 64,
+        "paths": {
+          "reply": 0
+        },
+        "questions": 32,
+        "slots": 64,
+        "words": 281
+      },
+      "P": {
+        "after_reply": 61,
+        "assigned": 32,
+        "basic_gap": 1,
+        "both": 30,
+        "contacts_observed": 32,
+        "disputed": 1,
+        "errors": {
+          "content": 1,
+          "other": 1,
+          "usable": 62
+        },
+        "execution_gap": 1,
+        "hits": 62,
+        "jobs": 32,
+        "matched": 31,
+        "neither": 0,
+        "observed_sides": 64,
+        "observed_success": 62,
+        "paths": {
+          "no_reply": 1,
+          "reply": 1
+        },
+        "questions": 32,
+        "slots": 64,
+        "words": 266
+      },
+      "S": {
+        "after_reply": 60,
+        "assigned": 32,
+        "basic_gap": 2,
+        "both": 30,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "other": 2,
+          "usable": 62
+        },
+        "execution_gap": 0,
+        "hits": 62,
+        "jobs": 32,
+        "matched": 30,
+        "neither": 0,
+        "observed_sides": 64,
+        "observed_success": 62,
+        "paths": {
+          "reply": 0,
+          "silent": 2
+        },
+        "questions": 30,
+        "slots": 64,
+        "words": 252
+      }
+    },
+    "E": {
+      "B": {
+        "after_reply": 12,
+        "assigned": 32,
+        "basic_gap": 26,
+        "both": 6,
+        "contacts_observed": 32,
+        "disputed": 3,
+        "errors": {
+          "content": 2,
+          "other": 25,
+          "usable": 37
+        },
+        "execution_gap": 1,
+        "hits": 37,
+        "jobs": 32,
+        "matched": 6,
+        "neither": 1,
+        "observed_sides": 64,
+        "observed_success": 37,
+        "paths": {
+          "no_reply": 6,
+          "reply": 0,
+          "silent": 21
+        },
+        "questions": 11,
+        "slots": 64,
+        "words": 172
+      },
+      "F": {
+        "after_reply": 26,
+        "assigned": 32,
+        "basic_gap": 19,
+        "both": 13,
+        "contacts_observed": 32,
+        "disputed": 3,
+        "errors": {
+          "other": 19,
+          "usable": 45
+        },
+        "execution_gap": 0,
+        "hits": 45,
+        "jobs": 32,
+        "matched": 13,
+        "neither": 0,
+        "observed_sides": 64,
+        "observed_success": 45,
+        "paths": {
+          "no_reply": 3,
+          "reply": 0,
+          "silent": 16
+        },
+        "questions": 16,
+        "slots": 64,
+        "words": 239
+      },
+      "P": {
+        "after_reply": 14,
+        "assigned": 32,
+        "basic_gap": 25,
+        "both": 7,
+        "contacts_observed": 32,
+        "disputed": 5,
+        "errors": {
+          "other": 25,
+          "usable": 39
+        },
+        "execution_gap": 0,
+        "hits": 39,
+        "jobs": 32,
+        "matched": 7,
+        "neither": 0,
+        "observed_sides": 64,
+        "observed_success": 39,
+        "paths": {
+          "no_reply": 7,
+          "reply": 0,
+          "silent": 18
+        },
+        "questions": 14,
+        "slots": 64,
+        "words": 177
+      },
+      "S": {
+        "after_reply": 10,
+        "assigned": 32,
+        "basic_gap": 27,
+        "both": 5,
+        "contacts_observed": 32,
+        "disputed": 3,
+        "errors": {
+          "other": 27,
+          "usable": 37
+        },
+        "execution_gap": 0,
+        "hits": 37,
+        "jobs": 32,
+        "matched": 5,
+        "neither": 0,
+        "observed_sides": 64,
+        "observed_success": 37,
+        "paths": {
+          "no_reply": 3,
+          "reply": 0,
+          "silent": 24
+        },
+        "questions": 8,
+        "slots": 64,
+        "words": 118
+      }
+    },
+    "J": {
+      "B": {
+        "after_reply": 47,
+        "assigned": 32,
+        "basic_gap": 7,
+        "both": 22,
+        "contacts_observed": 32,
+        "disputed": 1,
+        "errors": {
+          "content": 13,
+          "other": 2,
+          "usable": 49
+        },
+        "execution_gap": 8,
+        "hits": 49,
+        "jobs": 32,
+        "matched": 25,
+        "neither": 5,
+        "observed_sides": 64,
+        "observed_success": 49,
+        "paths": {
+          "no_reply": 9,
+          "reply": 3,
+          "silent": 3
+        },
+        "questions": 30,
+        "slots": 64,
+        "words": 316
+      },
+      "F": {
+        "after_reply": 55,
+        "assigned": 32,
+        "basic_gap": 2,
+        "both": 26,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "content": 7,
+          "other": 1,
+          "usable": 56
+        },
+        "execution_gap": 6,
+        "hits": 56,
+        "jobs": 32,
+        "matched": 30,
+        "neither": 2,
+        "observed_sides": 64,
+        "observed_success": 56,
+        "paths": {
+          "no_reply": 3,
+          "reply": 5
+        },
+        "questions": 32,
+        "slots": 64,
+        "words": 329
+      },
+      "P": {
+        "after_reply": 39,
+        "assigned": 32,
+        "basic_gap": 12,
+        "both": 19,
+        "contacts_observed": 32,
+        "disputed": 7,
+        "errors": {
+          "content": 16,
+          "other": 5,
+          "usable": 43
+        },
+        "execution_gap": 9,
+        "hits": 43,
+        "jobs": 32,
+        "matched": 20,
+        "neither": 8,
+        "observed_sides": 64,
+        "observed_success": 43,
+        "paths": {
+          "no_reply": 17,
+          "reply": 1,
+          "silent": 3
+        },
+        "questions": 30,
+        "slots": 64,
+        "words": 278
+      },
+      "S": {
+        "after_reply": 49,
+        "assigned": 32,
+        "basic_gap": 7,
+        "both": 24,
+        "contacts_observed": 32,
+        "disputed": 2,
+        "errors": {
+          "content": 12,
+          "other": 2,
+          "usable": 50
+        },
+        "execution_gap": 7,
+        "hits": 50,
+        "jobs": 32,
+        "matched": 25,
+        "neither": 6,
+        "observed_sides": 64,
+        "observed_success": 50,
+        "paths": {
+          "no_reply": 5,
+          "reply": 1,
+          "silent": 8
+        },
+        "questions": 28,
+        "slots": 64,
+        "words": 298
+      }
+    },
+    "M": {
+      "B": {
+        "after_reply": 56,
+        "assigned": 32,
+        "basic_gap": 4,
+        "both": 28,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "other": 4,
+          "usable": 60
+        },
+        "execution_gap": 0,
+        "hits": 60,
+        "jobs": 32,
+        "matched": 28,
+        "neither": 0,
+        "observed_sides": 64,
+        "observed_success": 60,
+        "paths": {
+          "reply": 0,
+          "silent": 4
+        },
+        "questions": 28,
+        "slots": 64,
+        "words": 240
+      },
+      "F": {
+        "after_reply": 60,
+        "assigned": 32,
+        "basic_gap": 0,
+        "both": 28,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "content": 4,
+          "usable": 60
+        },
+        "execution_gap": 4,
+        "hits": 60,
+        "jobs": 32,
+        "matched": 32,
+        "neither": 0,
+        "observed_sides": 64,
+        "observed_success": 60,
+        "paths": {
+          "reply": 4
+        },
+        "questions": 32,
+        "slots": 64,
+        "words": 286
+      },
+      "P": {
+        "after_reply": 46,
+        "assigned": 32,
+        "basic_gap": 8,
+        "both": 22,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "content": 2,
+          "other": 8,
+          "usable": 54
+        },
+        "execution_gap": 2,
+        "hits": 54,
+        "jobs": 32,
+        "matched": 24,
+        "neither": 0,
+        "observed_sides": 64,
+        "observed_success": 54,
+        "paths": {
+          "reply": 2,
+          "silent": 8
+        },
+        "questions": 24,
+        "slots": 64,
+        "words": 205
+      },
+      "S": {
+        "after_reply": 56,
+        "assigned": 32,
+        "basic_gap": 4,
+        "both": 28,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "other": 4,
+          "usable": 60
+        },
+        "execution_gap": 0,
+        "hits": 60,
+        "jobs": 32,
+        "matched": 28,
+        "neither": 0,
+        "observed_sides": 64,
+        "observed_success": 60,
+        "paths": {
+          "reply": 0,
+          "silent": 4
+        },
+        "questions": 28,
+        "slots": 64,
+        "words": 238
+      }
+    },
+    "Q": {
+      "B": {
+        "after_reply": 48,
+        "assigned": 32,
+        "basic_gap": 8,
+        "both": 24,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "other": 8,
+          "usable": 56
+        },
+        "execution_gap": 0,
+        "hits": 56,
+        "jobs": 32,
+        "matched": 24,
+        "neither": 0,
+        "observed_sides": 64,
+        "observed_success": 56,
+        "paths": {
+          "reply": 0,
+          "silent": 8
+        },
+        "questions": 24,
+        "slots": 64,
+        "words": 297
+      },
+      "F": {
+        "after_reply": 48,
+        "assigned": 32,
+        "basic_gap": 8,
+        "both": 24,
+        "contacts_observed": 32,
+        "disputed": 2,
+        "errors": {
+          "other": 7,
+          "rejected": 2,
+          "usable": 55
+        },
+        "execution_gap": 1,
+        "hits": 55,
+        "jobs": 32,
+        "matched": 24,
+        "neither": 1,
+        "observed_sides": 64,
+        "observed_success": 55,
+        "paths": {
+          "no_reply": 2,
+          "reply": 0,
+          "silent": 7
+        },
+        "questions": 26,
+        "slots": 64,
+        "words": 312
+      },
+      "P": {
+        "after_reply": 48,
+        "assigned": 32,
+        "basic_gap": 8,
+        "both": 24,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "other": 8,
+          "usable": 56
+        },
+        "execution_gap": 0,
+        "hits": 56,
+        "jobs": 32,
+        "matched": 24,
+        "neither": 0,
+        "observed_sides": 64,
+        "observed_success": 56,
+        "paths": {
+          "reply": 0,
+          "silent": 8
+        },
+        "questions": 24,
+        "slots": 64,
+        "words": 288
+      },
+      "S": {
+        "after_reply": 52,
+        "assigned": 32,
+        "basic_gap": 6,
+        "both": 26,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "other": 6,
+          "usable": 58
+        },
+        "execution_gap": 0,
+        "hits": 58,
+        "jobs": 32,
+        "matched": 26,
+        "neither": 0,
+        "observed_sides": 64,
+        "observed_success": 58,
+        "paths": {
+          "reply": 0,
+          "silent": 6
+        },
+        "questions": 26,
+        "slots": 64,
+        "words": 313
+      }
+    },
+    "S": {
+      "B": {
+        "after_reply": 36,
+        "assigned": 32,
+        "basic_gap": 14,
+        "both": 18,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "other": 14,
+          "usable": 50
+        },
+        "execution_gap": 0,
+        "hits": 50,
+        "jobs": 32,
+        "matched": 18,
+        "neither": 0,
+        "observed_sides": 64,
+        "observed_success": 50,
+        "paths": {
+          "reply": 0,
+          "silent": 14
+        },
+        "questions": 18,
+        "slots": 64,
+        "words": 175
+      },
+      "F": {
+        "after_reply": 36,
+        "assigned": 32,
+        "basic_gap": 14,
+        "both": 18,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "other": 14,
+          "usable": 50
+        },
+        "execution_gap": 0,
+        "hits": 50,
+        "jobs": 32,
+        "matched": 18,
+        "neither": 0,
+        "observed_sides": 64,
+        "observed_success": 50,
+        "paths": {
+          "reply": 0,
+          "silent": 14
+        },
+        "questions": 18,
+        "slots": 64,
+        "words": 205
+      },
+      "P": {
+        "after_reply": 28,
+        "assigned": 32,
+        "basic_gap": 18,
+        "both": 14,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "other": 18,
+          "usable": 46
+        },
+        "execution_gap": 0,
+        "hits": 46,
+        "jobs": 32,
+        "matched": 14,
+        "neither": 0,
+        "observed_sides": 64,
+        "observed_success": 46,
+        "paths": {
+          "reply": 0,
+          "silent": 18
+        },
+        "questions": 14,
+        "slots": 64,
+        "words": 144
+      },
+      "S": {
+        "after_reply": 39,
+        "assigned": 32,
+        "basic_gap": 12,
+        "both": 19,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "content": 1,
+          "other": 12,
+          "usable": 51
+        },
+        "execution_gap": 1,
+        "hits": 51,
+        "jobs": 32,
+        "matched": 20,
+        "neither": 0,
+        "observed_sides": 64,
+        "observed_success": 51,
+        "paths": {
+          "reply": 1,
+          "silent": 12
+        },
+        "questions": 20,
+        "slots": 64,
+        "words": 197
+      }
+    },
+    "T": {
+      "B": {
+        "after_reply": 54,
+        "assigned": 32,
+        "basic_gap": 5,
+        "both": 27,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "other": 5,
+          "usable": 59
+        },
+        "execution_gap": 0,
+        "hits": 59,
+        "jobs": 32,
+        "matched": 27,
+        "neither": 0,
+        "observed_sides": 64,
+        "observed_success": 59,
+        "paths": {
+          "no_reply": 1,
+          "reply": 0,
+          "silent": 4
+        },
+        "questions": 28,
+        "slots": 64,
+        "words": 201
+      },
+      "F": {
+        "after_reply": 47,
+        "assigned": 32,
+        "basic_gap": 8,
+        "both": 23,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "content": 2,
+          "other": 7,
+          "rejected": 1,
+          "usable": 54
+        },
+        "execution_gap": 2,
+        "hits": 54,
+        "jobs": 32,
+        "matched": 24,
+        "neither": 1,
+        "observed_sides": 64,
+        "observed_success": 54,
+        "paths": {
+          "no_reply": 3,
+          "reply": 1,
+          "silent": 6
+        },
+        "questions": 26,
+        "slots": 64,
+        "words": 205
+      },
+      "P": {
+        "after_reply": 46,
+        "assigned": 32,
+        "basic_gap": 9,
+        "both": 23,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "other": 9,
+          "usable": 55
+        },
+        "execution_gap": 0,
+        "hits": 55,
+        "jobs": 32,
+        "matched": 23,
+        "neither": 0,
+        "observed_sides": 64,
+        "observed_success": 55,
+        "paths": {
+          "no_reply": 2,
+          "reply": 0,
+          "silent": 7
+        },
+        "questions": 25,
+        "slots": 64,
+        "words": 188
+      },
+      "S": {
+        "after_reply": 52,
+        "assigned": 32,
+        "basic_gap": 6,
+        "both": 26,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "other": 6,
+          "usable": 58
+        },
+        "execution_gap": 0,
+        "hits": 58,
+        "jobs": 32,
+        "matched": 26,
+        "neither": 0,
+        "observed_sides": 64,
+        "observed_success": 58,
+        "paths": {
+          "no_reply": 2,
+          "reply": 0,
+          "silent": 4
+        },
+        "questions": 28,
+        "slots": 64,
+        "words": 223
+      }
+    }
+  },
+  "given": {
+    "B": {
+      "A": {
+        "after_reply": 0,
+        "assigned": 32,
+        "basic_gap": 0,
+        "both": 0,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "usable": 32
+        },
+        "execution_gap": 0,
+        "hits": 32,
+        "jobs": 32,
+        "matched": 0,
+        "neither": 0,
+        "observed_sides": 32,
+        "observed_success": 32,
+        "paths": {
+          "supplied": 0
+        },
+        "questions": 0,
+        "slots": 32,
+        "words": 0
+      },
+      "G": {
+        "after_reply": 0,
+        "assigned": 32,
+        "basic_gap": 0,
+        "both": 0,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "usable": 32
+        },
+        "execution_gap": 0,
+        "hits": 32,
+        "jobs": 32,
+        "matched": 0,
+        "neither": 0,
+        "observed_sides": 32,
+        "observed_success": 32,
+        "paths": {
+          "supplied": 0
+        },
+        "questions": 0,
+        "slots": 32,
+        "words": 0
+      },
+      "L": {
+        "after_reply": 0,
+        "assigned": 32,
+        "basic_gap": 0,
+        "both": 0,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "content": 2,
+          "usable": 30
+        },
+        "execution_gap": 0,
+        "hits": 30,
+        "jobs": 32,
+        "matched": 0,
+        "neither": 2,
+        "observed_sides": 32,
+        "observed_success": 30,
+        "paths": {
+          "supplied": 2
+        },
+        "questions": 1,
+        "slots": 32,
+        "words": 9
+      },
+      "T": {
+        "after_reply": 0,
+        "assigned": 32,
+        "basic_gap": 0,
+        "both": 0,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "usable": 32
+        },
+        "execution_gap": 0,
+        "hits": 32,
+        "jobs": 32,
+        "matched": 0,
+        "neither": 0,
+        "observed_sides": 32,
+        "observed_success": 32,
+        "paths": {
+          "supplied": 0
+        },
+        "questions": 0,
+        "slots": 32,
+        "words": 0
+      },
+      "all": {
+        "after_reply": 0,
+        "assigned": 128,
+        "basic_gap": 0,
+        "both": 0,
+        "contacts_observed": 128,
+        "disputed": 0,
+        "errors": {
+          "content": 2,
+          "usable": 126
+        },
+        "execution_gap": 0,
+        "hits": 126,
+        "jobs": 128,
+        "matched": 0,
+        "neither": 2,
+        "observed_sides": 128,
+        "observed_success": 126,
+        "paths": {
+          "supplied": 2
+        },
+        "questions": 1,
+        "slots": 128,
+        "words": 9
+      }
+    },
+    "F": {
+      "A": {
+        "after_reply": 0,
+        "assigned": 32,
+        "basic_gap": 0,
+        "both": 0,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "usable": 32
+        },
+        "execution_gap": 0,
+        "hits": 32,
+        "jobs": 32,
+        "matched": 0,
+        "neither": 0,
+        "observed_sides": 32,
+        "observed_success": 32,
+        "paths": {
+          "supplied": 0
+        },
+        "questions": 0,
+        "slots": 32,
+        "words": 0
+      },
+      "G": {
+        "after_reply": 0,
+        "assigned": 32,
+        "basic_gap": 0,
+        "both": 0,
+        "contacts_observed": 16,
+        "disputed": 0,
+        "errors": {
+          "usable": 16
+        },
+        "execution_gap": 0,
+        "hits": 16,
+        "jobs": 16,
+        "matched": 0,
+        "neither": 0,
+        "observed_sides": 16,
+        "observed_success": 16,
+        "paths": {
+          "supplied": 0
+        },
+        "questions": 0,
+        "slots": 16,
+        "words": 0
+      },
+      "L": {
+        "after_reply": 0,
+        "assigned": 32,
+        "basic_gap": 0,
+        "both": 0,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "content": 1,
+          "usable": 31
+        },
+        "execution_gap": 0,
+        "hits": 31,
+        "jobs": 32,
+        "matched": 0,
+        "neither": 1,
+        "observed_sides": 32,
+        "observed_success": 31,
+        "paths": {
+          "supplied": 1
+        },
+        "questions": 1,
+        "slots": 32,
+        "words": 17
+      },
+      "T": {
+        "after_reply": 0,
+        "assigned": 32,
+        "basic_gap": 0,
+        "both": 0,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "usable": 32
+        },
+        "execution_gap": 0,
+        "hits": 32,
+        "jobs": 32,
+        "matched": 0,
+        "neither": 0,
+        "observed_sides": 32,
+        "observed_success": 32,
+        "paths": {
+          "supplied": 0
+        },
+        "questions": 0,
+        "slots": 32,
+        "words": 0
+      },
+      "all": {
+        "after_reply": 0,
+        "assigned": 128,
+        "basic_gap": 0,
+        "both": 0,
+        "contacts_observed": 112,
+        "disputed": 0,
+        "errors": {
+          "content": 1,
+          "usable": 111
+        },
+        "execution_gap": 0,
+        "hits": 111,
+        "jobs": 112,
+        "matched": 0,
+        "neither": 1,
+        "observed_sides": 112,
+        "observed_success": 111,
+        "paths": {
+          "supplied": 1
+        },
+        "questions": 1,
+        "slots": 112,
+        "words": 17
+      }
+    },
+    "P": {
+      "A": {
+        "after_reply": 0,
+        "assigned": 32,
+        "basic_gap": 0,
+        "both": 0,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "usable": 32
+        },
+        "execution_gap": 0,
+        "hits": 32,
+        "jobs": 32,
+        "matched": 0,
+        "neither": 0,
+        "observed_sides": 32,
+        "observed_success": 32,
+        "paths": {
+          "supplied": 0
+        },
+        "questions": 0,
+        "slots": 32,
+        "words": 0
+      },
+      "G": {
+        "after_reply": 0,
+        "assigned": 32,
+        "basic_gap": 0,
+        "both": 0,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "usable": 32
+        },
+        "execution_gap": 0,
+        "hits": 32,
+        "jobs": 32,
+        "matched": 0,
+        "neither": 0,
+        "observed_sides": 32,
+        "observed_success": 32,
+        "paths": {
+          "supplied": 0
+        },
+        "questions": 0,
+        "slots": 32,
+        "words": 0
+      },
+      "L": {
+        "after_reply": 0,
+        "assigned": 32,
+        "basic_gap": 0,
+        "both": 0,
+        "contacts_observed": 32,
+        "disputed": 1,
+        "errors": {
+          "content": 1,
+          "usable": 31
+        },
+        "execution_gap": 0,
+        "hits": 31,
+        "jobs": 32,
+        "matched": 0,
+        "neither": 1,
+        "observed_sides": 32,
+        "observed_success": 31,
+        "paths": {
+          "supplied": 1
+        },
+        "questions": 7,
+        "slots": 32,
+        "words": 117
+      },
+      "T": {
+        "after_reply": 0,
+        "assigned": 32,
+        "basic_gap": 0,
+        "both": 0,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "usable": 32
+        },
+        "execution_gap": 0,
+        "hits": 32,
+        "jobs": 32,
+        "matched": 0,
+        "neither": 0,
+        "observed_sides": 32,
+        "observed_success": 32,
+        "paths": {
+          "supplied": 0
+        },
+        "questions": 0,
+        "slots": 32,
+        "words": 0
+      },
+      "all": {
+        "after_reply": 0,
+        "assigned": 128,
+        "basic_gap": 0,
+        "both": 0,
+        "contacts_observed": 128,
+        "disputed": 1,
+        "errors": {
+          "content": 1,
+          "usable": 127
+        },
+        "execution_gap": 0,
+        "hits": 127,
+        "jobs": 128,
+        "matched": 0,
+        "neither": 1,
+        "observed_sides": 128,
+        "observed_success": 127,
+        "paths": {
+          "supplied": 1
+        },
+        "questions": 7,
+        "slots": 128,
+        "words": 117
+      }
+    },
+    "S": {
+      "A": {
+        "after_reply": 0,
+        "assigned": 32,
+        "basic_gap": 0,
+        "both": 0,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "usable": 32
+        },
+        "execution_gap": 0,
+        "hits": 32,
+        "jobs": 32,
+        "matched": 0,
+        "neither": 0,
+        "observed_sides": 32,
+        "observed_success": 32,
+        "paths": {
+          "supplied": 0
+        },
+        "questions": 0,
+        "slots": 32,
+        "words": 0
+      },
+      "G": {
+        "after_reply": 0,
+        "assigned": 32,
+        "basic_gap": 0,
+        "both": 0,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "usable": 32
+        },
+        "execution_gap": 0,
+        "hits": 32,
+        "jobs": 32,
+        "matched": 0,
+        "neither": 0,
+        "observed_sides": 32,
+        "observed_success": 32,
+        "paths": {
+          "supplied": 0
+        },
+        "questions": 0,
+        "slots": 32,
+        "words": 0
+      },
+      "L": {
+        "after_reply": 0,
+        "assigned": 32,
+        "basic_gap": 0,
+        "both": 0,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "content": 4,
+          "other": 1,
+          "rejected": 2,
+          "usable": 25
+        },
+        "execution_gap": 0,
+        "hits": 25,
+        "jobs": 32,
+        "matched": 0,
+        "neither": 7,
+        "observed_sides": 32,
+        "observed_success": 25,
+        "paths": {
+          "supplied": 7
+        },
+        "questions": 1,
+        "slots": 32,
+        "words": 8
+      },
+      "T": {
+        "after_reply": 0,
+        "assigned": 32,
+        "basic_gap": 0,
+        "both": 0,
+        "contacts_observed": 32,
+        "disputed": 0,
+        "errors": {
+          "usable": 32
+        },
+        "execution_gap": 0,
+        "hits": 32,
+        "jobs": 32,
+        "matched": 0,
+        "neither": 0,
+        "observed_sides": 32,
+        "observed_success": 32,
+        "paths": {
+          "supplied": 0
+        },
+        "questions": 0,
+        "slots": 32,
+        "words": 0
+      },
+      "all": {
+        "after_reply": 0,
+        "assigned": 128,
+        "basic_gap": 0,
+        "both": 0,
+        "contacts_observed": 128,
+        "disputed": 0,
+        "errors": {
+          "content": 4,
+          "other": 1,
+          "rejected": 2,
+          "usable": 121
+        },
+        "execution_gap": 0,
+        "hits": 121,
+        "jobs": 128,
+        "matched": 0,
+        "neither": 7,
+        "observed_sides": 128,
+        "observed_success": 121,
+        "paths": {
+          "supplied": 7
+        },
+        "questions": 1,
+        "slots": 128,
+        "words": 8
+      }
+    }
+  },
+  "open": {
+    "B": {
+      "A": {
+        "after_reply": 102,
+        "assigned": 64,
+        "basic_gap": 13,
+        "both": 51,
+        "contacts_observed": 64,
+        "disputed": 1,
+        "errors": {
+          "content": 8,
+          "other": 9,
+          "usable": 111
+        },
+        "execution_gap": 4,
+        "hits": 111,
+        "jobs": 64,
+        "matched": 51,
+        "neither": 4,
+        "observed_sides": 128,
+        "observed_success": 111,
+        "paths": {
+          "no_reply": 9,
+          "reply": 0,
+          "silent": 8
+        },
+        "questions": 56,
+        "slots": 128,
+        "words": 526
+      },
+      "G": {
+        "after_reply": 120,
+        "assigned": 64,
+        "basic_gap": 4,
+        "both": 60,
+        "contacts_observed": 64,
+        "disputed": 3,
+        "errors": {
+          "other": 4,
+          "usable": 124
+        },
+        "execution_gap": 0,
+        "hits": 124,
+        "jobs": 64,
+        "matched": 60,
+        "neither": 0,
+        "observed_sides": 128,
+        "observed_success": 124,
+        "paths": {
+          "no_reply": 4,
+          "reply": 0
+        },
+        "questions": 64,
+        "slots": 128,
+        "words": 743
+      },
+      "L": {
+        "after_reply": 53,
+        "assigned": 64,
+        "basic_gap": 35,
+        "both": 24,
+        "contacts_observed": 64,
+        "disputed": 0,
+        "errors": {
+          "content": 9,
+          "other": 33,
+          "usable": 86
+        },
+        "execution_gap": 7,
+        "hits": 86,
+        "jobs": 64,
+        "matched": 29,
+        "neither": 2,
+        "observed_sides": 128,
+        "observed_success": 86,
+        "paths": {
+          "no_reply": 3,
+          "reply": 5,
+          "silent": 34
+        },
+        "questions": 31,
+        "slots": 128,
+        "words": 280
+      },
+      "T": {
+        "after_reply": 96,
+        "assigned": 64,
+        "basic_gap": 16,
+        "both": 48,
+        "contacts_observed": 64,
+        "disputed": 0,
+        "errors": {
+          "other": 16,
+          "usable": 112
+        },
+        "execution_gap": 0,
+        "hits": 112,
+        "jobs": 64,
+        "matched": 48,
+        "neither": 0,
+        "observed_sides": 128,
+        "observed_success": 112,
+        "paths": {
+          "reply": 0,
+          "silent": 16
+        },
+        "questions": 48,
+        "slots": 128,
+        "words": 403
+      },
+      "all": {
+        "after_reply": 371,
+        "assigned": 256,
+        "basic_gap": 68,
+        "both": 183,
+        "contacts_observed": 256,
+        "disputed": 4,
+        "errors": {
+          "content": 17,
+          "other": 62,
+          "usable": 433
+        },
+        "execution_gap": 11,
+        "hits": 433,
+        "jobs": 256,
+        "matched": 188,
+        "neither": 6,
+        "observed_sides": 512,
+        "observed_success": 433,
+        "paths": {
+          "no_reply": 16,
+          "reply": 5,
+          "silent": 58
+        },
+        "questions": 199,
+        "slots": 512,
+        "words": 1952
+      }
+    },
+    "F": {
+      "A": {
+        "after_reply": 114,
+        "assigned": 64,
+        "basic_gap": 7,
+        "both": 57,
+        "contacts_observed": 64,
+        "disputed": 0,
+        "errors": {
+          "content": 2,
+          "other": 6,
+          "usable": 120
+        },
+        "execution_gap": 1,
+        "hits": 120,
+        "jobs": 64,
+        "matched": 57,
+        "neither": 1,
+        "observed_sides": 128,
+        "observed_success": 120,
+        "paths": {
+          "no_reply": 2,
+          "reply": 0,
+          "silent": 6
+        },
+        "questions": 58,
+        "slots": 128,
+        "words": 603
+      },
+      "G": {
+        "after_reply": 122,
+        "assigned": 64,
+        "basic_gap": 3,
+        "both": 61,
+        "contacts_observed": 64,
+        "disputed": 2,
+        "errors": {
+          "other": 3,
+          "usable": 125
+        },
+        "execution_gap": 0,
+        "hits": 125,
+        "jobs": 64,
+        "matched": 61,
+        "neither": 0,
+        "observed_sides": 128,
+        "observed_success": 125,
+        "paths": {
+          "no_reply": 3,
+          "reply": 0
+        },
+        "questions": 64,
+        "slots": 128,
+        "words": 750
+      },
+      "L": {
+        "after_reply": 66,
+        "assigned": 64,
+        "basic_gap": 25,
+        "both": 28,
+        "contacts_observed": 64,
+        "disputed": 3,
+        "errors": {
+          "content": 11,
+          "other": 23,
+          "rejected": 5,
+          "usable": 89
+        },
+        "execution_gap": 14,
+        "hits": 89,
+        "jobs": 64,
+        "matched": 39,
+        "neither": 3,
+        "observed_sides": 128,
+        "observed_success": 89,
+        "paths": {
+          "no_reply": 6,
+          "reply": 12,
+          "silent": 21
+        },
+        "questions": 44,
+        "slots": 128,
+        "words": 415
+      },
+      "T": {
+        "after_reply": 96,
+        "assigned": 64,
+        "basic_gap": 16,
+        "both": 48,
+        "contacts_observed": 64,
+        "disputed": 0,
+        "errors": {
+          "other": 16,
+          "usable": 112
+        },
+        "execution_gap": 0,
+        "hits": 112,
+        "jobs": 64,
+        "matched": 48,
+        "neither": 0,
+        "observed_sides": 128,
+        "observed_success": 112,
+        "paths": {
+          "reply": 0,
+          "silent": 16
+        },
+        "questions": 48,
+        "slots": 128,
+        "words": 419
+      },
+      "all": {
+        "after_reply": 398,
+        "assigned": 256,
+        "basic_gap": 51,
+        "both": 194,
+        "contacts_observed": 256,
+        "disputed": 5,
+        "errors": {
+          "content": 13,
+          "other": 48,
+          "rejected": 5,
+          "usable": 446
+        },
+        "execution_gap": 15,
+        "hits": 446,
+        "jobs": 256,
+        "matched": 205,
+        "neither": 4,
+        "observed_sides": 512,
+        "observed_success": 446,
+        "paths": {
+          "no_reply": 11,
+          "reply": 12,
+          "silent": 43
+        },
+        "questions": 214,
+        "slots": 512,
+        "words": 2187
+      }
+    },
+    "P": {
+      "A": {
+        "after_reply": 108,
+        "assigned": 64,
+        "basic_gap": 10,
+        "both": 54,
+        "contacts_observed": 64,
+        "disputed": 2,
+        "errors": {
+          "content": 4,
+          "other": 8,
+          "usable": 116
+        },
+        "execution_gap": 2,
+        "hits": 116,
+        "jobs": 64,
+        "matched": 54,
+        "neither": 2,
+        "observed_sides": 128,
+        "observed_success": 116,
+        "paths": {
+          "no_reply": 6,
+          "reply": 0,
+          "silent": 6
+        },
+        "questions": 58,
+        "slots": 128,
+        "words": 544
+      },
+      "G": {
+        "after_reply": 104,
+        "assigned": 64,
+        "basic_gap": 12,
+        "both": 52,
+        "contacts_observed": 64,
+        "disputed": 5,
+        "errors": {
+          "content": 6,
+          "other": 9,
+          "usable": 113
+        },
+        "execution_gap": 3,
+        "hits": 113,
+        "jobs": 64,
+        "matched": 52,
+        "neither": 3,
+        "observed_sides": 128,
+        "observed_success": 113,
+        "paths": {
+          "no_reply": 11,
+          "reply": 0,
+          "silent": 4
+        },
+        "questions": 60,
+        "slots": 128,
+        "words": 663
+      },
+      "L": {
+        "after_reply": 44,
+        "assigned": 64,
+        "basic_gap": 40,
+        "both": 20,
+        "contacts_observed": 64,
+        "disputed": 5,
+        "errors": {
+          "content": 11,
+          "other": 37,
+          "usable": 80
+        },
+        "execution_gap": 8,
+        "hits": 80,
+        "jobs": 64,
+        "matched": 24,
+        "neither": 4,
+        "observed_sides": 128,
+        "observed_success": 80,
+        "paths": {
+          "no_reply": 9,
+          "reply": 4,
+          "silent": 35
+        },
+        "questions": 31,
+        "slots": 128,
+        "words": 254
+      },
+      "T": {
+        "after_reply": 82,
+        "assigned": 64,
+        "basic_gap": 23,
+        "both": 41,
+        "contacts_observed": 64,
+        "disputed": 1,
+        "errors": {
+          "other": 23,
+          "usable": 105
+        },
+        "execution_gap": 0,
+        "hits": 105,
+        "jobs": 64,
+        "matched": 41,
+        "neither": 0,
+        "observed_sides": 128,
+        "observed_success": 105,
+        "paths": {
+          "no_reply": 1,
+          "reply": 0,
+          "silent": 22
+        },
+        "questions": 42,
+        "slots": 128,
+        "words": 350
+      },
+      "all": {
+        "after_reply": 338,
+        "assigned": 256,
+        "basic_gap": 85,
+        "both": 167,
+        "contacts_observed": 256,
+        "disputed": 13,
+        "errors": {
+          "content": 21,
+          "other": 77,
+          "usable": 414
+        },
+        "execution_gap": 13,
+        "hits": 414,
+        "jobs": 256,
+        "matched": 171,
+        "neither": 9,
+        "observed_sides": 512,
+        "observed_success": 414,
+        "paths": {
+          "no_reply": 27,
+          "reply": 4,
+          "silent": 67
+        },
+        "questions": 191,
+        "slots": 512,
+        "words": 1811
+      }
+    },
+    "S": {
+      "A": {
+        "after_reply": 112,
+        "assigned": 64,
+        "basic_gap": 8,
+        "both": 56,
+        "contacts_observed": 64,
+        "disputed": 1,
+        "errors": {
+          "content": 2,
+          "other": 7,
+          "usable": 119
+        },
+        "execution_gap": 1,
+        "hits": 119,
+        "jobs": 64,
+        "matched": 56,
+        "neither": 1,
+        "observed_sides": 128,
+        "observed_success": 119,
+        "paths": {
+          "no_reply": 3,
+          "reply": 0,
+          "silent": 6
+        },
+        "questions": 58,
+        "slots": 128,
+        "words": 545
+      },
+      "G": {
+        "after_reply": 116,
+        "assigned": 64,
+        "basic_gap": 6,
+        "both": 58,
+        "contacts_observed": 64,
+        "disputed": 2,
+        "errors": {
+          "content": 2,
+          "other": 5,
+          "usable": 121
+        },
+        "execution_gap": 1,
+        "hits": 121,
+        "jobs": 64,
+        "matched": 58,
+        "neither": 1,
+        "observed_sides": 128,
+        "observed_success": 121,
+        "paths": {
+          "no_reply": 3,
+          "reply": 0,
+          "silent": 4
+        },
+        "questions": 60,
+        "slots": 128,
+        "words": 684
+      },
+      "L": {
+        "after_reply": 47,
+        "assigned": 64,
+        "basic_gap": 40,
+        "both": 23,
+        "contacts_observed": 64,
+        "disputed": 0,
+        "errors": {
+          "content": 8,
+          "other": 37,
+          "usable": 83
+        },
+        "execution_gap": 5,
+        "hits": 83,
+        "jobs": 64,
+        "matched": 24,
+        "neither": 4,
+        "observed_sides": 128,
+        "observed_success": 83,
+        "paths": {
+          "no_reply": 2,
+          "reply": 1,
+          "silent": 42
+        },
+        "questions": 26,
+        "slots": 128,
+        "words": 240
+      },
+      "T": {
+        "after_reply": 99,
+        "assigned": 64,
+        "basic_gap": 14,
+        "both": 49,
+        "contacts_observed": 64,
+        "disputed": 2,
+        "errors": {
+          "content": 1,
+          "other": 14,
+          "usable": 113
+        },
+        "execution_gap": 1,
+        "hits": 113,
+        "jobs": 64,
+        "matched": 50,
+        "neither": 0,
+        "observed_sides": 128,
+        "observed_success": 113,
+        "paths": {
+          "no_reply": 2,
+          "reply": 1,
+          "silent": 12
+        },
+        "questions": 52,
+        "slots": 128,
+        "words": 438
+      },
+      "all": {
+        "after_reply": 374,
+        "assigned": 256,
+        "basic_gap": 68,
+        "both": 186,
+        "contacts_observed": 256,
+        "disputed": 5,
+        "errors": {
+          "content": 13,
+          "other": 63,
+          "usable": 436
+        },
+        "execution_gap": 8,
+        "hits": 436,
+        "jobs": 256,
+        "matched": 188,
+        "neither": 6,
+        "observed_sides": 512,
+        "observed_success": 436,
+        "paths": {
+          "no_reply": 10,
+          "reply": 2,
+          "silent": 64
+        },
+        "questions": 196,
+        "slots": 512,
+        "words": 1907
+      }
+    }
+  },
+  "repeats": {
+    "Bagain": {
+      "after_reply": 101,
+      "assigned": 64,
+      "basic_gap": 13,
+      "both": 50,
+      "contacts_observed": 64,
+      "disputed": 4,
+      "errors": {
+        "content": 4,
+        "other": 12,
+        "usable": 112
+      },
+      "execution_gap": 3,
+      "hits": 112,
+      "jobs": 64,
+      "matched": 51,
+      "neither": 2,
+      "observed_sides": 128,
+      "observed_success": 112,
+      "paths": {
+        "no_reply": 6,
+        "reply": 1,
+        "silent": 9
+      },
+      "questions": 56,
+      "slots": 128,
+      "words": 513
+    },
+    "Bopen": {
+      "after_reply": 94,
+      "assigned": 64,
+      "basic_gap": 17,
+      "both": 47,
+      "contacts_observed": 64,
+      "disputed": 2,
+      "errors": {
+        "content": 4,
+        "other": 15,
+        "usable": 109
+      },
+      "execution_gap": 2,
+      "hits": 109,
+      "jobs": 64,
+      "matched": 47,
+      "neither": 2,
+      "observed_sides": 128,
+      "observed_success": 109,
+      "paths": {
+        "no_reply": 5,
+        "reply": 0,
+        "silent": 14
+      },
+      "questions": 50,
+      "slots": 128,
+      "words": 478
+    },
+    "Bthird": {
+      "after_reply": 100,
+      "assigned": 64,
+      "basic_gap": 14,
+      "both": 50,
+      "contacts_observed": 64,
+      "disputed": 4,
+      "errors": {
+        "other": 14,
+        "usable": 114
+      },
+      "execution_gap": 0,
+      "hits": 114,
+      "jobs": 64,
+      "matched": 50,
+      "neither": 0,
+      "observed_sides": 128,
+      "observed_success": 114,
+      "paths": {
+        "no_reply": 4,
+        "reply": 0,
+        "silent": 10
+      },
+      "questions": 54,
+      "slots": 128,
+      "words": 503
+    },
+    "Sagain": {
+      "after_reply": 102,
+      "assigned": 64,
+      "basic_gap": 13,
+      "both": 51,
+      "contacts_observed": 64,
+      "disputed": 3,
+      "errors": {
+        "content": 4,
+        "other": 11,
+        "usable": 113
+      },
+      "execution_gap": 2,
+      "hits": 113,
+      "jobs": 64,
+      "matched": 51,
+      "neither": 2,
+      "observed_sides": 128,
+      "observed_success": 113,
+      "paths": {
+        "no_reply": 5,
+        "reply": 0,
+        "silent": 10
+      },
+      "questions": 55,
+      "slots": 128,
+      "words": 554
+    },
+    "Sopen": {
+      "after_reply": 97,
+      "assigned": 64,
+      "basic_gap": 15,
+      "both": 48,
+      "contacts_observed": 64,
+      "disputed": 1,
+      "errors": {
+        "content": 3,
+        "other": 14,
+        "usable": 111
+      },
+      "execution_gap": 2,
+      "hits": 111,
+      "jobs": 64,
+      "matched": 49,
+      "neither": 1,
+      "observed_sides": 128,
+      "observed_success": 111,
+      "paths": {
+        "no_reply": 2,
+        "reply": 1,
+        "silent": 14
+      },
+      "questions": 51,
+      "slots": 128,
+      "words": 509
+    },
+    "Sthird": {
+      "after_reply": 92,
+      "assigned": 64,
+      "basic_gap": 18,
+      "both": 46,
+      "contacts_observed": 64,
+      "disputed": 2,
+      "errors": {
+        "content": 6,
+        "other": 11,
+        "rejected": 8,
+        "usable": 103
+      },
+      "execution_gap": 7,
+      "hits": 103,
+      "jobs": 64,
+      "matched": 46,
+      "neither": 7,
+      "observed_sides": 128,
+      "observed_success": 103,
+      "paths": {
+        "no_reply": 8,
+        "reply": 0,
+        "silent": 17
+      },
+      "questions": 50,
+      "slots": 128,
+      "words": 518
+    }
+  },
+  "third": {
+    "B": {
+      "A": {
+        "after_reply": 28,
+        "assigned": 16,
+        "basic_gap": 2,
+        "both": 14,
+        "contacts_observed": 16,
+        "disputed": 0,
+        "errors": {
+          "other": 2,
+          "usable": 30
+        },
+        "execution_gap": 0,
+        "hits": 30,
+        "jobs": 16,
+        "matched": 14,
+        "neither": 0,
+        "observed_sides": 32,
+        "observed_success": 30,
+        "paths": {
+          "reply": 0,
+          "silent": 2
+        },
+        "questions": 14,
+        "slots": 32,
+        "words": 117
+      },
+      "G": {
+        "after_reply": 28,
+        "assigned": 16,
+        "basic_gap": 2,
+        "both": 14,
+        "contacts_observed": 16,
+        "disputed": 2,
+        "errors": {
+          "other": 2,
+          "usable": 30
+        },
+        "execution_gap": 0,
+        "hits": 30,
+        "jobs": 16,
+        "matched": 14,
+        "neither": 0,
+        "observed_sides": 32,
+        "observed_success": 30,
+        "paths": {
+          "no_reply": 2,
+          "reply": 0
+        },
+        "questions": 16,
+        "slots": 32,
+        "words": 181
+      },
+      "L": {
+        "after_reply": 20,
+        "assigned": 16,
+        "basic_gap": 6,
+        "both": 10,
+        "contacts_observed": 16,
+        "disputed": 2,
+        "errors": {
+          "other": 6,
+          "usable": 26
+        },
+        "execution_gap": 0,
+        "hits": 26,
+        "jobs": 16,
+        "matched": 10,
+        "neither": 0,
+        "observed_sides": 32,
+        "observed_success": 26,
+        "paths": {
+          "no_reply": 2,
+          "reply": 0,
+          "silent": 4
+        },
+        "questions": 12,
+        "slots": 32,
+        "words": 95
+      },
+      "T": {
+        "after_reply": 24,
+        "assigned": 16,
+        "basic_gap": 4,
+        "both": 12,
+        "contacts_observed": 16,
+        "disputed": 0,
+        "errors": {
+          "other": 4,
+          "usable": 28
+        },
+        "execution_gap": 0,
+        "hits": 28,
+        "jobs": 16,
+        "matched": 12,
+        "neither": 0,
+        "observed_sides": 32,
+        "observed_success": 28,
+        "paths": {
+          "reply": 0,
+          "silent": 4
+        },
+        "questions": 12,
+        "slots": 32,
+        "words": 110
+      },
+      "all": {
+        "after_reply": 100,
+        "assigned": 64,
+        "basic_gap": 14,
+        "both": 50,
+        "contacts_observed": 64,
+        "disputed": 4,
+        "errors": {
+          "other": 14,
+          "usable": 114
+        },
+        "execution_gap": 0,
+        "hits": 114,
+        "jobs": 64,
+        "matched": 50,
+        "neither": 0,
+        "observed_sides": 128,
+        "observed_success": 114,
+        "paths": {
+          "no_reply": 4,
+          "reply": 0,
+          "silent": 10
+        },
+        "questions": 54,
+        "slots": 128,
+        "words": 503
+      }
+    },
+    "S": {
+      "A": {
+        "after_reply": 28,
+        "assigned": 16,
+        "basic_gap": 2,
+        "both": 14,
+        "contacts_observed": 16,
+        "disputed": 0,
+        "errors": {
+          "other": 2,
+          "usable": 30
+        },
+        "execution_gap": 0,
+        "hits": 30,
+        "jobs": 16,
+        "matched": 14,
+        "neither": 0,
+        "observed_sides": 32,
+        "observed_success": 30,
+        "paths": {
+          "reply": 0,
+          "silent": 2
+        },
+        "questions": 14,
+        "slots": 32,
+        "words": 122
+      },
+      "G": {
+        "after_reply": 24,
+        "assigned": 16,
+        "basic_gap": 4,
+        "both": 12,
+        "contacts_observed": 16,
+        "disputed": 2,
+        "errors": {
+          "content": 4,
+          "rejected": 4,
+          "usable": 24
+        },
+        "execution_gap": 4,
+        "hits": 24,
+        "jobs": 16,
+        "matched": 12,
+        "neither": 4,
+        "observed_sides": 32,
+        "observed_success": 24,
+        "paths": {
+          "no_reply": 8,
+          "reply": 0
+        },
+        "questions": 16,
+        "slots": 32,
+        "words": 219
+      },
+      "L": {
+        "after_reply": 12,
+        "assigned": 16,
+        "basic_gap": 10,
+        "both": 6,
+        "contacts_observed": 16,
+        "disputed": 0,
+        "errors": {
+          "content": 2,
+          "other": 7,
+          "rejected": 4,
+          "usable": 19
+        },
+        "execution_gap": 3,
+        "hits": 19,
+        "jobs": 16,
+        "matched": 6,
+        "neither": 3,
+        "observed_sides": 32,
+        "observed_success": 19,
+        "paths": {
+          "reply": 0,
+          "silent": 13
+        },
+        "questions": 6,
+        "slots": 32,
+        "words": 46
+      },
+      "T": {
+        "after_reply": 28,
+        "assigned": 16,
+        "basic_gap": 2,
+        "both": 14,
+        "contacts_observed": 16,
+        "disputed": 0,
+        "errors": {
+          "other": 2,
+          "usable": 30
+        },
+        "execution_gap": 0,
+        "hits": 30,
+        "jobs": 16,
+        "matched": 14,
+        "neither": 0,
+        "observed_sides": 32,
+        "observed_success": 30,
+        "paths": {
+          "reply": 0,
+          "silent": 2
+        },
+        "questions": 14,
+        "slots": 32,
+        "words": 131
+      },
+      "all": {
+        "after_reply": 92,
+        "assigned": 64,
+        "basic_gap": 18,
+        "both": 46,
+        "contacts_observed": 64,
+        "disputed": 2,
+        "errors": {
+          "content": 6,
+          "other": 11,
+          "rejected": 8,
+          "usable": 103
+        },
+        "execution_gap": 7,
+        "hits": 103,
+        "jobs": 64,
+        "matched": 46,
+        "neither": 7,
+        "observed_sides": 128,
+        "observed_success": 103,
+        "paths": {
+          "no_reply": 8,
+          "reply": 0,
+          "silent": 17
+        },
+        "questions": 50,
+        "slots": 128,
+        "words": 518
+      }
+    }
+  }
+}

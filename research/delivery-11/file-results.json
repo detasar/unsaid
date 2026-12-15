@@ -1,0 +1,83 @@
+{
+  "files": {
+    "actual_files": 1776,
+    "scenario_scores": 2048
+  },
+  "additional_native_reads": {
+    "dates.json read": 251,
+    "shortlist.json read": 228,
+    "captions.srt read": 198
+  },
+  "distinct_native_checks": 110,
+  "excluding_copy": {
+    "SB": {
+      "pairs": 224,
+      "left": 399,
+      "right": 396,
+      "wins": 23,
+      "losses": 19,
+      "change": 0.67,
+      "ci": [
+        -0.223,
+        1.786
+      ],
+      "leave": [
+        0.26,
+        1.042
+      ],
+      "disputed_bound": [
+        0.0,
+        1.339
+      ],
+      "extra_contacts": 0,
+      "information": 0.223,
+      "execution": 0.447
+    },
+    "FB": {
+      "pairs": 224,
+      "left": 401,
+      "right": 396,
+      "wins": 18,
+      "losses": 15,
+      "change": 1.116,
+      "ci": [
+        -2.679,
+        5.134
+      ],
+      "leave": [
+        -0.521,
+        2.604
+      ],
+      "disputed_bound": [
+        0.223,
+        1.562
+      ],
+      "extra_contacts": 10,
+      "information": 2.232,
+      "execution": -1.116
+    },
+    "PB": {
+      "pairs": 224,
+      "left": 375,
+      "right": 396,
+      "wins": 11,
+      "losses": 29,
+      "change": -4.688,
+      "ci": [
+        -7.589,
+        -2.009
+      ],
+      "leave": [
+        -5.469,
+        -3.906
+      ],
+      "disputed_bound": [
+        -5.58,
+        -1.562
+      ],
+      "extra_contacts": -11,
+      "information": -4.018,
+      "execution": -0.67
+    }
+  }
+}
