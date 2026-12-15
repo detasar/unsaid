@@ -1,34 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="264" viewBox="0 0 1280 264" role="img" aria-labelledby="brand desc">
-  <title id="brand">Unsaid</title>
-  <desc id="desc">Many possible directions converge on one decision.</desc>
-  <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="0">
-      <stop stop-color="#0a2023"/><stop offset="1" stop-color="#093536"/>
-    </linearGradient>
-    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
-      <stop stop-color="white" stop-opacity="0"/><stop offset=".33" stop-color="white"/>
-    </linearGradient>
-    <mask id="paths"><rect x="620" width="660" height="264" fill="url(#fade)"/></mask>
-  </defs>
-  <rect width="1280" height="264" rx="18" fill="url(#sky)"/>
-  <g fill="none" mask="url(#paths)">
-    <path d="M624 -23 C789 -23 830 122 1004 132" stroke="#84e2c9" stroke-width="1.65" opacity="0.45"/>
-    <path d="M624 8 C789 8 830 124 1004 132" stroke="#84e2c9" stroke-width="1.65" opacity="0.54"/>
-    <path d="M624 39 C789 39 830 126 1004 132" stroke="#84e2c9" stroke-width="1.65" opacity="0.63"/>
-    <path d="M624 70 C789 70 830 128 1004 132" stroke="#84e2c9" stroke-width="1.65" opacity="0.71"/>
-    <path d="M624 101 C789 101 830 130 1004 132" stroke="#84e2c9" stroke-width="1.65" opacity="0.80"/>
-    <path d="M624 132 C789 132 830 132 1004 132" stroke="#fdd078" stroke-width="3" opacity="1"/>
-    <path d="M624 163 C789 163 830 134 1004 132" stroke="#84e2c9" stroke-width="1.65" opacity="0.80"/>
-    <path d="M624 194 C789 194 830 136 1004 132" stroke="#84e2c9" stroke-width="1.65" opacity="0.71"/>
-    <path d="M624 225 C789 225 830 138 1004 132" stroke="#84e2c9" stroke-width="1.65" opacity="0.63"/>
-    <path d="M624 256 C789 256 830 140 1004 132" stroke="#84e2c9" stroke-width="1.65" opacity="0.54"/>
-    <path d="M624 287 C789 287 830 142 1004 132" stroke="#84e2c9" stroke-width="1.65" opacity="0.45"/>
-    <path d="M1004 132 H1280" stroke="#fdd078" stroke-width="3"/>
-    <circle cx="1004" cy="132" r="93" stroke="#97dacb" stroke-dasharray="2 8" stroke-width="2" opacity=".5"/>
-    <circle cx="1004" cy="132" r="57" stroke="#a9e9d2" stroke-opacity=".34"/>
-    <circle cx="1004" cy="132" r="29" fill="#0a3031" stroke="#fdd078" stroke-width="2"/>
-    <circle cx="1004" cy="132" r="11" fill="#fdd078"/>
-  </g>
-  <text x="67" y="152" fill="#f7f6e9" font-size="135" letter-spacing="-5" font-family="Georgia, 'Times New Roman', serif">Unsaid<tspan fill="#fdd078">.</tspan></text>
-  <text x="73" y="209" fill="#b3e8db" font-size="31" font-family="Arial, Helvetica, sans-serif">Find the choice that changes the work.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 325 85" width="325" height="85" role="img" aria-labelledby="title">
+  <title id="title">Unsaid</title>
+  <path fill="#7354ed" d="M7 22Q7 5 24 5H55Q72 5 72 22V43Q72 60 55 60H34L15 73L18 59Q7 56 7 43Z"/><path d="M24 22V32C24 52 55 52 55 32V22" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="66" cy="10" r="9" fill="#ffb44b"/>
+  <text x="88" y="61" font-family="Arial, Helvetica, sans-serif" font-weight="bold" letter-spacing="-4" font-size="73" fill="#7959e7">Unsaid</text>
 </svg>

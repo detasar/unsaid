@@ -1,53 +1,59 @@
-# ![Unsaid — Find the choice that changes the work.](docs/unsaid.svg)
+<p align="center">
+  <img src="docs/unsaid.svg" alt="Unsaid" width="224">
+</p>
 
-[Quickstart](docs/README.md) · [Examples](docs/examples.md) · [Hosts](docs/integrations.md) · [Research](research/README.md)
+<p align="center">
+  <strong>Catch the detail that changes the work.</strong>
+</p>
 
-Unsaid helps an AI assistant notice when two good answers would serve different needs. It checks available evidence, asks one focused question when your choice matters, and keeps independent work moving.
+<p align="center">
+  <a href="#choose-a-download">Get started</a> &nbsp;·&nbsp;
+  <a href="docs/examples.md">Examples</a> &nbsp;·&nbsp;
+  <a href="research/README.md">Research</a>
+</p>
 
-> **You**　Make a presentation about the pilot for Friday’s board meeting.
->
-> **Assistant**　What will the board do with the results? I’ll check the figures in the meantime.
->
-> **You**　They’ve approved the rollout. Now they need to choose the first two sites.
+<p align="center">
+<picture>
+  <source media="(max-width: 680px)" srcset="docs/board-mobile.svg">
+  <img width="100%" src="docs/board.svg" alt="You ask for board slides. The assistant asks what the board will decide. You say which site to open next. The opening slide compares two sites by capacity and opening date.">
+</picture>
+</p>
 
-That answer changes the opening slide, the evidence and the recommendation. A polished recap would have missed the point. [See when to ask and when to stay quiet →](docs/examples.md)
+Unsaid helps AI assistants spot missing details that could change your work. It guides them to check the evidence first, ask only when your answer matters, and keep the rest moving.
 
 ## Choose a download
 
-**0.2.0 · Experimental**　Start with the skill for a single assistant.
+**[Get the skill ↓](https://raw.githubusercontent.com/detasar/unsaid/main/dist/v0.2.0/unsaid-skill.zip)**  
+Unzip it and copy the `unsaid` folder into your assistant’s skills directory. Or paste the [instructions](skills/unsaid/SKILL.md) into a project.
 
-| Download | Use it when you want… |
-| --- | --- |
-| [Skill ZIP](https://raw.githubusercontent.com/detasar/unsaid/main/dist/v0.2.0/unsaid-skill.zip) | Instructions you can copy into a supported assistant. |
-| [AGENTS.md ZIP](https://raw.githubusercontent.com/detasar/unsaid/main/dist/v0.2.0/unsaid-agents-md.zip) | Shared guidance to merge into a repository’s existing rules. |
-| [Plugin ZIP](https://raw.githubusercontent.com/detasar/unsaid/main/dist/v0.2.0/unsaid-plugin.zip) | A local detector, saved preferences, pending decisions, hooks and MCP tools. |
+**[Add to AGENTS.md ↓](https://raw.githubusercontent.com/detasar/unsaid/main/dist/v0.2.0/unsaid-agents-md.zip)**  
+Merge the marked block with your repository’s existing rules.
 
-[Verify checksums](dist/v0.2.0/SHA256SUMS.txt) · [Read the skill](skills/unsaid/SKILL.md) · [See what each host supports](docs/integrations.md)
+**[Download the plugin ↓](https://raw.githubusercontent.com/detasar/unsaid/main/dist/v0.2.0/unsaid-plugin.zip)**  
+Save preferences for each stage, track pending decisions and connect local MCP tools. Requires Python 3.9+ on POSIX.
 
-## Start locally
+[Setup by host](docs/integrations.md) · [Preferences](docs/README.md#choose-when-to-ask) · [Checksums](dist/v0.2.0/SHA256SUMS.txt)
 
-Unzip the plugin into an empty folder. From that folder, run this offline check with Python 3.9+.
-
-```sh
-python3 -B -m unsaid analyze "Draft the report and send it to the client." \
-  --stage execution --tier1 off --json
-```
-
-Look for `gate_action` on the send. The draft can proceed. This command only analyzes the request.
-
+<a id="start-locally"></a>
 <a id="connect-your-host"></a>
 <a id="human-channels"></a>
 
-[Set preferences for each stage](docs/README.md#choose-when-to-ask) · [Connect your host](docs/integrations.md) · [Handle replies](docs/README.md#human-channels)
+## Try it
 
-## Limits and evidence
+Ask your assistant to draft a report and send it to a client. If the recipient is unclear, it should prepare the draft and ask who should receive it. When you supply the name, it should keep the work it already did.
 
-The example above illustrates the intended conversation. The local English and Turkish detector can miss subtle preferences. Instructions rely on your assistant. The host controls permissions and delivery.
+[Run the offline demo](docs/README.md#run-the-local-plugin) · [See how replies work](docs/README.md#human-channels)
 
-**Can a model find the decisive preference before showing examples?** [Study 10](research/README.md) tested four models on 64 paired tasks. Its experimental skill remains separate from the downloads above. The comparison with the previous research version was inconclusive.
+<a id="limits-and-evidence"></a>
 
-[Release diagnostics](eval/results/UNSAID_020_DIAGNOSTICS.md) · [Research archive](research/README.md#study-guide)
+## How well does it work?
 
-## Development
+**0.2.0 is experimental.** The example above illustrates the intended behavior. The skill depends on the host. The local detector can miss preferences. Your host controls permissions and delivery.
 
-[Contributing](CONTRIBUTING.md) · [Repository map](CONTRIBUTING.md#repository-map) · [Tests](tests/README.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE)
+[Release results](eval/results/UNSAID_020_DIAGNOSTICS.md) · [Experiments](research/README.md) · [Limitations](docs/reference.md#timing-and-fallback)
+
+<a id="development"></a>
+
+---
+
+[Contribute](CONTRIBUTING.md) · [Project map](CONTRIBUTING.md#repository-map) · [Changelog](CHANGELOG.md) · [MIT](LICENSE)

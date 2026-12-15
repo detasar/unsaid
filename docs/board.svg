@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 396" width="1140" height="396" role="img" aria-labelledby="title desc">
+  <title id="title">From a board meeting to a site decision</title>
+  <desc id="desc">A request for slides prompts one question about the board's decision. The first slide compares Harbor with Hillcrest.</desc>
+  <style>.name{font-size:20px;font-weight:700}.message{font-size:26px;letter-spacing:-.25px;fill:#201e42}</style>
+  <rect width="100%" height="100%" rx="20" fill="#f0eefe"/>
+  <g transform="translate(36 53)" fill="#514f69"><g font-family="Arial, Helvetica, sans-serif">
+    <g transform="translate(4 8)">
+      <g transform="scale(.49)"><circle cx="38" cy="38" r="36" fill="#fff"/><path d="M17 60Q22 46 38 46T59 60" fill="#696782"/><circle cx="38" cy="28" r="12" fill="#696782"/></g>
+      <text x="53" y="26" class="name">You</text>
+      <text x="53" y="60" class="message">Make slides for the board meeting.</text>
+    </g>
+    <g transform="translate(4 111)">
+      <g transform="scale(.49)"><path fill="#7354ed" d="M7 22Q7 5 24 5H55Q72 5 72 22V43Q72 60 55 60H34L15 73L18 59Q7 56 7 43Z"/><path d="M24 22V32C24 52 55 52 55 32V22" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="66" cy="10" r="9" fill="#ffb44b"/></g>
+      <text x="53" y="26" class="name" fill="#633bda">Assistant</text>
+      <text x="53" y="60" class="message" font-weight="bold">What will the board decide?</text>
+    </g>
+    <g transform="translate(4 214)">
+      <g transform="scale(.49)"><circle cx="38" cy="38" r="36" fill="#fff"/><path d="M17 60Q22 46 38 46T59 60" fill="#696782"/><circle cx="38" cy="28" r="12" fill="#696782"/></g>
+      <text x="53" y="26" class="name">You</text>
+      <text x="53" y="60" class="message">Which site to open next.</text>
+    </g>
+  </g></g>
+  <g transform="translate(555 46)"><g font-family="Arial, Helvetica, sans-serif">
+    <rect x="10" y="12" width="540" height="302" rx="14" fill="#5447ad" opacity=".14"/>
+    <rect width="540" height="302" rx="14" fill="#201e42"/>
+    <circle cx="31" cy="31" r="5" fill="#ffb852"/>
+    <text x="46" y="36" font-weight="bold" font-size="13" letter-spacing="2.4" fill="#d3caff">BOARD DECISION</text>
+    <text x="510" y="36" font-size="14" text-anchor="end" fill="#d3caff">01 / 06</text>
+    <text x="25" y="83" font-size="36" letter-spacing="-1" font-weight="bold" fill="white">Where should we open?</text>
+    <g transform="translate(26 107)">
+      <rect width="236" height="89" rx="7" fill="#b9adff"/>
+      <circle cx="182" cy="30" r="18" fill="#ffe0a3"/>
+      <path d="M0 60L34 37L52 51L89 20L134 55L167 26L236 68V82H0Z" fill="#907beb"/>
+      <path d="M0 62Q95 58 157 59T236 60 V81Q236 89 228 89H8Q0 89 0 81Z" fill="#6251b2"/>
+      <path d="M25 65V34L47 22L69 34V65M72 65V40H108V65M130 64V47L142 36L154 47V64" fill="#383360"/>
+      <path d="M33 41H62M33 49H62M80 49H103M138 53H148" stroke="#ffe2b3" stroke-width="4" stroke-dasharray="5 4"/>
+      <path d="M15 71H95M115 73H165M180 67H225M54 79H151M18 82H40M160 83H199" stroke="#b8acff" stroke-width="2"/>
+      <text y="123" font-size="25" font-weight="bold" fill="white">Harbor</text>
+      <text y="155" font-size="21" fill="#d7d2f3">80 seats · May</text>
+    </g>
+    <g transform="translate(278 107)">
+      <rect width="236" height="89" rx="7" fill="#ffcf96"/>
+      <circle cx="53" cy="33" r="21" fill="#fff0c9"/>
+      <path d="M0 72Q82 50 122 53T236 39V80H0" fill="#f7a357"/>
+      <path d="M0 62Q60 55 130 66T236 61V82Q236 89 228 89H8Q0 89 0 81Z" fill="#ba5e47"/>
+      <path d="M115 66V27H161V66M173 66V43H205V66" fill="#713f47"/>
+      <path d="M105 32L138 11L170 32M167 47L190 30L214 47" fill="#413353"/>
+      <path d="M123 42H156M123 51H156M179 55H201" stroke="#ffd090" stroke-width="5" stroke-dasharray="6 4"/>
+      <path d="M50 89V78L136 65L97 89Z" fill="#ffd090" opacity=".8"/>
+      <path d="M28 70V44M81 70V36" stroke="#643648" stroke-width="4"/>
+      <path d="M15 56L28 24L41 56M64 58L81 14L98 58" fill="#67455d"/>
+      <text y="123" font-size="25" font-weight="bold" fill="white">Hillcrest</text>
+      <text y="155" font-size="21" fill="#d7d2f3">120 seats · July</text>
+    </g>
+  </g></g>
+</svg>
