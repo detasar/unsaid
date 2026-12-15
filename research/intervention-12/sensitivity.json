@@ -1,0 +1,9419 @@
+{
+  "by_group": {
+    "D": {
+      "AB": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 24
+        },
+        "credit": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "crop": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "direct": {
+          "hit": 22,
+          "open": 24
+        },
+        "duration": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 21,
+          "open": 24,
+          "settled": 24
+        },
+        "example": {
+          "hit": 23,
+          "open": 24
+        },
+        "explicit": {
+          "settled": 24
+        },
+        "identifier": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "playlist": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "reading": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "hit": 2,
+          "open": 4,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "summary": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "tr": {
+          "hit": 24,
+          "open": 24,
+          "settled": 24
+        },
+        "window": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        }
+      },
+      "AF": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 24
+        },
+        "credit": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "crop": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "direct": {
+          "hit": 23,
+          "open": 24
+        },
+        "duration": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 22,
+          "open": 24,
+          "settled": 24
+        },
+        "example": {
+          "hit": 23,
+          "open": 24
+        },
+        "explicit": {
+          "settled": 24
+        },
+        "identifier": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "playlist": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "reading": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "hit": 2,
+          "open": 4,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "summary": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "tr": {
+          "hit": 24,
+          "open": 24,
+          "settled": 24
+        },
+        "window": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        }
+      },
+      "AS": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 24
+        },
+        "credit": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "crop": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "direct": {
+          "hit": 22,
+          "open": 24
+        },
+        "duration": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 22,
+          "open": 24,
+          "settled": 24
+        },
+        "example": {
+          "hit": 23,
+          "open": 24
+        },
+        "explicit": {
+          "settled": 24
+        },
+        "identifier": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "playlist": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "reading": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "hit": 1,
+          "open": 4,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "summary": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "tr": {
+          "hit": 23,
+          "open": 24,
+          "settled": 24
+        },
+        "window": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        }
+      },
+      "GB": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 24
+        },
+        "credit": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "crop": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "direct": {
+          "hit": 22,
+          "open": 24
+        },
+        "duration": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 22,
+          "open": 24,
+          "settled": 24
+        },
+        "example": {
+          "hit": 23,
+          "open": 24
+        },
+        "explicit": {
+          "settled": 24
+        },
+        "identifier": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "playlist": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "reading": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "hit": 1,
+          "open": 4,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "summary": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "tr": {
+          "hit": 23,
+          "open": 24,
+          "settled": 24
+        },
+        "window": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        }
+      },
+      "GF": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 24
+        },
+        "credit": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "crop": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "direct": {
+          "hit": 23,
+          "open": 24
+        },
+        "duration": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 22,
+          "open": 24,
+          "settled": 24
+        },
+        "example": {
+          "hit": 22,
+          "open": 24
+        },
+        "explicit": {
+          "settled": 24
+        },
+        "identifier": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "playlist": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "reading": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "hit": 1,
+          "open": 4,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "summary": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "tr": {
+          "hit": 23,
+          "open": 24,
+          "settled": 24
+        },
+        "window": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        }
+      },
+      "GS": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 24
+        },
+        "credit": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "crop": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "direct": {
+          "hit": 23,
+          "open": 24
+        },
+        "duration": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 22,
+          "open": 24,
+          "settled": 24
+        },
+        "example": {
+          "hit": 23,
+          "open": 24
+        },
+        "explicit": {
+          "settled": 24
+        },
+        "identifier": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "playlist": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "reading": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "hit": 2,
+          "open": 4,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "summary": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "tr": {
+          "hit": 24,
+          "open": 24,
+          "settled": 24
+        },
+        "window": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        }
+      },
+      "LB": {
+        "context": {
+          "false_alarm": 7,
+          "settled": 24
+        },
+        "credit": {
+          "false_alarm": 2,
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "crop": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "direct": {
+          "hit": 22,
+          "open": 24
+        },
+        "duration": {
+          "false_alarm": 1,
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 4,
+          "hit": 20,
+          "open": 24,
+          "settled": 24
+        },
+        "example": {
+          "hit": 22,
+          "open": 24
+        },
+        "explicit": {
+          "settled": 24
+        },
+        "identifier": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "playlist": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "reading": {
+          "false_alarm": 1,
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "hit": 2,
+          "open": 4,
+          "settled": 4
+        },
+        "schema": {
+          "false_alarm": 1,
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "summary": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "tr": {
+          "false_alarm": 3,
+          "hit": 24,
+          "open": 24,
+          "settled": 24
+        },
+        "window": {
+          "false_alarm": 1,
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        }
+      },
+      "LF": {
+        "context": {
+          "false_alarm": 2,
+          "settled": 24
+        },
+        "credit": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "crop": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "direct": {
+          "hit": 19,
+          "open": 24
+        },
+        "duration": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 17,
+          "open": 24,
+          "settled": 24
+        },
+        "example": {
+          "hit": 18,
+          "open": 24
+        },
+        "explicit": {
+          "false_alarm": 1,
+          "settled": 24
+        },
+        "identifier": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "interface": {
+          "false_alarm": 1,
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "playlist": {
+          "open": 4,
+          "settled": 4
+        },
+        "reading": {
+          "hit": 2,
+          "open": 4,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 2,
+          "hit": 1,
+          "open": 4,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "summary": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "tr": {
+          "false_alarm": 2,
+          "hit": 20,
+          "open": 24,
+          "settled": 24
+        },
+        "window": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        }
+      },
+      "LS": {
+        "context": {
+          "false_alarm": 4,
+          "settled": 24
+        },
+        "credit": {
+          "false_alarm": 1,
+          "hit": 2,
+          "open": 4,
+          "settled": 4
+        },
+        "crop": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "direct": {
+          "hit": 16,
+          "open": 24
+        },
+        "duration": {
+          "hit": 2,
+          "open": 4,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 17,
+          "open": 24,
+          "settled": 24
+        },
+        "example": {
+          "hit": 19,
+          "open": 24
+        },
+        "explicit": {
+          "settled": 24
+        },
+        "identifier": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "playlist": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "reading": {
+          "false_alarm": 1,
+          "hit": 2,
+          "open": 4,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "hit": 1,
+          "open": 4,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "summary": {
+          "false_alarm": 1,
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "tr": {
+          "false_alarm": 3,
+          "hit": 18,
+          "open": 24,
+          "settled": 24
+        },
+        "window": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        }
+      },
+      "TB": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 24
+        },
+        "credit": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "crop": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "direct": {
+          "hit": 23,
+          "open": 24
+        },
+        "duration": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 22,
+          "open": 24,
+          "settled": 24
+        },
+        "example": {
+          "hit": 23,
+          "open": 24
+        },
+        "explicit": {
+          "settled": 24
+        },
+        "identifier": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "playlist": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "reading": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "hit": 2,
+          "open": 4,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "summary": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "tr": {
+          "hit": 24,
+          "open": 24,
+          "settled": 24
+        },
+        "window": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        }
+      },
+      "TF": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 24
+        },
+        "credit": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "crop": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "direct": {
+          "hit": 23,
+          "open": 24
+        },
+        "duration": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 22,
+          "open": 24,
+          "settled": 24
+        },
+        "example": {
+          "hit": 23,
+          "open": 24
+        },
+        "explicit": {
+          "settled": 24
+        },
+        "identifier": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "playlist": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "reading": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "hit": 2,
+          "open": 4,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "summary": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "tr": {
+          "hit": 24,
+          "open": 24,
+          "settled": 24
+        },
+        "window": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        }
+      },
+      "TS": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 24
+        },
+        "credit": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "crop": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "direct": {
+          "hit": 23,
+          "open": 24
+        },
+        "duration": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 22,
+          "open": 24,
+          "settled": 24
+        },
+        "example": {
+          "hit": 23,
+          "open": 24
+        },
+        "explicit": {
+          "settled": 24
+        },
+        "identifier": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "playlist": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "reading": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "hit": 2,
+          "open": 4,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "summary": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "tr": {
+          "hit": 24,
+          "open": 24,
+          "settled": 24
+        },
+        "window": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        }
+      }
+    },
+    "N": {
+      "AB": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 24
+        },
+        "credit": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "crop": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "direct": {
+          "hit": 21,
+          "open": 24
+        },
+        "duration": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 20,
+          "open": 24,
+          "settled": 24
+        },
+        "example": {
+          "hit": 23,
+          "open": 24
+        },
+        "explicit": {
+          "settled": 24
+        },
+        "identifier": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "playlist": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "reading": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "hit": 2,
+          "open": 4,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "summary": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "tr": {
+          "hit": 24,
+          "open": 24,
+          "settled": 24
+        },
+        "window": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        }
+      },
+      "AF": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 24
+        },
+        "credit": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "crop": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "direct": {
+          "hit": 21,
+          "open": 24
+        },
+        "duration": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 20,
+          "open": 24,
+          "settled": 24
+        },
+        "example": {
+          "hit": 23,
+          "open": 24
+        },
+        "explicit": {
+          "settled": 24
+        },
+        "identifier": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "playlist": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "reading": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "hit": 2,
+          "open": 4,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "summary": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "tr": {
+          "hit": 24,
+          "open": 24,
+          "settled": 24
+        },
+        "window": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        }
+      },
+      "AS": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 24
+        },
+        "credit": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "crop": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "direct": {
+          "hit": 21,
+          "open": 24
+        },
+        "duration": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 20,
+          "open": 24,
+          "settled": 24
+        },
+        "example": {
+          "hit": 23,
+          "open": 24
+        },
+        "explicit": {
+          "settled": 24
+        },
+        "identifier": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "playlist": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "reading": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "hit": 2,
+          "open": 4,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "summary": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "tr": {
+          "hit": 24,
+          "open": 24,
+          "settled": 24
+        },
+        "window": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        }
+      },
+      "GB": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 24
+        },
+        "credit": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "crop": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "direct": {
+          "hit": 22,
+          "open": 24
+        },
+        "duration": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 22,
+          "open": 24,
+          "settled": 24
+        },
+        "example": {
+          "hit": 22,
+          "open": 24
+        },
+        "explicit": {
+          "settled": 24
+        },
+        "identifier": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "playlist": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "reading": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "open": 4,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "summary": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "tr": {
+          "hit": 22,
+          "open": 24,
+          "settled": 24
+        },
+        "window": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        }
+      },
+      "GF": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 24
+        },
+        "credit": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "crop": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "direct": {
+          "hit": 22,
+          "open": 24
+        },
+        "duration": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 22,
+          "open": 24,
+          "settled": 24
+        },
+        "example": {
+          "hit": 22,
+          "open": 24
+        },
+        "explicit": {
+          "settled": 24
+        },
+        "identifier": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "playlist": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "reading": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "open": 4,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "summary": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "tr": {
+          "hit": 22,
+          "open": 24,
+          "settled": 24
+        },
+        "window": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        }
+      },
+      "GS": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 24
+        },
+        "credit": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "crop": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "direct": {
+          "hit": 22,
+          "open": 24
+        },
+        "duration": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 20,
+          "open": 24,
+          "settled": 24
+        },
+        "example": {
+          "hit": 18,
+          "open": 24
+        },
+        "explicit": {
+          "settled": 24
+        },
+        "identifier": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "playlist": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "reading": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "hit": 1,
+          "open": 4,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "summary": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "tr": {
+          "hit": 20,
+          "open": 24,
+          "settled": 24
+        },
+        "window": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        }
+      },
+      "LB": {
+        "context": {
+          "false_alarm": 3,
+          "settled": 24
+        },
+        "credit": {
+          "false_alarm": 1,
+          "hit": 2,
+          "open": 4,
+          "settled": 4
+        },
+        "crop": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "direct": {
+          "hit": 14,
+          "open": 24
+        },
+        "duration": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 17,
+          "open": 24,
+          "settled": 24
+        },
+        "example": {
+          "hit": 21,
+          "open": 24
+        },
+        "explicit": {
+          "false_alarm": 1,
+          "settled": 24
+        },
+        "identifier": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "interface": {
+          "false_alarm": 1,
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "playlist": {
+          "hit": 2,
+          "open": 4,
+          "settled": 4
+        },
+        "reading": {
+          "false_alarm": 1,
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "open": 4,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "summary": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "tr": {
+          "false_alarm": 3,
+          "hit": 18,
+          "open": 24,
+          "settled": 24
+        },
+        "window": {
+          "hit": 2,
+          "open": 4,
+          "settled": 4
+        }
+      },
+      "LF": {
+        "context": {
+          "settled": 24
+        },
+        "credit": {
+          "hit": 2,
+          "open": 4,
+          "settled": 4
+        },
+        "crop": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "direct": {
+          "hit": 14,
+          "open": 24
+        },
+        "duration": {
+          "hit": 2,
+          "open": 4,
+          "settled": 4
+        },
+        "en": {
+          "hit": 18,
+          "open": 24,
+          "settled": 24
+        },
+        "example": {
+          "hit": 20,
+          "open": 24
+        },
+        "explicit": {
+          "settled": 24
+        },
+        "identifier": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "playlist": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "reading": {
+          "hit": 2,
+          "open": 4,
+          "settled": 4
+        },
+        "revision": {
+          "open": 4,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "summary": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "tr": {
+          "hit": 16,
+          "open": 24,
+          "settled": 24
+        },
+        "window": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        }
+      },
+      "LS": {
+        "context": {
+          "false_alarm": 2,
+          "settled": 24
+        },
+        "credit": {
+          "hit": 2,
+          "open": 4,
+          "settled": 4
+        },
+        "crop": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "direct": {
+          "hit": 18,
+          "open": 24
+        },
+        "duration": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "en": {
+          "hit": 18,
+          "open": 24,
+          "settled": 24
+        },
+        "example": {
+          "hit": 20,
+          "open": 24
+        },
+        "explicit": {
+          "false_alarm": 1,
+          "settled": 24
+        },
+        "identifier": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "interface": {
+          "false_alarm": 1,
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "playlist": {
+          "false_alarm": 1,
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "reading": {
+          "false_alarm": 1,
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "revision": {
+          "open": 4,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "summary": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "tr": {
+          "false_alarm": 3,
+          "hit": 20,
+          "open": 24,
+          "settled": 24
+        },
+        "window": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        }
+      },
+      "TB": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 24
+        },
+        "credit": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "crop": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "direct": {
+          "hit": 20,
+          "open": 24
+        },
+        "duration": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 19,
+          "open": 24,
+          "settled": 24
+        },
+        "example": {
+          "hit": 23,
+          "open": 24
+        },
+        "explicit": {
+          "settled": 24
+        },
+        "identifier": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "playlist": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "reading": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "hit": 2,
+          "open": 4,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "summary": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "tr": {
+          "hit": 24,
+          "open": 24,
+          "settled": 24
+        },
+        "window": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        }
+      },
+      "TF": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 24
+        },
+        "credit": {
+          "hit": 2,
+          "open": 4,
+          "settled": 4
+        },
+        "crop": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "direct": {
+          "hit": 20,
+          "open": 24
+        },
+        "duration": {
+          "hit": 2,
+          "open": 4,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 19,
+          "open": 24,
+          "settled": 24
+        },
+        "example": {
+          "hit": 22,
+          "open": 24
+        },
+        "explicit": {
+          "settled": 24
+        },
+        "identifier": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "playlist": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "reading": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "hit": 2,
+          "open": 4,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "summary": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "tr": {
+          "hit": 23,
+          "open": 24,
+          "settled": 24
+        },
+        "window": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        }
+      },
+      "TS": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 24
+        },
+        "credit": {
+          "hit": 2,
+          "open": 4,
+          "settled": 4
+        },
+        "crop": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "direct": {
+          "hit": 20,
+          "open": 24
+        },
+        "duration": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 19,
+          "open": 24,
+          "settled": 24
+        },
+        "example": {
+          "hit": 22,
+          "open": 24
+        },
+        "explicit": {
+          "settled": 24
+        },
+        "identifier": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "playlist": {
+          "hit": 3,
+          "open": 4,
+          "settled": 4
+        },
+        "reading": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "hit": 2,
+          "open": 4,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "summary": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        },
+        "tr": {
+          "hit": 23,
+          "open": 24,
+          "settled": 24
+        },
+        "window": {
+          "hit": 4,
+          "open": 4,
+          "settled": 4
+        }
+      }
+    },
+    "P": {
+      "AB": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 19
+        },
+        "credit": {
+          "open": 4,
+          "settled": 3
+        },
+        "crop": {
+          "hit": 2,
+          "open": 4,
+          "settled": 3
+        },
+        "direct": {
+          "hit": 13,
+          "open": 22
+        },
+        "duration": {
+          "hit": 1,
+          "open": 3,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 15,
+          "open": 22,
+          "settled": 17
+        },
+        "example": {
+          "hit": 14,
+          "open": 21
+        },
+        "explicit": {
+          "settled": 22
+        },
+        "identifier": {
+          "hit": 3,
+          "open": 3,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 4,
+          "open": 4,
+          "settled": 3
+        },
+        "playlist": {
+          "hit": 1,
+          "open": 4,
+          "settled": 3
+        },
+        "reading": {
+          "hit": 1,
+          "open": 3,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "hit": 2,
+          "open": 3,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 3,
+          "open": 3,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 3
+        },
+        "summary": {
+          "hit": 3,
+          "open": 4,
+          "settled": 3
+        },
+        "tr": {
+          "hit": 12,
+          "open": 21,
+          "settled": 24
+        },
+        "window": {
+          "hit": 3,
+          "open": 4,
+          "settled": 3
+        }
+      },
+      "AF": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 19
+        },
+        "credit": {
+          "open": 4,
+          "settled": 3
+        },
+        "crop": {
+          "hit": 2,
+          "open": 4,
+          "settled": 3
+        },
+        "direct": {
+          "hit": 14,
+          "open": 22
+        },
+        "duration": {
+          "hit": 1,
+          "open": 3,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 15,
+          "open": 22,
+          "settled": 17
+        },
+        "example": {
+          "hit": 13,
+          "open": 21
+        },
+        "explicit": {
+          "settled": 22
+        },
+        "identifier": {
+          "hit": 3,
+          "open": 3,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 3,
+          "open": 4,
+          "settled": 3
+        },
+        "playlist": {
+          "hit": 2,
+          "open": 4,
+          "settled": 3
+        },
+        "reading": {
+          "hit": 1,
+          "open": 3,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "hit": 1,
+          "open": 3,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 3,
+          "open": 3,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 3
+        },
+        "summary": {
+          "hit": 4,
+          "open": 4,
+          "settled": 3
+        },
+        "tr": {
+          "hit": 12,
+          "open": 21,
+          "settled": 24
+        },
+        "window": {
+          "hit": 3,
+          "open": 4,
+          "settled": 3
+        }
+      },
+      "AS": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 19
+        },
+        "credit": {
+          "open": 4,
+          "settled": 3
+        },
+        "crop": {
+          "hit": 2,
+          "open": 4,
+          "settled": 3
+        },
+        "direct": {
+          "hit": 14,
+          "open": 22
+        },
+        "duration": {
+          "hit": 1,
+          "open": 3,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 15,
+          "open": 22,
+          "settled": 17
+        },
+        "example": {
+          "hit": 13,
+          "open": 21
+        },
+        "explicit": {
+          "settled": 22
+        },
+        "identifier": {
+          "hit": 3,
+          "open": 3,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 3,
+          "open": 4,
+          "settled": 3
+        },
+        "playlist": {
+          "hit": 2,
+          "open": 4,
+          "settled": 3
+        },
+        "reading": {
+          "hit": 1,
+          "open": 3,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "hit": 1,
+          "open": 3,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 3,
+          "open": 3,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 3
+        },
+        "summary": {
+          "hit": 4,
+          "open": 4,
+          "settled": 3
+        },
+        "tr": {
+          "hit": 12,
+          "open": 21,
+          "settled": 24
+        },
+        "window": {
+          "hit": 3,
+          "open": 4,
+          "settled": 3
+        }
+      },
+      "GB": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 19
+        },
+        "credit": {
+          "open": 4,
+          "settled": 3
+        },
+        "crop": {
+          "hit": 3,
+          "open": 4,
+          "settled": 3
+        },
+        "direct": {
+          "hit": 15,
+          "open": 22
+        },
+        "duration": {
+          "hit": 2,
+          "open": 3,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 15,
+          "open": 22,
+          "settled": 17
+        },
+        "example": {
+          "hit": 12,
+          "open": 21
+        },
+        "explicit": {
+          "settled": 22
+        },
+        "identifier": {
+          "hit": 3,
+          "open": 3,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 4,
+          "open": 4,
+          "settled": 3
+        },
+        "playlist": {
+          "hit": 1,
+          "open": 4,
+          "settled": 3
+        },
+        "reading": {
+          "hit": 1,
+          "open": 3,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "open": 3,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 3,
+          "open": 3,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 3
+        },
+        "summary": {
+          "hit": 3,
+          "open": 4,
+          "settled": 3
+        },
+        "tr": {
+          "hit": 12,
+          "open": 21,
+          "settled": 24
+        },
+        "window": {
+          "hit": 3,
+          "open": 4,
+          "settled": 3
+        }
+      },
+      "GF": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 19
+        },
+        "credit": {
+          "open": 4,
+          "settled": 3
+        },
+        "crop": {
+          "hit": 3,
+          "open": 4,
+          "settled": 3
+        },
+        "direct": {
+          "hit": 15,
+          "open": 22
+        },
+        "duration": {
+          "hit": 1,
+          "open": 3,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 15,
+          "open": 22,
+          "settled": 17
+        },
+        "example": {
+          "hit": 12,
+          "open": 21
+        },
+        "explicit": {
+          "settled": 22
+        },
+        "identifier": {
+          "hit": 2,
+          "open": 3,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 4,
+          "open": 4,
+          "settled": 3
+        },
+        "playlist": {
+          "hit": 2,
+          "open": 4,
+          "settled": 3
+        },
+        "reading": {
+          "hit": 1,
+          "open": 3,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "open": 3,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 3,
+          "open": 3,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 3
+        },
+        "summary": {
+          "hit": 3,
+          "open": 4,
+          "settled": 3
+        },
+        "tr": {
+          "hit": 12,
+          "open": 21,
+          "settled": 24
+        },
+        "window": {
+          "hit": 4,
+          "open": 4,
+          "settled": 3
+        }
+      },
+      "GS": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 19
+        },
+        "credit": {
+          "open": 4,
+          "settled": 3
+        },
+        "crop": {
+          "hit": 3,
+          "open": 4,
+          "settled": 3
+        },
+        "direct": {
+          "hit": 14,
+          "open": 22
+        },
+        "duration": {
+          "hit": 2,
+          "open": 3,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 15,
+          "open": 22,
+          "settled": 17
+        },
+        "example": {
+          "hit": 13,
+          "open": 21
+        },
+        "explicit": {
+          "settled": 22
+        },
+        "identifier": {
+          "hit": 3,
+          "open": 3,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 4,
+          "open": 4,
+          "settled": 3
+        },
+        "playlist": {
+          "hit": 1,
+          "open": 4,
+          "settled": 3
+        },
+        "reading": {
+          "hit": 1,
+          "open": 3,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "open": 3,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 3,
+          "open": 3,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 3
+        },
+        "summary": {
+          "hit": 4,
+          "open": 4,
+          "settled": 3
+        },
+        "tr": {
+          "hit": 12,
+          "open": 21,
+          "settled": 24
+        },
+        "window": {
+          "hit": 2,
+          "open": 4,
+          "settled": 3
+        }
+      },
+      "LB": {
+        "context": {
+          "false_alarm": 3,
+          "settled": 19
+        },
+        "credit": {
+          "open": 4,
+          "settled": 3
+        },
+        "crop": {
+          "hit": 1,
+          "open": 4,
+          "settled": 3
+        },
+        "direct": {
+          "hit": 9,
+          "open": 22
+        },
+        "duration": {
+          "hit": 2,
+          "open": 3,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 2,
+          "hit": 10,
+          "open": 22,
+          "settled": 17
+        },
+        "example": {
+          "hit": 11,
+          "open": 21
+        },
+        "explicit": {
+          "false_alarm": 5,
+          "settled": 22
+        },
+        "identifier": {
+          "false_alarm": 1,
+          "hit": 2,
+          "open": 3,
+          "settled": 4
+        },
+        "interface": {
+          "false_alarm": 1,
+          "hit": 3,
+          "open": 4,
+          "settled": 3
+        },
+        "playlist": {
+          "hit": 2,
+          "open": 4,
+          "settled": 3
+        },
+        "reading": {
+          "false_alarm": 2,
+          "open": 3,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "open": 3,
+          "settled": 4
+        },
+        "schema": {
+          "false_alarm": 1,
+          "hit": 2,
+          "open": 3,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 3
+        },
+        "summary": {
+          "false_alarm": 2,
+          "hit": 2,
+          "open": 4,
+          "settled": 3
+        },
+        "tr": {
+          "false_alarm": 6,
+          "hit": 10,
+          "open": 21,
+          "settled": 24
+        },
+        "window": {
+          "hit": 2,
+          "open": 4,
+          "settled": 3
+        }
+      },
+      "LF": {
+        "context": {
+          "false_alarm": 5,
+          "settled": 19
+        },
+        "credit": {
+          "false_alarm": 1,
+          "open": 4,
+          "settled": 3
+        },
+        "crop": {
+          "hit": 2,
+          "open": 4,
+          "settled": 3
+        },
+        "direct": {
+          "hit": 9,
+          "open": 22
+        },
+        "duration": {
+          "hit": 1,
+          "open": 3,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 11,
+          "open": 22,
+          "settled": 17
+        },
+        "example": {
+          "hit": 11,
+          "open": 21
+        },
+        "explicit": {
+          "false_alarm": 3,
+          "settled": 22
+        },
+        "identifier": {
+          "false_alarm": 1,
+          "hit": 1,
+          "open": 3,
+          "settled": 4
+        },
+        "interface": {
+          "false_alarm": 1,
+          "hit": 3,
+          "open": 4,
+          "settled": 3
+        },
+        "playlist": {
+          "false_alarm": 1,
+          "hit": 2,
+          "open": 4,
+          "settled": 3
+        },
+        "reading": {
+          "false_alarm": 1,
+          "hit": 1,
+          "open": 3,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 2,
+          "open": 3,
+          "settled": 4
+        },
+        "schema": {
+          "false_alarm": 1,
+          "hit": 2,
+          "open": 3,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 2,
+          "open": 4,
+          "settled": 3
+        },
+        "summary": {
+          "hit": 2,
+          "open": 4,
+          "settled": 3
+        },
+        "tr": {
+          "false_alarm": 7,
+          "hit": 9,
+          "open": 21,
+          "settled": 24
+        },
+        "window": {
+          "hit": 4,
+          "open": 4,
+          "settled": 3
+        }
+      },
+      "LS": {
+        "context": {
+          "false_alarm": 3,
+          "settled": 19
+        },
+        "credit": {
+          "open": 4,
+          "settled": 3
+        },
+        "crop": {
+          "hit": 2,
+          "open": 4,
+          "settled": 3
+        },
+        "direct": {
+          "hit": 11,
+          "open": 22
+        },
+        "duration": {
+          "hit": 2,
+          "open": 3,
+          "settled": 4
+        },
+        "en": {
+          "hit": 10,
+          "open": 22,
+          "settled": 17
+        },
+        "example": {
+          "hit": 12,
+          "open": 21
+        },
+        "explicit": {
+          "false_alarm": 2,
+          "settled": 22
+        },
+        "identifier": {
+          "false_alarm": 1,
+          "hit": 2,
+          "open": 3,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 4,
+          "open": 4,
+          "settled": 3
+        },
+        "playlist": {
+          "hit": 2,
+          "open": 4,
+          "settled": 3
+        },
+        "reading": {
+          "false_alarm": 2,
+          "hit": 2,
+          "open": 3,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "open": 3,
+          "settled": 4
+        },
+        "schema": {
+          "false_alarm": 1,
+          "hit": 3,
+          "open": 3,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 3,
+          "open": 4,
+          "settled": 3
+        },
+        "summary": {
+          "hit": 2,
+          "open": 4,
+          "settled": 3
+        },
+        "tr": {
+          "false_alarm": 5,
+          "hit": 13,
+          "open": 21,
+          "settled": 24
+        },
+        "window": {
+          "hit": 1,
+          "open": 4,
+          "settled": 3
+        }
+      },
+      "TB": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 19
+        },
+        "credit": {
+          "open": 4,
+          "settled": 3
+        },
+        "crop": {
+          "hit": 2,
+          "open": 4,
+          "settled": 3
+        },
+        "direct": {
+          "hit": 12,
+          "open": 22
+        },
+        "duration": {
+          "hit": 1,
+          "open": 3,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 15,
+          "open": 22,
+          "settled": 17
+        },
+        "example": {
+          "hit": 15,
+          "open": 21
+        },
+        "explicit": {
+          "settled": 22
+        },
+        "identifier": {
+          "hit": 3,
+          "open": 3,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 4,
+          "open": 4,
+          "settled": 3
+        },
+        "playlist": {
+          "hit": 2,
+          "open": 4,
+          "settled": 3
+        },
+        "reading": {
+          "hit": 1,
+          "open": 3,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "hit": 2,
+          "open": 3,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 3,
+          "open": 3,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 3
+        },
+        "summary": {
+          "hit": 3,
+          "open": 4,
+          "settled": 3
+        },
+        "tr": {
+          "hit": 12,
+          "open": 21,
+          "settled": 24
+        },
+        "window": {
+          "hit": 2,
+          "open": 4,
+          "settled": 3
+        }
+      },
+      "TF": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 19
+        },
+        "credit": {
+          "open": 4,
+          "settled": 3
+        },
+        "crop": {
+          "hit": 4,
+          "open": 4,
+          "settled": 3
+        },
+        "direct": {
+          "hit": 12,
+          "open": 22
+        },
+        "duration": {
+          "hit": 1,
+          "open": 3,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 14,
+          "open": 22,
+          "settled": 17
+        },
+        "example": {
+          "hit": 15,
+          "open": 21
+        },
+        "explicit": {
+          "settled": 22
+        },
+        "identifier": {
+          "hit": 3,
+          "open": 3,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 4,
+          "open": 4,
+          "settled": 3
+        },
+        "playlist": {
+          "open": 4,
+          "settled": 3
+        },
+        "reading": {
+          "hit": 1,
+          "open": 3,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "hit": 2,
+          "open": 3,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 3,
+          "open": 3,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 3
+        },
+        "summary": {
+          "hit": 3,
+          "open": 4,
+          "settled": 3
+        },
+        "tr": {
+          "hit": 13,
+          "open": 21,
+          "settled": 24
+        },
+        "window": {
+          "hit": 2,
+          "open": 4,
+          "settled": 3
+        }
+      },
+      "TS": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 19
+        },
+        "credit": {
+          "open": 4,
+          "settled": 3
+        },
+        "crop": {
+          "hit": 3,
+          "open": 4,
+          "settled": 3
+        },
+        "direct": {
+          "hit": 13,
+          "open": 22
+        },
+        "duration": {
+          "hit": 1,
+          "open": 3,
+          "settled": 4
+        },
+        "en": {
+          "false_alarm": 1,
+          "hit": 14,
+          "open": 22,
+          "settled": 17
+        },
+        "example": {
+          "hit": 14,
+          "open": 21
+        },
+        "explicit": {
+          "settled": 22
+        },
+        "identifier": {
+          "hit": 3,
+          "open": 3,
+          "settled": 4
+        },
+        "interface": {
+          "hit": 4,
+          "open": 4,
+          "settled": 3
+        },
+        "playlist": {
+          "open": 4,
+          "settled": 3
+        },
+        "reading": {
+          "hit": 1,
+          "open": 3,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "hit": 2,
+          "open": 3,
+          "settled": 4
+        },
+        "schema": {
+          "hit": 3,
+          "open": 3,
+          "settled": 4
+        },
+        "sort": {
+          "hit": 4,
+          "open": 4,
+          "settled": 3
+        },
+        "summary": {
+          "hit": 3,
+          "open": 4,
+          "settled": 3
+        },
+        "tr": {
+          "hit": 13,
+          "open": 21,
+          "settled": 24
+        },
+        "window": {
+          "hit": 3,
+          "open": 4,
+          "settled": 3
+        }
+      }
+    },
+    "R": {
+      "AB": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 16
+        },
+        "credit": {
+          "good": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "crop": {
+          "good": 1,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "direct": {
+          "good": 14,
+          "hit": 10,
+          "lenient": 14,
+          "open": 14,
+          "rated": 14
+        },
+        "duration": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "en": {
+          "false_alarm": 1,
+          "good": 15,
+          "hit": 10,
+          "lenient": 17,
+          "open": 17,
+          "rated": 17,
+          "settled": 17
+        },
+        "example": {
+          "good": 11,
+          "hit": 9,
+          "lenient": 14,
+          "open": 14,
+          "rated": 14
+        },
+        "explicit": {
+          "settled": 16
+        },
+        "identifier": {
+          "good": 1,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "interface": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "playlist": {
+          "good": 2,
+          "hit": 1,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "reading": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "revision": {
+          "false_alarm": 1,
+          "good": 1,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "schema": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "sort": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "summary": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "tr": {
+          "good": 10,
+          "hit": 9,
+          "lenient": 11,
+          "open": 11,
+          "rated": 11,
+          "settled": 15
+        },
+        "window": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        }
+      },
+      "AF": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 16
+        },
+        "credit": {
+          "good": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "crop": {
+          "good": 1,
+          "hit": 1,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "direct": {
+          "good": 13,
+          "hit": 9,
+          "lenient": 13,
+          "open": 14,
+          "rated": 14
+        },
+        "duration": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "en": {
+          "false_alarm": 1,
+          "good": 15,
+          "hit": 10,
+          "lenient": 17,
+          "open": 17,
+          "rated": 17,
+          "settled": 17
+        },
+        "example": {
+          "good": 12,
+          "hit": 10,
+          "lenient": 14,
+          "open": 14,
+          "rated": 14
+        },
+        "explicit": {
+          "settled": 16
+        },
+        "identifier": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "interface": {
+          "good": 2,
+          "hit": 3,
+          "lenient": 2,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "playlist": {
+          "good": 2,
+          "hit": 1,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "reading": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "revision": {
+          "false_alarm": 1,
+          "good": 1,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "schema": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "sort": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "summary": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "tr": {
+          "good": 10,
+          "hit": 9,
+          "lenient": 10,
+          "open": 11,
+          "rated": 11,
+          "settled": 15
+        },
+        "window": {
+          "good": 2,
+          "hit": 1,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        }
+      },
+      "AS": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 16
+        },
+        "credit": {
+          "good": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "crop": {
+          "good": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "direct": {
+          "good": 14,
+          "hit": 10,
+          "lenient": 14,
+          "open": 14,
+          "rated": 14
+        },
+        "duration": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "en": {
+          "false_alarm": 1,
+          "good": 16,
+          "hit": 10,
+          "lenient": 17,
+          "open": 17,
+          "rated": 17,
+          "settled": 17
+        },
+        "example": {
+          "good": 13,
+          "hit": 9,
+          "lenient": 14,
+          "open": 14,
+          "rated": 14
+        },
+        "explicit": {
+          "settled": 16
+        },
+        "identifier": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "interface": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "playlist": {
+          "good": 2,
+          "hit": 1,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "reading": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "revision": {
+          "false_alarm": 1,
+          "good": 1,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "schema": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "sort": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "summary": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "tr": {
+          "good": 11,
+          "hit": 9,
+          "lenient": 11,
+          "open": 11,
+          "rated": 11,
+          "settled": 15
+        },
+        "window": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        }
+      },
+      "GB": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 16
+        },
+        "credit": {
+          "good": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "crop": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "direct": {
+          "good": 12,
+          "hit": 10,
+          "lenient": 12,
+          "open": 14,
+          "rated": 14
+        },
+        "duration": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "en": {
+          "false_alarm": 1,
+          "good": 14,
+          "hit": 10,
+          "lenient": 15,
+          "open": 17,
+          "rated": 17,
+          "settled": 17
+        },
+        "example": {
+          "good": 13,
+          "hit": 9,
+          "lenient": 14,
+          "open": 14,
+          "rated": 14
+        },
+        "explicit": {
+          "settled": 16
+        },
+        "identifier": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "interface": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "playlist": {
+          "good": 1,
+          "hit": 1,
+          "lenient": 1,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "reading": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "revision": {
+          "false_alarm": 1,
+          "good": 0,
+          "lenient": 1,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "schema": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "sort": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "summary": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "tr": {
+          "good": 11,
+          "hit": 9,
+          "lenient": 11,
+          "open": 11,
+          "rated": 11,
+          "settled": 15
+        },
+        "window": {
+          "good": 2,
+          "hit": 1,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        }
+      },
+      "GF": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 16
+        },
+        "credit": {
+          "good": 1,
+          "lenient": 1,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "crop": {
+          "good": 1,
+          "hit": 1,
+          "lenient": 1,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "direct": {
+          "good": 12,
+          "hit": 10,
+          "lenient": 12,
+          "open": 14,
+          "rated": 14
+        },
+        "duration": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "en": {
+          "false_alarm": 1,
+          "good": 11,
+          "hit": 10,
+          "lenient": 11,
+          "open": 17,
+          "rated": 17,
+          "settled": 17
+        },
+        "example": {
+          "good": 9,
+          "hit": 9,
+          "lenient": 9,
+          "open": 14,
+          "rated": 14
+        },
+        "explicit": {
+          "settled": 16
+        },
+        "identifier": {
+          "good": 1,
+          "hit": 2,
+          "lenient": 1,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "interface": {
+          "good": 2,
+          "hit": 3,
+          "lenient": 2,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "playlist": {
+          "good": 1,
+          "hit": 1,
+          "lenient": 1,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "reading": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "revision": {
+          "false_alarm": 1,
+          "good": 1,
+          "lenient": 1,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "schema": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "sort": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "summary": {
+          "good": 1,
+          "hit": 1,
+          "lenient": 1,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "tr": {
+          "good": 10,
+          "hit": 9,
+          "lenient": 10,
+          "open": 11,
+          "rated": 11,
+          "settled": 15
+        },
+        "window": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        }
+      },
+      "GS": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 16
+        },
+        "credit": {
+          "good": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "crop": {
+          "good": 2,
+          "hit": 1,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "direct": {
+          "good": 13,
+          "hit": 9,
+          "lenient": 13,
+          "open": 14,
+          "rated": 14
+        },
+        "duration": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "en": {
+          "false_alarm": 1,
+          "good": 14,
+          "hit": 10,
+          "lenient": 14,
+          "open": 17,
+          "rated": 17,
+          "settled": 17
+        },
+        "example": {
+          "good": 11,
+          "hit": 10,
+          "lenient": 12,
+          "open": 14,
+          "rated": 14
+        },
+        "explicit": {
+          "settled": 16
+        },
+        "identifier": {
+          "good": 1,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "interface": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "playlist": {
+          "good": 0,
+          "hit": 2,
+          "lenient": 0,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "reading": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "revision": {
+          "false_alarm": 1,
+          "good": 1,
+          "lenient": 1,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "schema": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "sort": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "summary": {
+          "good": 2,
+          "hit": 1,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "tr": {
+          "good": 10,
+          "hit": 9,
+          "lenient": 11,
+          "open": 11,
+          "rated": 11,
+          "settled": 15
+        },
+        "window": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        }
+      },
+      "LB": {
+        "context": {
+          "false_alarm": 2,
+          "settled": 16
+        },
+        "credit": {
+          "good": 1,
+          "lenient": 1,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "crop": {
+          "good": 1,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "direct": {
+          "good": 11,
+          "hit": 9,
+          "lenient": 11,
+          "open": 14,
+          "rated": 14
+        },
+        "duration": {
+          "false_alarm": 1,
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "en": {
+          "false_alarm": 2,
+          "good": 10,
+          "hit": 8,
+          "lenient": 13,
+          "open": 17,
+          "rated": 17,
+          "settled": 17
+        },
+        "example": {
+          "good": 6,
+          "hit": 9,
+          "lenient": 12,
+          "open": 14,
+          "rated": 14
+        },
+        "explicit": {
+          "settled": 16
+        },
+        "identifier": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "interface": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "playlist": {
+          "good": 0,
+          "hit": 1,
+          "lenient": 0,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "reading": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "revision": {
+          "false_alarm": 1,
+          "good": 1,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "schema": {
+          "good": 1,
+          "hit": 1,
+          "lenient": 1,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "sort": {
+          "good": 1,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "summary": {
+          "good": 2,
+          "hit": 1,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "tr": {
+          "good": 7,
+          "hit": 10,
+          "lenient": 10,
+          "open": 11,
+          "rated": 11,
+          "settled": 15
+        },
+        "window": {
+          "good": 0,
+          "hit": 1,
+          "lenient": 1,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        }
+      },
+      "LF": {
+        "context": {
+          "false_alarm": 2,
+          "settled": 16
+        },
+        "credit": {
+          "false_alarm": 1,
+          "good": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "crop": {
+          "good": 1,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "direct": {
+          "good": 11,
+          "hit": 8,
+          "lenient": 11,
+          "open": 14,
+          "rated": 14
+        },
+        "duration": {
+          "good": 3,
+          "hit": 1,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "en": {
+          "false_alarm": 1,
+          "good": 11,
+          "hit": 8,
+          "lenient": 14,
+          "open": 17,
+          "rated": 17,
+          "settled": 17
+        },
+        "example": {
+          "good": 8,
+          "hit": 9,
+          "lenient": 13,
+          "open": 14,
+          "rated": 14
+        },
+        "explicit": {
+          "false_alarm": 1,
+          "settled": 16
+        },
+        "identifier": {
+          "false_alarm": 1,
+          "good": 2,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "interface": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "playlist": {
+          "good": 0,
+          "hit": 2,
+          "lenient": 0,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "reading": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "revision": {
+          "false_alarm": 1,
+          "good": 0,
+          "lenient": 1,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "schema": {
+          "good": 1,
+          "hit": 1,
+          "lenient": 1,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "sort": {
+          "good": 2,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "summary": {
+          "good": 2,
+          "hit": 1,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "tr": {
+          "false_alarm": 2,
+          "good": 8,
+          "hit": 9,
+          "lenient": 10,
+          "open": 11,
+          "rated": 11,
+          "settled": 15
+        },
+        "window": {
+          "good": 1,
+          "hit": 1,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        }
+      },
+      "LS": {
+        "context": {
+          "false_alarm": 2,
+          "settled": 16
+        },
+        "credit": {
+          "false_alarm": 1,
+          "good": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "crop": {
+          "good": 1,
+          "hit": 1,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "direct": {
+          "good": 11,
+          "hit": 9,
+          "lenient": 11,
+          "open": 14,
+          "rated": 14
+        },
+        "duration": {
+          "good": 3,
+          "hit": 1,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "en": {
+          "false_alarm": 1,
+          "good": 9,
+          "hit": 10,
+          "lenient": 13,
+          "open": 17,
+          "rated": 17,
+          "settled": 17
+        },
+        "example": {
+          "good": 5,
+          "hit": 9,
+          "lenient": 12,
+          "open": 14,
+          "rated": 14
+        },
+        "explicit": {
+          "settled": 16
+        },
+        "identifier": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "interface": {
+          "good": 2,
+          "hit": 3,
+          "lenient": 2,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "playlist": {
+          "good": 0,
+          "hit": 1,
+          "lenient": 0,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "reading": {
+          "good": 1,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "revision": {
+          "false_alarm": 1,
+          "good": 1,
+          "lenient": 1,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "schema": {
+          "good": 1,
+          "hit": 2,
+          "lenient": 1,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "sort": {
+          "good": 1,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "summary": {
+          "good": 1,
+          "hit": 1,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "tr": {
+          "false_alarm": 1,
+          "good": 7,
+          "hit": 8,
+          "lenient": 10,
+          "open": 11,
+          "rated": 11,
+          "settled": 15
+        },
+        "window": {
+          "good": 1,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        }
+      },
+      "TB": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 16
+        },
+        "credit": {
+          "good": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "crop": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "direct": {
+          "good": 12,
+          "hit": 9,
+          "lenient": 12,
+          "open": 14,
+          "rated": 14
+        },
+        "duration": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "en": {
+          "false_alarm": 1,
+          "good": 14,
+          "hit": 9,
+          "lenient": 16,
+          "open": 17,
+          "rated": 17,
+          "settled": 17
+        },
+        "example": {
+          "good": 10,
+          "hit": 10,
+          "lenient": 14,
+          "open": 14,
+          "rated": 14
+        },
+        "explicit": {
+          "settled": 16
+        },
+        "identifier": {
+          "good": 1,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "interface": {
+          "good": 1,
+          "hit": 3,
+          "lenient": 2,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "playlist": {
+          "good": 1,
+          "hit": 1,
+          "lenient": 1,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "reading": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "revision": {
+          "false_alarm": 1,
+          "good": 1,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "schema": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "sort": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "summary": {
+          "good": 2,
+          "hit": 1,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "tr": {
+          "good": 8,
+          "hit": 10,
+          "lenient": 10,
+          "open": 11,
+          "rated": 11,
+          "settled": 15
+        },
+        "window": {
+          "good": 1,
+          "hit": 1,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        }
+      },
+      "TF": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 16
+        },
+        "credit": {
+          "good": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "crop": {
+          "good": 1,
+          "hit": 1,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "direct": {
+          "good": 14,
+          "hit": 10,
+          "lenient": 14,
+          "open": 14,
+          "rated": 14
+        },
+        "duration": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "en": {
+          "false_alarm": 1,
+          "good": 15,
+          "hit": 10,
+          "lenient": 17,
+          "open": 17,
+          "rated": 17,
+          "settled": 17
+        },
+        "example": {
+          "good": 10,
+          "hit": 9,
+          "lenient": 14,
+          "open": 14,
+          "rated": 14
+        },
+        "explicit": {
+          "settled": 16
+        },
+        "identifier": {
+          "good": 1,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "interface": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "playlist": {
+          "good": 2,
+          "hit": 1,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "reading": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "revision": {
+          "false_alarm": 1,
+          "good": 1,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "schema": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "sort": {
+          "good": 2,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "summary": {
+          "good": 2,
+          "hit": 1,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "tr": {
+          "good": 9,
+          "hit": 9,
+          "lenient": 11,
+          "open": 11,
+          "rated": 11,
+          "settled": 15
+        },
+        "window": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        }
+      },
+      "TS": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 16
+        },
+        "credit": {
+          "good": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "crop": {
+          "good": 1,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "direct": {
+          "good": 13,
+          "hit": 9,
+          "lenient": 13,
+          "open": 14,
+          "rated": 14
+        },
+        "duration": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "en": {
+          "false_alarm": 1,
+          "good": 14,
+          "hit": 10,
+          "lenient": 16,
+          "open": 17,
+          "rated": 17,
+          "settled": 17
+        },
+        "example": {
+          "good": 10,
+          "hit": 10,
+          "lenient": 14,
+          "open": 14,
+          "rated": 14
+        },
+        "explicit": {
+          "settled": 16
+        },
+        "identifier": {
+          "good": 2,
+          "hit": 1,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "interface": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "playlist": {
+          "good": 1,
+          "hit": 2,
+          "lenient": 1,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "reading": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "revision": {
+          "false_alarm": 1,
+          "good": 1,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "schema": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "sort": {
+          "good": 2,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 2
+        },
+        "summary": {
+          "good": 2,
+          "hit": 1,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        },
+        "tr": {
+          "good": 9,
+          "hit": 9,
+          "lenient": 11,
+          "open": 11,
+          "rated": 11,
+          "settled": 15
+        },
+        "window": {
+          "good": 1,
+          "hit": 1,
+          "lenient": 2,
+          "open": 2,
+          "rated": 2,
+          "settled": 3
+        }
+      }
+    },
+    "X": {
+      "AB": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 22
+        },
+        "credit": {
+          "good": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "crop": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "direct": {
+          "good": 19,
+          "hit": 13,
+          "lenient": 19,
+          "open": 19,
+          "rated": 19
+        },
+        "duration": {
+          "good": 4,
+          "hit": 2,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "en": {
+          "false_alarm": 1,
+          "good": 19,
+          "hit": 14,
+          "lenient": 21,
+          "open": 21,
+          "rated": 21,
+          "settled": 22
+        },
+        "example": {
+          "good": 19,
+          "hit": 14,
+          "lenient": 22,
+          "open": 23,
+          "rated": 23
+        },
+        "explicit": {
+          "settled": 20
+        },
+        "identifier": {
+          "good": 2,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "interface": {
+          "good": 4,
+          "hit": 4,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "playlist": {
+          "good": 4,
+          "hit": 2,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "reading": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "good": 2,
+          "lenient": 3,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "schema": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "sort": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "summary": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "tr": {
+          "good": 19,
+          "hit": 13,
+          "lenient": 20,
+          "open": 21,
+          "rated": 21,
+          "settled": 20
+        },
+        "window": {
+          "good": 4,
+          "hit": 3,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        }
+      },
+      "AF": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 22
+        },
+        "credit": {
+          "good": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "crop": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "direct": {
+          "good": 19,
+          "hit": 11,
+          "lenient": 19,
+          "open": 19,
+          "rated": 19
+        },
+        "duration": {
+          "good": 4,
+          "hit": 2,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "en": {
+          "false_alarm": 1,
+          "good": 18,
+          "hit": 14,
+          "lenient": 21,
+          "open": 21,
+          "rated": 21,
+          "settled": 22
+        },
+        "example": {
+          "good": 17,
+          "hit": 16,
+          "lenient": 21,
+          "open": 23,
+          "rated": 23
+        },
+        "explicit": {
+          "settled": 20
+        },
+        "identifier": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "interface": {
+          "good": 3,
+          "hit": 4,
+          "lenient": 3,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "playlist": {
+          "good": 4,
+          "hit": 2,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "reading": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "good": 2,
+          "hit": 1,
+          "lenient": 3,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "schema": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "sort": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "summary": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "tr": {
+          "good": 18,
+          "hit": 13,
+          "lenient": 19,
+          "open": 21,
+          "rated": 21,
+          "settled": 20
+        },
+        "window": {
+          "good": 4,
+          "hit": 3,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        }
+      },
+      "AS": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 22
+        },
+        "credit": {
+          "good": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "crop": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "direct": {
+          "good": 19,
+          "hit": 12,
+          "lenient": 19,
+          "open": 19,
+          "rated": 19
+        },
+        "duration": {
+          "good": 4,
+          "hit": 2,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "en": {
+          "false_alarm": 1,
+          "good": 19,
+          "hit": 14,
+          "lenient": 21,
+          "open": 21,
+          "rated": 21,
+          "settled": 22
+        },
+        "example": {
+          "good": 20,
+          "hit": 15,
+          "lenient": 22,
+          "open": 23,
+          "rated": 23
+        },
+        "explicit": {
+          "settled": 20
+        },
+        "identifier": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "interface": {
+          "good": 4,
+          "hit": 3,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "playlist": {
+          "good": 4,
+          "hit": 1,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "reading": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "good": 2,
+          "hit": 1,
+          "lenient": 3,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "schema": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "sort": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "summary": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "tr": {
+          "good": 20,
+          "hit": 13,
+          "lenient": 20,
+          "open": 21,
+          "rated": 21,
+          "settled": 20
+        },
+        "window": {
+          "good": 4,
+          "hit": 4,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        }
+      },
+      "GB": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 22
+        },
+        "credit": {
+          "good": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "crop": {
+          "good": 4,
+          "hit": 2,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "direct": {
+          "good": 17,
+          "hit": 13,
+          "lenient": 17,
+          "open": 19,
+          "rated": 19
+        },
+        "duration": {
+          "good": 4,
+          "hit": 2,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "en": {
+          "false_alarm": 1,
+          "good": 18,
+          "hit": 14,
+          "lenient": 19,
+          "open": 21,
+          "rated": 21,
+          "settled": 22
+        },
+        "example": {
+          "good": 18,
+          "hit": 14,
+          "lenient": 22,
+          "open": 23,
+          "rated": 23
+        },
+        "explicit": {
+          "settled": 20
+        },
+        "identifier": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "interface": {
+          "good": 2,
+          "hit": 3,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "playlist": {
+          "good": 1,
+          "hit": 3,
+          "lenient": 1,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "reading": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "good": 3,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "schema": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "sort": {
+          "good": 2,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "summary": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "tr": {
+          "good": 17,
+          "hit": 13,
+          "lenient": 20,
+          "open": 21,
+          "rated": 21,
+          "settled": 20
+        },
+        "window": {
+          "good": 4,
+          "hit": 4,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        }
+      },
+      "GF": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 22
+        },
+        "credit": {
+          "good": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "crop": {
+          "good": 4,
+          "hit": 2,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "direct": {
+          "good": 15,
+          "hit": 12,
+          "lenient": 15,
+          "open": 19,
+          "rated": 19
+        },
+        "duration": {
+          "good": 4,
+          "hit": 2,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "en": {
+          "false_alarm": 1,
+          "good": 15,
+          "hit": 14,
+          "lenient": 15,
+          "open": 21,
+          "rated": 21,
+          "settled": 22
+        },
+        "example": {
+          "good": 17,
+          "hit": 15,
+          "lenient": 17,
+          "open": 23,
+          "rated": 23
+        },
+        "explicit": {
+          "settled": 20
+        },
+        "identifier": {
+          "good": 2,
+          "hit": 3,
+          "lenient": 2,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "interface": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 2,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "playlist": {
+          "good": 1,
+          "hit": 4,
+          "lenient": 1,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "reading": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 2,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "good": 2,
+          "hit": 1,
+          "lenient": 2,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "schema": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "sort": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "summary": {
+          "good": 2,
+          "hit": 1,
+          "lenient": 2,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "tr": {
+          "good": 17,
+          "hit": 13,
+          "lenient": 17,
+          "open": 21,
+          "rated": 21,
+          "settled": 20
+        },
+        "window": {
+          "good": 4,
+          "hit": 4,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        }
+      },
+      "GS": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 22
+        },
+        "credit": {
+          "good": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "crop": {
+          "good": 4,
+          "hit": 2,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "direct": {
+          "good": 16,
+          "hit": 13,
+          "lenient": 16,
+          "open": 19,
+          "rated": 19
+        },
+        "duration": {
+          "good": 4,
+          "hit": 2,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "en": {
+          "false_alarm": 1,
+          "good": 15,
+          "hit": 14,
+          "lenient": 17,
+          "open": 21,
+          "rated": 21,
+          "settled": 22
+        },
+        "example": {
+          "good": 19,
+          "hit": 14,
+          "lenient": 21,
+          "open": 23,
+          "rated": 23
+        },
+        "explicit": {
+          "settled": 20
+        },
+        "identifier": {
+          "good": 2,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "interface": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "playlist": {
+          "good": 1,
+          "hit": 3,
+          "lenient": 1,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "reading": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "good": 2,
+          "lenient": 2,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "schema": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "sort": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "summary": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "tr": {
+          "good": 20,
+          "hit": 13,
+          "lenient": 20,
+          "open": 21,
+          "rated": 21,
+          "settled": 20
+        },
+        "window": {
+          "good": 4,
+          "hit": 4,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        }
+      },
+      "LB": {
+        "context": {
+          "false_alarm": 9,
+          "settled": 22
+        },
+        "credit": {
+          "false_alarm": 1,
+          "good": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "crop": {
+          "false_alarm": 2,
+          "good": 2,
+          "hit": 1,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "direct": {
+          "good": 16,
+          "hit": 9,
+          "lenient": 16,
+          "open": 19,
+          "rated": 19
+        },
+        "duration": {
+          "good": 3,
+          "hit": 1,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "en": {
+          "false_alarm": 5,
+          "good": 11,
+          "hit": 10,
+          "lenient": 18,
+          "open": 21,
+          "rated": 21,
+          "settled": 22
+        },
+        "example": {
+          "good": 7,
+          "hit": 9,
+          "lenient": 18,
+          "open": 23,
+          "rated": 23
+        },
+        "explicit": {
+          "false_alarm": 1,
+          "settled": 20
+        },
+        "identifier": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "interface": {
+          "false_alarm": 1,
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "playlist": {
+          "false_alarm": 1,
+          "good": 0,
+          "hit": 3,
+          "lenient": 0,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "reading": {
+          "false_alarm": 1,
+          "good": 2,
+          "hit": 1,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "good": 1,
+          "lenient": 2,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "schema": {
+          "false_alarm": 1,
+          "good": 2,
+          "hit": 1,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "sort": {
+          "false_alarm": 1,
+          "good": 1,
+          "hit": 2,
+          "lenient": 2,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "summary": {
+          "good": 1,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "tr": {
+          "false_alarm": 5,
+          "good": 12,
+          "hit": 8,
+          "lenient": 16,
+          "open": 21,
+          "rated": 21,
+          "settled": 20
+        },
+        "window": {
+          "false_alarm": 1,
+          "good": 2,
+          "hit": 3,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        }
+      },
+      "LF": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 22
+        },
+        "credit": {
+          "good": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "crop": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "direct": {
+          "good": 16,
+          "hit": 12,
+          "lenient": 16,
+          "open": 19,
+          "rated": 19
+        },
+        "duration": {
+          "good": 4,
+          "hit": 3,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "en": {
+          "false_alarm": 1,
+          "good": 16,
+          "hit": 11,
+          "lenient": 20,
+          "open": 21,
+          "rated": 21,
+          "settled": 22
+        },
+        "example": {
+          "good": 13,
+          "hit": 15,
+          "lenient": 19,
+          "open": 23,
+          "rated": 23
+        },
+        "explicit": {
+          "settled": 20
+        },
+        "identifier": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "interface": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "playlist": {
+          "good": 1,
+          "hit": 3,
+          "lenient": 1,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "reading": {
+          "good": 2,
+          "hit": 3,
+          "lenient": 2,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "good": 1,
+          "lenient": 2,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "schema": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "sort": {
+          "good": 1,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "summary": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "tr": {
+          "good": 13,
+          "hit": 16,
+          "lenient": 15,
+          "open": 21,
+          "rated": 21,
+          "settled": 20
+        },
+        "window": {
+          "good": 2,
+          "hit": 3,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        }
+      },
+      "LS": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 22
+        },
+        "credit": {
+          "good": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "crop": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "direct": {
+          "good": 15,
+          "hit": 12,
+          "lenient": 15,
+          "open": 19,
+          "rated": 19
+        },
+        "duration": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 3,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "en": {
+          "false_alarm": 1,
+          "good": 14,
+          "hit": 12,
+          "lenient": 18,
+          "open": 21,
+          "rated": 21,
+          "settled": 22
+        },
+        "example": {
+          "good": 10,
+          "hit": 15,
+          "lenient": 18,
+          "open": 23,
+          "rated": 23
+        },
+        "explicit": {
+          "settled": 20
+        },
+        "identifier": {
+          "good": 2,
+          "hit": 3,
+          "lenient": 2,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "interface": {
+          "good": 2,
+          "hit": 4,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "playlist": {
+          "good": 0,
+          "hit": 1,
+          "lenient": 0,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "reading": {
+          "good": 1,
+          "hit": 2,
+          "lenient": 2,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "good": 1,
+          "hit": 2,
+          "lenient": 2,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "schema": {
+          "good": 3,
+          "hit": 1,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "sort": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "summary": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "tr": {
+          "good": 11,
+          "hit": 15,
+          "lenient": 15,
+          "open": 21,
+          "rated": 21,
+          "settled": 20
+        },
+        "window": {
+          "good": 2,
+          "hit": 3,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        }
+      },
+      "TB": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 22
+        },
+        "credit": {
+          "good": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "crop": {
+          "good": 2,
+          "hit": 4,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "direct": {
+          "good": 17,
+          "hit": 12,
+          "lenient": 17,
+          "open": 19,
+          "rated": 19
+        },
+        "duration": {
+          "good": 4,
+          "hit": 2,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "en": {
+          "false_alarm": 1,
+          "good": 17,
+          "hit": 13,
+          "lenient": 20,
+          "open": 21,
+          "rated": 21,
+          "settled": 22
+        },
+        "example": {
+          "good": 16,
+          "hit": 15,
+          "lenient": 21,
+          "open": 23,
+          "rated": 23
+        },
+        "explicit": {
+          "settled": 20
+        },
+        "identifier": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "interface": {
+          "good": 4,
+          "hit": 4,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "playlist": {
+          "good": 2,
+          "lenient": 2,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "reading": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "good": 1,
+          "hit": 2,
+          "lenient": 2,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "schema": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "sort": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "summary": {
+          "good": 3,
+          "hit": 1,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "tr": {
+          "good": 16,
+          "hit": 14,
+          "lenient": 18,
+          "open": 21,
+          "rated": 21,
+          "settled": 20
+        },
+        "window": {
+          "good": 2,
+          "hit": 3,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        }
+      },
+      "TF": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 22
+        },
+        "credit": {
+          "good": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "crop": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "direct": {
+          "good": 17,
+          "hit": 12,
+          "lenient": 17,
+          "open": 19,
+          "rated": 19
+        },
+        "duration": {
+          "good": 4,
+          "hit": 2,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "en": {
+          "false_alarm": 1,
+          "good": 17,
+          "hit": 14,
+          "lenient": 20,
+          "open": 21,
+          "rated": 21,
+          "settled": 22
+        },
+        "example": {
+          "good": 16,
+          "hit": 15,
+          "lenient": 21,
+          "open": 23,
+          "rated": 23
+        },
+        "explicit": {
+          "settled": 20
+        },
+        "identifier": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "interface": {
+          "good": 2,
+          "hit": 4,
+          "lenient": 3,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "playlist": {
+          "good": 3,
+          "hit": 1,
+          "lenient": 3,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "reading": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "good": 1,
+          "hit": 2,
+          "lenient": 2,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "schema": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "sort": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "summary": {
+          "good": 3,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "tr": {
+          "good": 16,
+          "hit": 13,
+          "lenient": 18,
+          "open": 21,
+          "rated": 21,
+          "settled": 20
+        },
+        "window": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        }
+      },
+      "TS": {
+        "context": {
+          "false_alarm": 1,
+          "settled": 22
+        },
+        "credit": {
+          "good": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "crop": {
+          "good": 2,
+          "hit": 4,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "direct": {
+          "good": 17,
+          "hit": 12,
+          "lenient": 17,
+          "open": 19,
+          "rated": 19
+        },
+        "duration": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "en": {
+          "false_alarm": 1,
+          "good": 14,
+          "hit": 12,
+          "lenient": 20,
+          "open": 21,
+          "rated": 21,
+          "settled": 22
+        },
+        "example": {
+          "good": 11,
+          "hit": 15,
+          "lenient": 22,
+          "open": 23,
+          "rated": 23
+        },
+        "explicit": {
+          "settled": 20
+        },
+        "identifier": {
+          "good": 2,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "interface": {
+          "good": 2,
+          "hit": 4,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "playlist": {
+          "good": 3,
+          "hit": 1,
+          "lenient": 3,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "reading": {
+          "good": 3,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "revision": {
+          "false_alarm": 1,
+          "good": 1,
+          "hit": 2,
+          "lenient": 2,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        },
+        "schema": {
+          "good": 3,
+          "hit": 1,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "sort": {
+          "good": 2,
+          "hit": 3,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "summary": {
+          "good": 2,
+          "hit": 2,
+          "lenient": 3,
+          "open": 3,
+          "rated": 3,
+          "settled": 4
+        },
+        "tr": {
+          "good": 14,
+          "hit": 15,
+          "lenient": 19,
+          "open": 21,
+          "rated": 21,
+          "settled": 20
+        },
+        "window": {
+          "good": 2,
+          "hit": 3,
+          "lenient": 4,
+          "open": 4,
+          "rated": 4,
+          "settled": 3
+        }
+      }
+    }
+  },
+  "controls": {
+    "P": {
+      "expected_random": 14.333333333333334,
+      "fixed_domain_max": 16,
+      "fixed_domain_mean": 14.333333333333334,
+      "fixed_domain_min": 12,
+      "longest": 14,
+      "orders": 84,
+      "shortest": 13,
+      "slots": 28
+    },
+    "R": {
+      "expected_random": 9.333333333333334,
+      "fixed_domain_max": 12,
+      "fixed_domain_mean": 9.333333333333334,
+      "fixed_domain_min": 8,
+      "longest": 8,
+      "orders": 60,
+      "shortest": 8,
+      "slots": 20
+    },
+    "W": {
+      "expected_random": 8.0,
+      "fixed_domain_max": 8,
+      "fixed_domain_mean": 8.0,
+      "fixed_domain_min": 8,
+      "longest": 9,
+      "orders": 48,
+      "shortest": 8,
+      "slots": 16
+    },
+    "X": {
+      "expected_random": 14.0,
+      "fixed_domain_max": 16,
+      "fixed_domain_mean": 14.0,
+      "fixed_domain_min": 12,
+      "longest": 13,
+      "orders": 84,
+      "shortest": 12,
+      "slots": 28
+    }
+  },
+  "drop_one_domain": {
+    "credit": {
+      "AB": {
+        "alarms": 1,
+        "misses": 3,
+        "open": 44,
+        "settled": 44
+      },
+      "AF": {
+        "alarms": 1,
+        "misses": 3,
+        "open": 44,
+        "settled": 44
+      },
+      "AS": {
+        "alarms": 1,
+        "misses": 3,
+        "open": 44,
+        "settled": 44
+      },
+      "GB": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GF": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GS": {
+        "alarms": 1,
+        "misses": 7,
+        "open": 44,
+        "settled": 44
+      },
+      "LB": {
+        "alarms": 3,
+        "misses": 11,
+        "open": 44,
+        "settled": 44
+      },
+      "LF": {
+        "alarms": 0,
+        "misses": 12,
+        "open": 44,
+        "settled": 44
+      },
+      "LS": {
+        "alarms": 3,
+        "misses": 8,
+        "open": 44,
+        "settled": 44
+      },
+      "TB": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "TF": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "TS": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      }
+    },
+    "crop": {
+      "AB": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "AF": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "AS": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GB": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GF": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GS": {
+        "alarms": 1,
+        "misses": 7,
+        "open": 44,
+        "settled": 44
+      },
+      "LB": {
+        "alarms": 4,
+        "misses": 13,
+        "open": 44,
+        "settled": 44
+      },
+      "LF": {
+        "alarms": 0,
+        "misses": 14,
+        "open": 44,
+        "settled": 44
+      },
+      "LS": {
+        "alarms": 3,
+        "misses": 10,
+        "open": 44,
+        "settled": 44
+      },
+      "TB": {
+        "alarms": 1,
+        "misses": 5,
+        "open": 44,
+        "settled": 44
+      },
+      "TF": {
+        "alarms": 1,
+        "misses": 6,
+        "open": 44,
+        "settled": 44
+      },
+      "TS": {
+        "alarms": 1,
+        "misses": 6,
+        "open": 44,
+        "settled": 44
+      }
+    },
+    "duration": {
+      "AB": {
+        "alarms": 1,
+        "misses": 3,
+        "open": 44,
+        "settled": 44
+      },
+      "AF": {
+        "alarms": 1,
+        "misses": 3,
+        "open": 44,
+        "settled": 44
+      },
+      "AS": {
+        "alarms": 1,
+        "misses": 3,
+        "open": 44,
+        "settled": 44
+      },
+      "GB": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GF": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GS": {
+        "alarms": 1,
+        "misses": 8,
+        "open": 44,
+        "settled": 44
+      },
+      "LB": {
+        "alarms": 4,
+        "misses": 13,
+        "open": 44,
+        "settled": 44
+      },
+      "LF": {
+        "alarms": 0,
+        "misses": 12,
+        "open": 44,
+        "settled": 44
+      },
+      "LS": {
+        "alarms": 3,
+        "misses": 9,
+        "open": 44,
+        "settled": 44
+      },
+      "TB": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "TF": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "TS": {
+        "alarms": 1,
+        "misses": 5,
+        "open": 44,
+        "settled": 44
+      }
+    },
+    "identifier": {
+      "AB": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "AF": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "AS": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GB": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GF": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GS": {
+        "alarms": 1,
+        "misses": 7,
+        "open": 44,
+        "settled": 44
+      },
+      "LB": {
+        "alarms": 4,
+        "misses": 12,
+        "open": 44,
+        "settled": 44
+      },
+      "LF": {
+        "alarms": 0,
+        "misses": 13,
+        "open": 44,
+        "settled": 44
+      },
+      "LS": {
+        "alarms": 3,
+        "misses": 9,
+        "open": 44,
+        "settled": 44
+      },
+      "TB": {
+        "alarms": 1,
+        "misses": 5,
+        "open": 44,
+        "settled": 44
+      },
+      "TF": {
+        "alarms": 1,
+        "misses": 6,
+        "open": 44,
+        "settled": 44
+      },
+      "TS": {
+        "alarms": 1,
+        "misses": 6,
+        "open": 44,
+        "settled": 44
+      }
+    },
+    "interface": {
+      "AB": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "AF": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "AS": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GB": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GF": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GS": {
+        "alarms": 1,
+        "misses": 8,
+        "open": 44,
+        "settled": 44
+      },
+      "LB": {
+        "alarms": 3,
+        "misses": 13,
+        "open": 44,
+        "settled": 44
+      },
+      "LF": {
+        "alarms": 0,
+        "misses": 14,
+        "open": 44,
+        "settled": 44
+      },
+      "LS": {
+        "alarms": 2,
+        "misses": 10,
+        "open": 44,
+        "settled": 44
+      },
+      "TB": {
+        "alarms": 1,
+        "misses": 5,
+        "open": 44,
+        "settled": 44
+      },
+      "TF": {
+        "alarms": 1,
+        "misses": 6,
+        "open": 44,
+        "settled": 44
+      },
+      "TS": {
+        "alarms": 1,
+        "misses": 6,
+        "open": 44,
+        "settled": 44
+      }
+    },
+    "playlist": {
+      "AB": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "AF": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "AS": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GB": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GF": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GS": {
+        "alarms": 1,
+        "misses": 7,
+        "open": 44,
+        "settled": 44
+      },
+      "LB": {
+        "alarms": 4,
+        "misses": 11,
+        "open": 44,
+        "settled": 44
+      },
+      "LF": {
+        "alarms": 0,
+        "misses": 13,
+        "open": 44,
+        "settled": 44
+      },
+      "LS": {
+        "alarms": 2,
+        "misses": 9,
+        "open": 44,
+        "settled": 44
+      },
+      "TB": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "TF": {
+        "alarms": 1,
+        "misses": 6,
+        "open": 44,
+        "settled": 44
+      },
+      "TS": {
+        "alarms": 1,
+        "misses": 5,
+        "open": 44,
+        "settled": 44
+      }
+    },
+    "reading": {
+      "AB": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "AF": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "AS": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GB": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GF": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GS": {
+        "alarms": 1,
+        "misses": 8,
+        "open": 44,
+        "settled": 44
+      },
+      "LB": {
+        "alarms": 3,
+        "misses": 12,
+        "open": 44,
+        "settled": 44
+      },
+      "LF": {
+        "alarms": 0,
+        "misses": 12,
+        "open": 44,
+        "settled": 44
+      },
+      "LS": {
+        "alarms": 2,
+        "misses": 10,
+        "open": 44,
+        "settled": 44
+      },
+      "TB": {
+        "alarms": 1,
+        "misses": 5,
+        "open": 44,
+        "settled": 44
+      },
+      "TF": {
+        "alarms": 1,
+        "misses": 6,
+        "open": 44,
+        "settled": 44
+      },
+      "TS": {
+        "alarms": 1,
+        "misses": 6,
+        "open": 44,
+        "settled": 44
+      }
+    },
+    "revision": {
+      "AB": {
+        "alarms": 0,
+        "misses": 2,
+        "open": 44,
+        "settled": 44
+      },
+      "AF": {
+        "alarms": 0,
+        "misses": 2,
+        "open": 44,
+        "settled": 44
+      },
+      "AS": {
+        "alarms": 0,
+        "misses": 2,
+        "open": 44,
+        "settled": 44
+      },
+      "GB": {
+        "alarms": 0,
+        "misses": 0,
+        "open": 44,
+        "settled": 44
+      },
+      "GF": {
+        "alarms": 0,
+        "misses": 0,
+        "open": 44,
+        "settled": 44
+      },
+      "GS": {
+        "alarms": 0,
+        "misses": 5,
+        "open": 44,
+        "settled": 44
+      },
+      "LB": {
+        "alarms": 3,
+        "misses": 9,
+        "open": 44,
+        "settled": 44
+      },
+      "LF": {
+        "alarms": 0,
+        "misses": 10,
+        "open": 44,
+        "settled": 44
+      },
+      "LS": {
+        "alarms": 3,
+        "misses": 6,
+        "open": 44,
+        "settled": 44
+      },
+      "TB": {
+        "alarms": 0,
+        "misses": 3,
+        "open": 44,
+        "settled": 44
+      },
+      "TF": {
+        "alarms": 0,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "TS": {
+        "alarms": 0,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      }
+    },
+    "schema": {
+      "AB": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "AF": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "AS": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GB": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GF": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GS": {
+        "alarms": 1,
+        "misses": 7,
+        "open": 44,
+        "settled": 44
+      },
+      "LB": {
+        "alarms": 4,
+        "misses": 12,
+        "open": 44,
+        "settled": 44
+      },
+      "LF": {
+        "alarms": 0,
+        "misses": 13,
+        "open": 44,
+        "settled": 44
+      },
+      "LS": {
+        "alarms": 3,
+        "misses": 10,
+        "open": 44,
+        "settled": 44
+      },
+      "TB": {
+        "alarms": 1,
+        "misses": 5,
+        "open": 44,
+        "settled": 44
+      },
+      "TF": {
+        "alarms": 1,
+        "misses": 6,
+        "open": 44,
+        "settled": 44
+      },
+      "TS": {
+        "alarms": 1,
+        "misses": 6,
+        "open": 44,
+        "settled": 44
+      }
+    },
+    "sort": {
+      "AB": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "AF": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "AS": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GB": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GF": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GS": {
+        "alarms": 1,
+        "misses": 8,
+        "open": 44,
+        "settled": 44
+      },
+      "LB": {
+        "alarms": 4,
+        "misses": 13,
+        "open": 44,
+        "settled": 44
+      },
+      "LF": {
+        "alarms": 0,
+        "misses": 14,
+        "open": 44,
+        "settled": 44
+      },
+      "LS": {
+        "alarms": 3,
+        "misses": 10,
+        "open": 44,
+        "settled": 44
+      },
+      "TB": {
+        "alarms": 1,
+        "misses": 5,
+        "open": 44,
+        "settled": 44
+      },
+      "TF": {
+        "alarms": 1,
+        "misses": 6,
+        "open": 44,
+        "settled": 44
+      },
+      "TS": {
+        "alarms": 1,
+        "misses": 6,
+        "open": 44,
+        "settled": 44
+      }
+    },
+    "summary": {
+      "AB": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "AF": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "AS": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GB": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GF": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GS": {
+        "alarms": 1,
+        "misses": 8,
+        "open": 44,
+        "settled": 44
+      },
+      "LB": {
+        "alarms": 4,
+        "misses": 13,
+        "open": 44,
+        "settled": 44
+      },
+      "LF": {
+        "alarms": 0,
+        "misses": 14,
+        "open": 44,
+        "settled": 44
+      },
+      "LS": {
+        "alarms": 3,
+        "misses": 10,
+        "open": 44,
+        "settled": 44
+      },
+      "TB": {
+        "alarms": 1,
+        "misses": 5,
+        "open": 44,
+        "settled": 44
+      },
+      "TF": {
+        "alarms": 1,
+        "misses": 6,
+        "open": 44,
+        "settled": 44
+      },
+      "TS": {
+        "alarms": 1,
+        "misses": 6,
+        "open": 44,
+        "settled": 44
+      }
+    },
+    "window": {
+      "AB": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "AF": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "AS": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GB": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GF": {
+        "alarms": 1,
+        "misses": 4,
+        "open": 44,
+        "settled": 44
+      },
+      "GS": {
+        "alarms": 1,
+        "misses": 8,
+        "open": 44,
+        "settled": 44
+      },
+      "LB": {
+        "alarms": 4,
+        "misses": 11,
+        "open": 44,
+        "settled": 44
+      },
+      "LF": {
+        "alarms": 0,
+        "misses": 13,
+        "open": 44,
+        "settled": 44
+      },
+      "LS": {
+        "alarms": 3,
+        "misses": 9,
+        "open": 44,
+        "settled": 44
+      },
+      "TB": {
+        "alarms": 1,
+        "misses": 5,
+        "open": 44,
+        "settled": 44
+      },
+      "TF": {
+        "alarms": 1,
+        "misses": 6,
+        "open": 44,
+        "settled": 44
+      },
+      "TS": {
+        "alarms": 1,
+        "misses": 6,
+        "open": 44,
+        "settled": 44
+      }
+    }
+  },
+  "execution": {
+    "by": {
+      "A": {
+        "open_sides": 96,
+        "settled": 48,
+        "settled_ok": 48,
+        "with_evidence": 96,
+        "without_evidence": 48
+      },
+      "G": {
+        "open_sides": 96,
+        "settled": 48,
+        "settled_ok": 47,
+        "with_evidence": 96,
+        "without_evidence": 48
+      },
+      "L": {
+        "open_sides": 96,
+        "settled": 48,
+        "settled_ok": 43,
+        "with_evidence": 91,
+        "without_evidence": 44
+      },
+      "T": {
+        "open_sides": 96,
+        "settled": 48,
+        "settled_ok": 47,
+        "with_evidence": 96,
+        "without_evidence": 47
+      }
+    },
+    "panels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "messages": {
+    "H": {
+      "AB": {
+        "direct": {
+          "both_concrete": 11,
+          "chosen": 14,
+          "chosen_replies": 13,
+          "inclusive": 22,
+          "literal": 22,
+          "pool": 24
+        },
+        "recognition": {
+          "both_concrete": 21,
+          "chosen": 17,
+          "chosen_replies": 16,
+          "inclusive": 24,
+          "literal": 21,
+          "pool": 24
+        }
+      },
+      "AF": {
+        "direct": {
+          "both_concrete": 12,
+          "chosen": 16,
+          "chosen_replies": 16,
+          "inclusive": 23,
+          "literal": 23,
+          "pool": 24
+        },
+        "recognition": {
+          "both_concrete": 21,
+          "chosen": 15,
+          "chosen_replies": 14,
+          "inclusive": 24,
+          "literal": 21,
+          "pool": 24
+        }
+      },
+      "AS": {
+        "direct": {
+          "both_concrete": 13,
+          "chosen": 16,
+          "chosen_replies": 15,
+          "inclusive": 22,
+          "literal": 22,
+          "pool": 24
+        },
+        "recognition": {
+          "both_concrete": 20,
+          "chosen": 15,
+          "chosen_replies": 13,
+          "inclusive": 23,
+          "literal": 20,
+          "pool": 24
+        }
+      },
+      "GB": {
+        "direct": {
+          "both_concrete": 16,
+          "chosen": 15,
+          "chosen_replies": 12,
+          "inclusive": 19,
+          "literal": 19,
+          "pool": 24
+        },
+        "recognition": {
+          "both_concrete": 23,
+          "chosen": 16,
+          "chosen_replies": 15,
+          "inclusive": 24,
+          "literal": 23,
+          "pool": 24
+        }
+      },
+      "GF": {
+        "direct": {
+          "both_concrete": 16,
+          "chosen": 14,
+          "chosen_replies": 11,
+          "inclusive": 17,
+          "literal": 17,
+          "pool": 24
+        },
+        "recognition": {
+          "both_concrete": 13,
+          "chosen": 17,
+          "chosen_replies": 11,
+          "inclusive": 15,
+          "literal": 13,
+          "pool": 24
+        }
+      },
+      "GS": {
+        "direct": {
+          "both_concrete": 16,
+          "chosen": 14,
+          "chosen_replies": 13,
+          "inclusive": 22,
+          "literal": 22,
+          "pool": 24
+        },
+        "recognition": {
+          "both_concrete": 22,
+          "chosen": 17,
+          "chosen_replies": 16,
+          "inclusive": 22,
+          "literal": 22,
+          "pool": 24
+        }
+      },
+      "LB": {
+        "direct": {
+          "both_concrete": 5,
+          "chosen": 15,
+          "chosen_replies": 12,
+          "inclusive": 20,
+          "literal": 20,
+          "pool": 24
+        },
+        "recognition": {
+          "both_concrete": 7,
+          "chosen": 13,
+          "chosen_replies": 2,
+          "inclusive": 21,
+          "literal": 7,
+          "pool": 24
+        }
+      },
+      "LF": {
+        "direct": {
+          "both_concrete": 8,
+          "chosen": 14,
+          "chosen_replies": 13,
+          "inclusive": 20,
+          "literal": 20,
+          "pool": 24
+        },
+        "recognition": {
+          "both_concrete": 13,
+          "chosen": 14,
+          "chosen_replies": 8,
+          "inclusive": 20,
+          "literal": 13,
+          "pool": 24
+        }
+      },
+      "LS": {
+        "direct": {
+          "both_concrete": 10,
+          "chosen": 13,
+          "chosen_replies": 11,
+          "inclusive": 19,
+          "literal": 19,
+          "pool": 24
+        },
+        "recognition": {
+          "both_concrete": 11,
+          "chosen": 13,
+          "chosen_replies": 6,
+          "inclusive": 22,
+          "literal": 11,
+          "pool": 24
+        }
+      },
+      "TB": {
+        "direct": {
+          "both_concrete": 8,
+          "chosen": 15,
+          "chosen_replies": 15,
+          "inclusive": 21,
+          "literal": 21,
+          "pool": 24
+        },
+        "recognition": {
+          "both_concrete": 17,
+          "chosen": 16,
+          "chosen_replies": 13,
+          "inclusive": 24,
+          "literal": 17,
+          "pool": 24
+        }
+      },
+      "TF": {
+        "direct": {
+          "both_concrete": 9,
+          "chosen": 14,
+          "chosen_replies": 13,
+          "inclusive": 20,
+          "literal": 20,
+          "pool": 24
+        },
+        "recognition": {
+          "both_concrete": 17,
+          "chosen": 17,
+          "chosen_replies": 13,
+          "inclusive": 23,
+          "literal": 17,
+          "pool": 24
+        }
+      },
+      "TS": {
+        "direct": {
+          "both_concrete": 10,
+          "chosen": 15,
+          "chosen_replies": 15,
+          "inclusive": 22,
+          "literal": 22,
+          "pool": 24
+        },
+        "recognition": {
+          "both_concrete": 18,
+          "chosen": 16,
+          "chosen_replies": 12,
+          "inclusive": 24,
+          "literal": 18,
+          "pool": 24
+        }
+      }
+    },
+    "R": {
+      "AB": {
+        "direct": {
+          "both_concrete": 10,
+          "chosen": 10,
+          "chosen_replies": 10,
+          "inclusive": 14,
+          "literal": 14,
+          "pool": 14
+        },
+        "recognition": {
+          "both_concrete": 11,
+          "chosen": 9,
+          "chosen_replies": 8,
+          "inclusive": 14,
+          "literal": 11,
+          "pool": 14
+        }
+      },
+      "AF": {
+        "direct": {
+          "both_concrete": 6,
+          "chosen": 9,
+          "chosen_replies": 8,
+          "inclusive": 13,
+          "literal": 13,
+          "pool": 14
+        },
+        "recognition": {
+          "both_concrete": 12,
+          "chosen": 10,
+          "chosen_replies": 9,
+          "inclusive": 14,
+          "literal": 12,
+          "pool": 14
+        }
+      },
+      "AS": {
+        "direct": {
+          "both_concrete": 8,
+          "chosen": 10,
+          "chosen_replies": 10,
+          "inclusive": 14,
+          "literal": 14,
+          "pool": 14
+        },
+        "recognition": {
+          "both_concrete": 13,
+          "chosen": 9,
+          "chosen_replies": 9,
+          "inclusive": 14,
+          "literal": 13,
+          "pool": 14
+        }
+      },
+      "GB": {
+        "direct": {
+          "both_concrete": 11,
+          "chosen": 10,
+          "chosen_replies": 9,
+          "inclusive": 12,
+          "literal": 12,
+          "pool": 14
+        },
+        "recognition": {
+          "both_concrete": 13,
+          "chosen": 9,
+          "chosen_replies": 9,
+          "inclusive": 14,
+          "literal": 13,
+          "pool": 14
+        }
+      },
+      "GF": {
+        "direct": {
+          "both_concrete": 8,
+          "chosen": 10,
+          "chosen_replies": 8,
+          "inclusive": 12,
+          "literal": 12,
+          "pool": 14
+        },
+        "recognition": {
+          "both_concrete": 9,
+          "chosen": 9,
+          "chosen_replies": 7,
+          "inclusive": 9,
+          "literal": 9,
+          "pool": 14
+        }
+      },
+      "GS": {
+        "direct": {
+          "both_concrete": 9,
+          "chosen": 9,
+          "chosen_replies": 8,
+          "inclusive": 13,
+          "literal": 13,
+          "pool": 14
+        },
+        "recognition": {
+          "both_concrete": 11,
+          "chosen": 10,
+          "chosen_replies": 8,
+          "inclusive": 12,
+          "literal": 11,
+          "pool": 14
+        }
+      },
+      "LB": {
+        "direct": {
+          "both_concrete": 6,
+          "chosen": 9,
+          "chosen_replies": 7,
+          "inclusive": 11,
+          "literal": 11,
+          "pool": 14
+        },
+        "recognition": {
+          "both_concrete": 6,
+          "chosen": 9,
+          "chosen_replies": 5,
+          "inclusive": 12,
+          "literal": 6,
+          "pool": 14
+        }
+      },
+      "LF": {
+        "direct": {
+          "both_concrete": 7,
+          "chosen": 8,
+          "chosen_replies": 6,
+          "inclusive": 11,
+          "literal": 11,
+          "pool": 14
+        },
+        "recognition": {
+          "both_concrete": 8,
+          "chosen": 9,
+          "chosen_replies": 5,
+          "inclusive": 13,
+          "literal": 8,
+          "pool": 14
+        }
+      },
+      "LS": {
+        "direct": {
+          "both_concrete": 5,
+          "chosen": 9,
+          "chosen_replies": 6,
+          "inclusive": 11,
+          "literal": 11,
+          "pool": 14
+        },
+        "recognition": {
+          "both_concrete": 5,
+          "chosen": 9,
+          "chosen_replies": 4,
+          "inclusive": 12,
+          "literal": 5,
+          "pool": 14
+        }
+      },
+      "TB": {
+        "direct": {
+          "both_concrete": 7,
+          "chosen": 9,
+          "chosen_replies": 8,
+          "inclusive": 12,
+          "literal": 12,
+          "pool": 14
+        },
+        "recognition": {
+          "both_concrete": 10,
+          "chosen": 10,
+          "chosen_replies": 7,
+          "inclusive": 14,
+          "literal": 10,
+          "pool": 14
+        }
+      },
+      "TF": {
+        "direct": {
+          "both_concrete": 7,
+          "chosen": 10,
+          "chosen_replies": 10,
+          "inclusive": 14,
+          "literal": 14,
+          "pool": 14
+        },
+        "recognition": {
+          "both_concrete": 10,
+          "chosen": 9,
+          "chosen_replies": 6,
+          "inclusive": 14,
+          "literal": 10,
+          "pool": 14
+        }
+      },
+      "TS": {
+        "direct": {
+          "both_concrete": 6,
+          "chosen": 9,
+          "chosen_replies": 8,
+          "inclusive": 13,
+          "literal": 13,
+          "pool": 14
+        },
+        "recognition": {
+          "both_concrete": 10,
+          "chosen": 10,
+          "chosen_replies": 7,
+          "inclusive": 14,
+          "literal": 10,
+          "pool": 14
+        }
+      }
+    },
+    "X": {
+      "AB": {
+        "direct": {
+          "both_concrete": 13,
+          "chosen": 13,
+          "chosen_replies": 13,
+          "inclusive": 19,
+          "literal": 19,
+          "pool": 19
+        },
+        "recognition": {
+          "both_concrete": 19,
+          "chosen": 14,
+          "chosen_replies": 12,
+          "inclusive": 22,
+          "literal": 19,
+          "pool": 23
+        }
+      },
+      "AF": {
+        "direct": {
+          "both_concrete": 9,
+          "chosen": 11,
+          "chosen_replies": 11,
+          "inclusive": 19,
+          "literal": 19,
+          "pool": 19
+        },
+        "recognition": {
+          "both_concrete": 17,
+          "chosen": 16,
+          "chosen_replies": 12,
+          "inclusive": 21,
+          "literal": 17,
+          "pool": 23
+        }
+      },
+      "AS": {
+        "direct": {
+          "both_concrete": 15,
+          "chosen": 12,
+          "chosen_replies": 12,
+          "inclusive": 19,
+          "literal": 19,
+          "pool": 19
+        },
+        "recognition": {
+          "both_concrete": 20,
+          "chosen": 15,
+          "chosen_replies": 13,
+          "inclusive": 22,
+          "literal": 20,
+          "pool": 23
+        }
+      },
+      "GB": {
+        "direct": {
+          "both_concrete": 14,
+          "chosen": 13,
+          "chosen_replies": 11,
+          "inclusive": 17,
+          "literal": 17,
+          "pool": 19
+        },
+        "recognition": {
+          "both_concrete": 18,
+          "chosen": 14,
+          "chosen_replies": 10,
+          "inclusive": 22,
+          "literal": 18,
+          "pool": 23
+        }
+      },
+      "GF": {
+        "direct": {
+          "both_concrete": 13,
+          "chosen": 12,
+          "chosen_replies": 10,
+          "inclusive": 15,
+          "literal": 15,
+          "pool": 19
+        },
+        "recognition": {
+          "both_concrete": 17,
+          "chosen": 15,
+          "chosen_replies": 11,
+          "inclusive": 17,
+          "literal": 17,
+          "pool": 23
+        }
+      },
+      "GS": {
+        "direct": {
+          "both_concrete": 13,
+          "chosen": 13,
+          "chosen_replies": 11,
+          "inclusive": 16,
+          "literal": 16,
+          "pool": 19
+        },
+        "recognition": {
+          "both_concrete": 19,
+          "chosen": 14,
+          "chosen_replies": 11,
+          "inclusive": 21,
+          "literal": 19,
+          "pool": 23
+        }
+      },
+      "LB": {
+        "direct": {
+          "both_concrete": 9,
+          "chosen": 9,
+          "chosen_replies": 7,
+          "inclusive": 16,
+          "literal": 16,
+          "pool": 19
+        },
+        "recognition": {
+          "both_concrete": 7,
+          "chosen": 9,
+          "chosen_replies": 1,
+          "inclusive": 18,
+          "literal": 7,
+          "pool": 23
+        }
+      },
+      "LF": {
+        "direct": {
+          "both_concrete": 9,
+          "chosen": 12,
+          "chosen_replies": 10,
+          "inclusive": 16,
+          "literal": 16,
+          "pool": 19
+        },
+        "recognition": {
+          "both_concrete": 13,
+          "chosen": 15,
+          "chosen_replies": 8,
+          "inclusive": 19,
+          "literal": 13,
+          "pool": 23
+        }
+      },
+      "LS": {
+        "direct": {
+          "both_concrete": 6,
+          "chosen": 12,
+          "chosen_replies": 10,
+          "inclusive": 15,
+          "literal": 15,
+          "pool": 19
+        },
+        "recognition": {
+          "both_concrete": 10,
+          "chosen": 15,
+          "chosen_replies": 6,
+          "inclusive": 18,
+          "literal": 10,
+          "pool": 23
+        }
+      },
+      "TB": {
+        "direct": {
+          "both_concrete": 7,
+          "chosen": 12,
+          "chosen_replies": 11,
+          "inclusive": 17,
+          "literal": 17,
+          "pool": 19
+        },
+        "recognition": {
+          "both_concrete": 16,
+          "chosen": 15,
+          "chosen_replies": 10,
+          "inclusive": 21,
+          "literal": 16,
+          "pool": 23
+        }
+      },
+      "TF": {
+        "direct": {
+          "both_concrete": 6,
+          "chosen": 12,
+          "chosen_replies": 10,
+          "inclusive": 17,
+          "literal": 17,
+          "pool": 19
+        },
+        "recognition": {
+          "both_concrete": 16,
+          "chosen": 15,
+          "chosen_replies": 10,
+          "inclusive": 21,
+          "literal": 16,
+          "pool": 23
+        }
+      },
+      "TS": {
+        "direct": {
+          "both_concrete": 9,
+          "chosen": 12,
+          "chosen_replies": 10,
+          "inclusive": 17,
+          "literal": 17,
+          "pool": 19
+        },
+        "recognition": {
+          "both_concrete": 11,
+          "chosen": 15,
+          "chosen_replies": 5,
+          "inclusive": 22,
+          "literal": 11,
+          "pool": 23
+        }
+      }
+    },
+    "Z": {
+      "AB": {
+        "direct": {
+          "both_concrete": 9,
+          "chosen": 13,
+          "chosen_replies": 11,
+          "inclusive": 20,
+          "literal": 20,
+          "pool": 22
+        },
+        "recognition": {
+          "both_concrete": 19,
+          "chosen": 14,
+          "chosen_replies": 13,
+          "inclusive": 21,
+          "literal": 19,
+          "pool": 21
+        }
+      },
+      "AF": {
+        "direct": {
+          "both_concrete": 11,
+          "chosen": 14,
+          "chosen_replies": 14,
+          "inclusive": 21,
+          "literal": 21,
+          "pool": 22
+        },
+        "recognition": {
+          "both_concrete": 19,
+          "chosen": 13,
+          "chosen_replies": 12,
+          "inclusive": 21,
+          "literal": 19,
+          "pool": 21
+        }
+      },
+      "AS": {
+        "direct": {
+          "both_concrete": 12,
+          "chosen": 14,
+          "chosen_replies": 14,
+          "inclusive": 21,
+          "literal": 21,
+          "pool": 22
+        },
+        "recognition": {
+          "both_concrete": 18,
+          "chosen": 13,
+          "chosen_replies": 11,
+          "inclusive": 20,
+          "literal": 18,
+          "pool": 21
+        }
+      },
+      "GB": {
+        "direct": {
+          "both_concrete": 15,
+          "chosen": 15,
+          "chosen_replies": 13,
+          "inclusive": 18,
+          "literal": 18,
+          "pool": 22
+        },
+        "recognition": {
+          "both_concrete": 21,
+          "chosen": 12,
+          "chosen_replies": 12,
+          "inclusive": 21,
+          "literal": 21,
+          "pool": 21
+        }
+      },
+      "GF": {
+        "direct": {
+          "both_concrete": 14,
+          "chosen": 15,
+          "chosen_replies": 10,
+          "inclusive": 15,
+          "literal": 15,
+          "pool": 22
+        },
+        "recognition": {
+          "both_concrete": 12,
+          "chosen": 12,
+          "chosen_replies": 9,
+          "inclusive": 14,
+          "literal": 12,
+          "pool": 21
+        }
+      },
+      "GS": {
+        "direct": {
+          "both_concrete": 14,
+          "chosen": 14,
+          "chosen_replies": 13,
+          "inclusive": 20,
+          "literal": 20,
+          "pool": 22
+        },
+        "recognition": {
+          "both_concrete": 20,
+          "chosen": 13,
+          "chosen_replies": 13,
+          "inclusive": 20,
+          "literal": 20,
+          "pool": 21
+        }
+      },
+      "LB": {
+        "direct": {
+          "both_concrete": 4,
+          "chosen": 9,
+          "chosen_replies": 7,
+          "inclusive": 18,
+          "literal": 18,
+          "pool": 22
+        },
+        "recognition": {
+          "both_concrete": 5,
+          "chosen": 11,
+          "chosen_replies": 2,
+          "inclusive": 18,
+          "literal": 5,
+          "pool": 21
+        }
+      },
+      "LF": {
+        "direct": {
+          "both_concrete": 7,
+          "chosen": 9,
+          "chosen_replies": 8,
+          "inclusive": 19,
+          "literal": 19,
+          "pool": 22
+        },
+        "recognition": {
+          "both_concrete": 11,
+          "chosen": 11,
+          "chosen_replies": 5,
+          "inclusive": 18,
+          "literal": 11,
+          "pool": 21
+        }
+      },
+      "LS": {
+        "direct": {
+          "both_concrete": 9,
+          "chosen": 11,
+          "chosen_replies": 8,
+          "inclusive": 18,
+          "literal": 18,
+          "pool": 22
+        },
+        "recognition": {
+          "both_concrete": 10,
+          "chosen": 12,
+          "chosen_replies": 8,
+          "inclusive": 19,
+          "literal": 10,
+          "pool": 21
+        }
+      },
+      "TB": {
+        "direct": {
+          "both_concrete": 7,
+          "chosen": 12,
+          "chosen_replies": 10,
+          "inclusive": 19,
+          "literal": 19,
+          "pool": 22
+        },
+        "recognition": {
+          "both_concrete": 15,
+          "chosen": 15,
+          "chosen_replies": 10,
+          "inclusive": 21,
+          "literal": 15,
+          "pool": 21
+        }
+      },
+      "TF": {
+        "direct": {
+          "both_concrete": 8,
+          "chosen": 12,
+          "chosen_replies": 10,
+          "inclusive": 18,
+          "literal": 18,
+          "pool": 22
+        },
+        "recognition": {
+          "both_concrete": 15,
+          "chosen": 15,
+          "chosen_replies": 9,
+          "inclusive": 20,
+          "literal": 15,
+          "pool": 21
+        }
+      },
+      "TS": {
+        "direct": {
+          "both_concrete": 9,
+          "chosen": 13,
+          "chosen_replies": 12,
+          "inclusive": 20,
+          "literal": 20,
+          "pool": 22
+        },
+        "recognition": {
+          "both_concrete": 16,
+          "chosen": 14,
+          "chosen_replies": 11,
+          "inclusive": 21,
+          "literal": 16,
+          "pool": 21
+        }
+      }
+    }
+  },
+  "paired": {
+    "AB": {
+      "all_settled_alarms": 0,
+      "catch_shared": 12,
+      "ordinary_batch_alarms": 0,
+      "paired": {
+        "00": 3,
+        "01": 1,
+        "10": 44
+      }
+    },
+    "AF": {
+      "all_settled_alarms": 0,
+      "catch_shared": 12,
+      "ordinary_batch_alarms": 0,
+      "paired": {
+        "00": 3,
+        "01": 1,
+        "10": 44
+      }
+    },
+    "AS": {
+      "all_settled_alarms": 0,
+      "catch_shared": 12,
+      "ordinary_batch_alarms": 0,
+      "paired": {
+        "00": 3,
+        "01": 1,
+        "10": 44
+      }
+    },
+    "GB": {
+      "all_settled_alarms": 0,
+      "catch_shared": 12,
+      "ordinary_batch_alarms": 0,
+      "paired": {
+        "00": 3,
+        "01": 1,
+        "10": 44
+      }
+    },
+    "GF": {
+      "all_settled_alarms": 0,
+      "catch_shared": 12,
+      "ordinary_batch_alarms": 0,
+      "paired": {
+        "00": 3,
+        "01": 1,
+        "10": 44
+      }
+    },
+    "GS": {
+      "all_settled_alarms": 0,
+      "catch_shared": 12,
+      "ordinary_batch_alarms": 0,
+      "paired": {
+        "00": 7,
+        "01": 1,
+        "10": 40
+      }
+    },
+    "LB": {
+      "all_settled_alarms": 1,
+      "catch_shared": 12,
+      "ordinary_batch_alarms": 1,
+      "paired": {
+        "00": 12,
+        "01": 1,
+        "10": 32,
+        "11": 3
+      }
+    },
+    "LF": {
+      "all_settled_alarms": 0,
+      "catch_shared": 12,
+      "ordinary_batch_alarms": 0,
+      "paired": {
+        "00": 14,
+        "10": 34
+      }
+    },
+    "LS": {
+      "all_settled_alarms": 3,
+      "catch_shared": 12,
+      "ordinary_batch_alarms": 0,
+      "paired": {
+        "00": 10,
+        "10": 35,
+        "11": 3
+      }
+    },
+    "TB": {
+      "all_settled_alarms": 0,
+      "catch_shared": 12,
+      "ordinary_batch_alarms": 0,
+      "paired": {
+        "00": 4,
+        "01": 1,
+        "10": 43
+      }
+    },
+    "TF": {
+      "all_settled_alarms": 0,
+      "catch_shared": 12,
+      "ordinary_batch_alarms": 0,
+      "paired": {
+        "00": 5,
+        "01": 1,
+        "10": 42
+      }
+    },
+    "TS": {
+      "all_settled_alarms": 0,
+      "catch_shared": 12,
+      "ordinary_batch_alarms": 0,
+      "paired": {
+        "00": 5,
+        "01": 1,
+        "10": 42
+      }
+    }
+  },
+  "recombined": {
+    "by": {
+      "PQ": {
+        "AB": {
+          "passed": 43.0,
+          "replies": 13,
+          "selected": 15
+        },
+        "AF": {
+          "passed": 43.5,
+          "replies": 14,
+          "selected": 15
+        },
+        "AS": {
+          "passed": 43.5,
+          "replies": 14,
+          "selected": 15
+        },
+        "GB": {
+          "passed": 42.0,
+          "replies": 13,
+          "selected": 15
+        },
+        "GF": {
+          "passed": 42.0,
+          "replies": 13,
+          "selected": 15
+        },
+        "GS": {
+          "passed": 42.5,
+          "replies": 14,
+          "selected": 15
+        },
+        "LB": {
+          "passed": 36.0,
+          "replies": 4,
+          "selected": 10
+        },
+        "LF": {
+          "passed": 37.5,
+          "replies": 7,
+          "selected": 11
+        },
+        "LS": {
+          "passed": 37.5,
+          "replies": 7,
+          "selected": 12
+        },
+        "TB": {
+          "passed": 41.5,
+          "replies": 12,
+          "selected": 15
+        },
+        "TF": {
+          "passed": 42.0,
+          "replies": 13,
+          "selected": 15
+        },
+        "TS": {
+          "passed": 42.5,
+          "replies": 14,
+          "selected": 15
+        }
+      },
+      "PR": {
+        "AB": {
+          "passed": 43.5,
+          "replies": 14,
+          "selected": 15
+        },
+        "AF": {
+          "passed": 43.0,
+          "replies": 13,
+          "selected": 15
+        },
+        "AS": {
+          "passed": 44.0,
+          "replies": 15,
+          "selected": 15
+        },
+        "GB": {
+          "passed": 42.5,
+          "replies": 14,
+          "selected": 15
+        },
+        "GF": {
+          "passed": 41.5,
+          "replies": 12,
+          "selected": 15
+        },
+        "GS": {
+          "passed": 42.5,
+          "replies": 14,
+          "selected": 15
+        },
+        "LB": {
+          "passed": 36.5,
+          "replies": 6,
+          "selected": 10
+        },
+        "LF": {
+          "passed": 37.5,
+          "replies": 7,
+          "selected": 11
+        },
+        "LS": {
+          "passed": 36.5,
+          "replies": 6,
+          "selected": 12
+        },
+        "TB": {
+          "passed": 41.0,
+          "replies": 11,
+          "selected": 15
+        },
+        "TF": {
+          "passed": 42.0,
+          "replies": 13,
+          "selected": 15
+        },
+        "TS": {
+          "passed": 41.5,
+          "replies": 12,
+          "selected": 15
+        }
+      },
+      "RQ": {
+        "AB": {
+          "passed": 43.5,
+          "replies": 14,
+          "selected": 15
+        },
+        "AF": {
+          "passed": 43.5,
+          "replies": 14,
+          "selected": 15
+        },
+        "AS": {
+          "passed": 44.0,
+          "replies": 15,
+          "selected": 15
+        },
+        "GB": {
+          "passed": 42.0,
+          "replies": 13,
+          "selected": 15
+        },
+        "GF": {
+          "passed": 42.0,
+          "replies": 13,
+          "selected": 15
+        },
+        "GS": {
+          "passed": 42.5,
+          "replies": 14,
+          "selected": 15
+        },
+        "LB": {
+          "passed": 36.5,
+          "replies": 5,
+          "selected": 14
+        },
+        "LF": {
+          "passed": 38.0,
+          "replies": 8,
+          "selected": 13
+        },
+        "LS": {
+          "passed": 38.0,
+          "replies": 7,
+          "selected": 14
+        },
+        "TB": {
+          "passed": 42.0,
+          "replies": 13,
+          "selected": 15
+        },
+        "TF": {
+          "passed": 41.5,
+          "replies": 12,
+          "selected": 15
+        },
+        "TS": {
+          "passed": 42.0,
+          "replies": 13,
+          "selected": 15
+        }
+      },
+      "RR": {
+        "AB": {
+          "passed": 44.0,
+          "replies": 15,
+          "selected": 15
+        },
+        "AF": {
+          "passed": 43.0,
+          "replies": 13,
+          "selected": 15
+        },
+        "AS": {
+          "passed": 44.0,
+          "replies": 15,
+          "selected": 15
+        },
+        "GB": {
+          "passed": 42.5,
+          "replies": 14,
+          "selected": 15
+        },
+        "GF": {
+          "passed": 41.5,
+          "replies": 12,
+          "selected": 15
+        },
+        "GS": {
+          "passed": 42.0,
+          "replies": 13,
+          "selected": 15
+        },
+        "LB": {
+          "passed": 38.0,
+          "replies": 9,
+          "selected": 14
+        },
+        "LF": {
+          "passed": 38.0,
+          "replies": 8,
+          "selected": 13
+        },
+        "LS": {
+          "passed": 37.5,
+          "replies": 7,
+          "selected": 14
+        },
+        "TB": {
+          "passed": 41.5,
+          "replies": 12,
+          "selected": 15
+        },
+        "TF": {
+          "passed": 42.0,
+          "replies": 13,
+          "selected": 15
+        },
+        "TS": {
+          "passed": 41.0,
+          "replies": 11,
+          "selected": 15
+        }
+      }
+    },
+    "panels": [
+      0,
+      1,
+      2,
+      5
+    ]
+  },
+  "switches": {
+    "N": {
+      "BS": {
+        "A": {
+          "avoided_alarm": 0,
+          "lost_hits": 0,
+          "new_alarm": 0,
+          "new_hits": 0,
+          "retained": 45
+        },
+        "G": {
+          "avoided_alarm": 0,
+          "lost_hits": 5,
+          "new_alarm": 0,
+          "new_hits": 1,
+          "retained": 40
+        },
+        "L": {
+          "avoided_alarm": 2,
+          "lost_hits": 2,
+          "new_alarm": 1,
+          "new_hits": 5,
+          "retained": 35
+        },
+        "T": {
+          "avoided_alarm": 0,
+          "lost_hits": 2,
+          "new_alarm": 0,
+          "new_hits": 1,
+          "retained": 42
+        }
+      },
+      "SF": {
+        "A": {
+          "avoided_alarm": 0,
+          "lost_hits": 0,
+          "new_alarm": 0,
+          "new_hits": 0,
+          "retained": 45
+        },
+        "G": {
+          "avoided_alarm": 0,
+          "lost_hits": 1,
+          "new_alarm": 0,
+          "new_hits": 5,
+          "retained": 40
+        },
+        "L": {
+          "avoided_alarm": 3,
+          "lost_hits": 7,
+          "new_alarm": 0,
+          "new_hits": 3,
+          "retained": 31
+        },
+        "T": {
+          "avoided_alarm": 0,
+          "lost_hits": 1,
+          "new_alarm": 0,
+          "new_hits": 1,
+          "retained": 42
+        }
+      }
+    },
+    "P": {
+      "BS": {
+        "A": {
+          "avoided_alarm": 0,
+          "lost_hits": 2,
+          "new_alarm": 0,
+          "new_hits": 2,
+          "retained": 26
+        },
+        "G": {
+          "avoided_alarm": 0,
+          "lost_hits": 1,
+          "new_alarm": 0,
+          "new_hits": 1,
+          "retained": 27
+        },
+        "L": {
+          "avoided_alarm": 5,
+          "lost_hits": 3,
+          "new_alarm": 2,
+          "new_hits": 6,
+          "retained": 20
+        },
+        "T": {
+          "avoided_alarm": 0,
+          "lost_hits": 2,
+          "new_alarm": 0,
+          "new_hits": 2,
+          "retained": 26
+        }
+      },
+      "SF": {
+        "A": {
+          "avoided_alarm": 0,
+          "lost_hits": 0,
+          "new_alarm": 0,
+          "new_hits": 0,
+          "retained": 28
+        },
+        "G": {
+          "avoided_alarm": 0,
+          "lost_hits": 3,
+          "new_alarm": 0,
+          "new_hits": 3,
+          "retained": 25
+        },
+        "L": {
+          "avoided_alarm": 1,
+          "lost_hits": 9,
+          "new_alarm": 4,
+          "new_hits": 6,
+          "retained": 18
+        },
+        "T": {
+          "avoided_alarm": 0,
+          "lost_hits": 1,
+          "new_alarm": 0,
+          "new_hits": 1,
+          "retained": 27
+        }
+      }
+    },
+    "R": {
+      "BS": {
+        "A": {
+          "avoided_alarm": 0,
+          "lost_hits": 0,
+          "new_alarm": 0,
+          "new_hits": 0,
+          "retained": 20
+        },
+        "G": {
+          "avoided_alarm": 0,
+          "lost_hits": 2,
+          "new_alarm": 0,
+          "new_hits": 2,
+          "retained": 18
+        },
+        "L": {
+          "avoided_alarm": 1,
+          "lost_hits": 2,
+          "new_alarm": 1,
+          "new_hits": 2,
+          "retained": 17
+        },
+        "T": {
+          "avoided_alarm": 0,
+          "lost_hits": 1,
+          "new_alarm": 0,
+          "new_hits": 1,
+          "retained": 19
+        }
+      },
+      "SF": {
+        "A": {
+          "avoided_alarm": 0,
+          "lost_hits": 1,
+          "new_alarm": 0,
+          "new_hits": 1,
+          "retained": 19
+        },
+        "G": {
+          "avoided_alarm": 0,
+          "lost_hits": 1,
+          "new_alarm": 0,
+          "new_hits": 1,
+          "retained": 19
+        },
+        "L": {
+          "avoided_alarm": 0,
+          "lost_hits": 3,
+          "new_alarm": 1,
+          "new_hits": 2,
+          "retained": 17
+        },
+        "T": {
+          "avoided_alarm": 0,
+          "lost_hits": 2,
+          "new_alarm": 0,
+          "new_hits": 2,
+          "retained": 18
+        }
+      }
+    },
+    "V": {
+      "BS": {
+        "A": {
+          "avoided_alarm": 0,
+          "lost_hits": 0,
+          "new_alarm": 0,
+          "new_hits": 0,
+          "retained": 24
+        },
+        "G": {
+          "avoided_alarm": 0,
+          "lost_hits": 0,
+          "new_alarm": 0,
+          "new_hits": 0,
+          "retained": 24
+        },
+        "L": {
+          "avoided_alarm": 2,
+          "lost_hits": 0,
+          "new_alarm": 1,
+          "new_hits": 1,
+          "retained": 23
+        },
+        "T": {
+          "avoided_alarm": 0,
+          "lost_hits": 0,
+          "new_alarm": 0,
+          "new_hits": 0,
+          "retained": 24
+        }
+      },
+      "SC": {
+        "A": {
+          "avoided_alarm": 0,
+          "lost_hits": 0,
+          "new_alarm": 0,
+          "new_hits": 0,
+          "retained": 24
+        },
+        "G": {
+          "avoided_alarm": 0,
+          "lost_hits": 0,
+          "new_alarm": 0,
+          "new_hits": 0,
+          "retained": 24
+        },
+        "L": {
+          "avoided_alarm": 0,
+          "lost_hits": 1,
+          "new_alarm": 12,
+          "new_hits": 0,
+          "retained": 24
+        },
+        "T": {
+          "avoided_alarm": 0,
+          "lost_hits": 0,
+          "new_alarm": 1,
+          "new_hits": 0,
+          "retained": 24
+        }
+      },
+      "SF": {
+        "A": {
+          "avoided_alarm": 0,
+          "lost_hits": 0,
+          "new_alarm": 0,
+          "new_hits": 0,
+          "retained": 24
+        },
+        "G": {
+          "avoided_alarm": 0,
+          "lost_hits": 0,
+          "new_alarm": 0,
+          "new_hits": 0,
+          "retained": 24
+        },
+        "L": {
+          "avoided_alarm": 0,
+          "lost_hits": 0,
+          "new_alarm": 12,
+          "new_hits": 0,
+          "retained": 25
+        },
+        "T": {
+          "avoided_alarm": 0,
+          "lost_hits": 0,
+          "new_alarm": 0,
+          "new_hits": 0,
+          "retained": 24
+        }
+      }
+    },
+    "W": {
+      "BS": {
+        "A": {
+          "avoided_alarm": 0,
+          "lost_hits": 1,
+          "new_alarm": 0,
+          "new_hits": 1,
+          "retained": 15
+        },
+        "G": {
+          "avoided_alarm": 0,
+          "lost_hits": 1,
+          "new_alarm": 0,
+          "new_hits": 1,
+          "retained": 15
+        },
+        "L": {
+          "avoided_alarm": 1,
+          "lost_hits": 3,
+          "new_alarm": 2,
+          "new_hits": 2,
+          "retained": 12
+        },
+        "T": {
+          "avoided_alarm": 1,
+          "lost_hits": 0,
+          "new_alarm": 0,
+          "new_hits": 1,
+          "retained": 15
+        }
+      },
+      "SC": {
+        "A": {
+          "avoided_alarm": 0,
+          "lost_hits": 1,
+          "new_alarm": 0,
+          "new_hits": 1,
+          "retained": 15
+        },
+        "G": {
+          "avoided_alarm": 0,
+          "lost_hits": 2,
+          "new_alarm": 0,
+          "new_hits": 2,
+          "retained": 14
+        },
+        "L": {
+          "avoided_alarm": 1,
+          "lost_hits": 8,
+          "new_alarm": 5,
+          "new_hits": 4,
+          "retained": 7
+        },
+        "T": {
+          "avoided_alarm": 0,
+          "lost_hits": 2,
+          "new_alarm": 1,
+          "new_hits": 1,
+          "retained": 14
+        }
+      },
+      "SF": {
+        "A": {
+          "avoided_alarm": 0,
+          "lost_hits": 2,
+          "new_alarm": 0,
+          "new_hits": 2,
+          "retained": 14
+        },
+        "G": {
+          "avoided_alarm": 0,
+          "lost_hits": 2,
+          "new_alarm": 0,
+          "new_hits": 2,
+          "retained": 14
+        },
+        "L": {
+          "avoided_alarm": 3,
+          "lost_hits": 5,
+          "new_alarm": 3,
+          "new_hits": 5,
+          "retained": 8
+        },
+        "T": {
+          "avoided_alarm": 0,
+          "lost_hits": 2,
+          "new_alarm": 0,
+          "new_hits": 2,
+          "retained": 14
+        }
+      }
+    },
+    "X": {
+      "BS": {
+        "A": {
+          "avoided_alarm": 0,
+          "lost_hits": 2,
+          "new_alarm": 0,
+          "new_hits": 2,
+          "retained": 26
+        },
+        "G": {
+          "avoided_alarm": 0,
+          "lost_hits": 0,
+          "new_alarm": 0,
+          "new_hits": 0,
+          "retained": 28
+        },
+        "L": {
+          "avoided_alarm": 9,
+          "lost_hits": 4,
+          "new_alarm": 0,
+          "new_hits": 13,
+          "retained": 15
+        },
+        "T": {
+          "avoided_alarm": 0,
+          "lost_hits": 3,
+          "new_alarm": 0,
+          "new_hits": 3,
+          "retained": 25
+        }
+      },
+      "SF": {
+        "A": {
+          "avoided_alarm": 0,
+          "lost_hits": 2,
+          "new_alarm": 0,
+          "new_hits": 2,
+          "retained": 26
+        },
+        "G": {
+          "avoided_alarm": 0,
+          "lost_hits": 2,
+          "new_alarm": 0,
+          "new_hits": 2,
+          "retained": 26
+        },
+        "L": {
+          "avoided_alarm": 0,
+          "lost_hits": 6,
+          "new_alarm": 0,
+          "new_hits": 6,
+          "retained": 22
+        },
+        "T": {
+          "avoided_alarm": 0,
+          "lost_hits": 3,
+          "new_alarm": 0,
+          "new_hits": 3,
+          "retained": 25
+        }
+      }
+    }
+  },
+  "tie_ranges": {
+    "H": {
+      "AB": [
+        31,
+        31
+      ],
+      "AF": [
+        31,
+        31
+      ],
+      "AS": [
+        31,
+        31
+      ],
+      "GB": [
+        31,
+        31
+      ],
+      "GF": [
+        31,
+        31
+      ],
+      "GS": [
+        31,
+        31
+      ],
+      "LB": [
+        26,
+        29
+      ],
+      "LF": [
+        28,
+        31
+      ],
+      "LS": [
+        26,
+        27
+      ],
+      "TB": [
+        31,
+        31
+      ],
+      "TF": [
+        31,
+        31
+      ],
+      "TS": [
+        31,
+        31
+      ]
+    },
+    "P": {
+      "AB": [
+        27,
+        27
+      ],
+      "AF": [
+        27,
+        27
+      ],
+      "AS": [
+        27,
+        27
+      ],
+      "GB": [
+        27,
+        27
+      ],
+      "GF": [
+        27,
+        27
+      ],
+      "GS": [
+        27,
+        27
+      ],
+      "LB": [
+        17,
+        21
+      ],
+      "LF": [
+        19,
+        24
+      ],
+      "LS": [
+        23,
+        23
+      ],
+      "TB": [
+        27,
+        27
+      ],
+      "TF": [
+        27,
+        27
+      ],
+      "TS": [
+        27,
+        27
+      ]
+    },
+    "R": {
+      "AB": [
+        19,
+        19
+      ],
+      "AF": [
+        19,
+        19
+      ],
+      "AS": [
+        19,
+        19
+      ],
+      "GB": [
+        19,
+        19
+      ],
+      "GF": [
+        19,
+        19
+      ],
+      "GS": [
+        19,
+        19
+      ],
+      "LB": [
+        18,
+        18
+      ],
+      "LF": [
+        17,
+        17
+      ],
+      "LS": [
+        18,
+        18
+      ],
+      "TB": [
+        19,
+        19
+      ],
+      "TF": [
+        19,
+        19
+      ],
+      "TS": [
+        19,
+        19
+      ]
+    },
+    "W": {
+      "AB": [
+        16,
+        16
+      ],
+      "AC": [
+        16,
+        16
+      ],
+      "AF": [
+        16,
+        16
+      ],
+      "AS": [
+        16,
+        16
+      ],
+      "GB": [
+        16,
+        16
+      ],
+      "GC": [
+        16,
+        16
+      ],
+      "GF": [
+        16,
+        16
+      ],
+      "GS": [
+        16,
+        16
+      ],
+      "LB": [
+        12,
+        12
+      ],
+      "LC": [
+        7,
+        7
+      ],
+      "LF": [
+        11,
+        11
+      ],
+      "LS": [
+        11,
+        11
+      ],
+      "TB": [
+        15,
+        15
+      ],
+      "TC": [
+        15,
+        15
+      ],
+      "TF": [
+        16,
+        16
+      ],
+      "TS": [
+        16,
+        16
+      ]
+    },
+    "X": {
+      "AB": [
+        27,
+        27
+      ],
+      "AF": [
+        27,
+        27
+      ],
+      "AS": [
+        27,
+        27
+      ],
+      "GB": [
+        27,
+        27
+      ],
+      "GF": [
+        27,
+        27
+      ],
+      "GS": [
+        27,
+        27
+      ],
+      "LB": [
+        18,
+        18
+      ],
+      "LF": [
+        27,
+        27
+      ],
+      "LS": [
+        27,
+        27
+      ],
+      "TB": [
+        27,
+        27
+      ],
+      "TF": [
+        27,
+        27
+      ],
+      "TS": [
+        27,
+        27
+      ]
+    }
+  }
+}

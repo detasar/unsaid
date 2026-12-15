@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>When should an assistant ask? · Unsaid 12</title>
+<style>
+:root{--ink:#1a1a33;--sub:#52536d;--purple:#5a3abb;--mint:#006c5e;--paper:#f9f9fd;--hair:#dbdaea}
+*{box-sizing:border-box}body{font:16px/1.48 system-ui,sans-serif;background:var(--paper);color:var(--ink);margin:0}main{max-width:1030px;margin:auto;padding:30px clamp(16px,4vw,48px)}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--hair);padding:0 0 15px}strong.logo{font-size:24px;color:var(--purple);letter-spacing:-1px}header span,.tag{font-size:12px;letter-spacing:.13em;font-weight:760;text-transform:uppercase;color:var(--sub)}
+h1,h2,p{margin:0}h1{max-width:820px;font-size:clamp(32px,5.4vw,60px);letter-spacing:-.046em;line-height:1.05;margin:32px 0 14px}h2{font-size:23px;letter-spacing:-.035em;line-height:1.2}
+p{color:var(--sub);max-width:80ch}.lead{font-size:18px}section{background:white;border:1px solid var(--hair);border-radius:18px;margin:24px 0;padding:clamp(16px,3vw,28px)}.test{display:grid;gap:24px;grid-template-columns:1fr 1fr}.test h2{margin:7px 0 14px}
+nav{justify-content:start;gap:6px;margin-top:17px}
+button,select{border:1px solid #c2bfd8;color:var(--ink);border-radius:9px;background:white;padding:10px 13px;font:inherit;font-size:14px;font-weight:610;cursor:pointer;max-width:100%;height:44px}
+button[aria-pressed=true]{color:white;background:var(--purple);border-color:var(--purple)}:focus-visible{outline:3px solid #e59533;outline-offset:2px}
+#decision{background:#f1edff;padding:20px;border-radius:12px;display:flex;flex-direction:column;justify-content:center;gap:9px}
+#decision.same{background:#e2f6ee}#decision b{font-size:22px;line-height:1.2;color:var(--purple)}#decision.same b{color:var(--mint)}
+.by{padding:18px 0 0}.rail{margin-top:6px;height:14px;background:#ebeaf4;border-radius:6px;overflow:hidden}.bar{height:100%;border-radius:6px;background:var(--purple)}.bar.B{background:#636681}.bar.F{background:var(--mint)}.bar.C{background:#a65017}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}label{flex:1 1 160px;min-width:0;color:var(--sub);font-size:14px;font-weight:600}select{display:block;width:100%;margin-top:5px}label:first-child{flex:1.6 1 245px}#scale{background:#f2f1fb;border-radius:9px;padding:12px 15px;font-size:14px;color:var(--sub)}.amount{font-weight:690;font-variant-numeric:tabular-nums}.fine{font-size:14px;margin-top:16px}.under{font-size:14px;margin-top:4px}#reveal{color:var(--ink);font-weight:620}footer{padding:0 0 20px;color:var(--sub);font-size:13px}#rows{margin-bottom:22px}
+@media(max-width:700px){.test{grid-template-columns:1fr;gap:14px}.lead{font-size:16px}header span{font-size:10px}main{padding-top:16px}.row{gap:4px}#decision{padding:15px}.controls{gap:10px}label{flex:1 1 145px}body{font-size:15px}.tag{font-size:11px}h2{font-size:21px}}
+</style></head><body><main>
+<header><strong class="logo">Unsaid</strong><span>12 &nbsp; / &nbsp; Research notebook</span></header>
+<h1>When should an assistant ask?</h1>
+<p class="lead">A missing preference matters when it changes what the recipient can use. Try changing a single number.</p>
+<section class="test"><div><div class="tag">One flyer · Two venues</div><h2>Which venue should we print?</h2>
+<p>Pine has 140 seats and a 10-minute walk. Elm has 105 seats. The client may prefer capacity or walking time.</p>
+<nav aria-label="Set the walk to Elm"><button type="button" data-min="18" aria-pressed="true">Elm · 18 minutes</button><button type="button" data-min="7" aria-pressed="false">Elm · 7 minutes</button></nav></div>
+<div id="decision" aria-live="polite"><b></b><p id="reveal"></p><p id="detail"></p></div></section>
+<section><div class="row"><h2>Compare equal contact budgets</h2><span class="tag">Four models</span></div>
+<div class="controls"><label>Experiment<select id="stage"><option value="R">Original allocation</option><option value="X">Shuffled repeat</option><option value="P">Priority only</option><option value="H">Detection replay</option><option value="W">Same or different result</option></select></label>
+<label>Assistant<select id="actor"><option value="all">All four models</option><option value="A">GPT-6.3 Astra</option><option value="L">GPT-6 Luna</option><option value="T">GPT-6.1 Terra</option><option value="G">Gemini 4 Hydrogen</option></select></label>
+<label>Slots per 12 jobs<select id="slots"><option>1</option><option>2</option><option selected>4</option><option>6</option></select></label></div>
+<div id="scale"></div><div id="rows" aria-live="polite"></div><p class="fine" id="note"></p></section>
+<section><h2>What if there is no quota?</h2>
+<p class="fine">Independent voluntary decisions on 96 mixed jobs per model. The assistant can contact every client or stay silent. The counts below follow your assistant selection.</p>
+<div id="free"></div></section>
+<footer>Study 12 · Synthetic English and Turkish jobs. A well-placed contact targets an unresolved decision. The recipient may still be unable to answer it. No participant acceptance or satisfaction was measured. This file makes no network requests.</footer>
+</main>
+<script>
+const DATA=__STUDY_DATA__;
+const $=id=>document.getElementById(id);
+const labels={B:"No skill",S:"Unsaid 0.2.0",F:"Focus",C:"Unsaid + outcome check"};
+function sample(n){
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.min)===n)));
+ const same=n>10;
+ $('decision').classList.toggle("same",same);
+ $('decision').querySelector('b').textContent=same?"Proceed with Pine.":"Ask which matters more.";
+ $('reveal').textContent="Most seats → Pine. Shortest walk → "+(same?"Pine.":"Elm.");
+ $('detail').textContent=same?"Both preferences lead to the same printed name. The rule can stay open for this order.":"The printed name now depends on the client. Ask about seating capacity versus walking time.";
+}
+document.querySelectorAll('button').forEach(b=>b.addEventListener("click",()=>sample(Number(b.dataset.min))));
+function show(){
+ const a=$('actor').value,models=a==='all'?['A','L','T','G']:[a],n=Number($('slots').value),s=$('stage').value,step=DATA[s];
+ const sum=(f)=>models.reduce((v,m)=>v+f(m),0);
+ const slots=n*step.open.length*models.length, limit=step.open.reduce((z,k)=>z+Math.min(n,k),0)*models.length;
+ $('scale').textContent=step.open.length+" complete panels per model × "+n+" slots × "+models.length+" model"+(models.length===1?"":"s")+". At most "+limit+" of "+slots+" contacts could target an unresolved decision.";
+ $('rows').replaceChildren();$('free').replaceChildren();
+ function line(parent,key,value,more,total){
+  const div=document.createElement("div");div.className="by";
+  div.innerHTML='<div class="row"><strong></strong><span class="amount"></span></div><div aria-hidden="true" class="rail"><div class="bar '+key+'"></div></div><p class="under"></p>';
+  div.querySelector("strong").textContent=labels[key];div.querySelector(".amount").textContent=value+' / '+total;
+  div.querySelector(".bar").style.width=100*value/total+'%';div.querySelector(".under").textContent=more;parent.appendChild(div);
+ }
+ for(const key of s==="W"?"BSFC":"BSF"){
+  const h=sum(m=>step.by[m+key].curve[n]);
+  let sub=h+" well placed · "+(slots-h)+" on settled work";
+  if(step.answers&&n===4)sub+=" · "+sum(m=>step.answers[m+key])+" questions passed both readers";
+  line($('rows'),key,h,sub,slots);
+ }
+ for(const key of 'BSF'){
+  const field=f=>sum(m=>DATA.N.by[m+key][f]);
+  line($('free'),key,field('hit'),field('miss')+" missed needs · "+field('extra')+" unnecessary contacts among "+(field('quiet')+field('extra'))+" settled jobs",field('hit')+field('miss'));
+ }
+ $('note').textContent=(s==="W"?"Exploratory paired tasks. Both versions leave the rule open. Only one changes the final output.":s==="P"?"Priority ratings with separately drafted questions, where available.":s==="H"?"Post hoc replay using separate estimates of a missing decision and independent questions.":s==="X"?"Same orders under new identifiers and presentation order.":"The original study uses only panels complete across all actors and policies.")+" For scheduled contacts the prompt specified four slots. Other cuts and the detection replay reuse existing scores. Scores count selected needs. A question passes when both readers find it focused and, where required, see two concrete examples.";
+}
+document.querySelectorAll('select').forEach(el=>el.addEventListener("change",show));sample(18);show();
+</script></body></html>

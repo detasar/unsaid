@@ -1,0 +1,162 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{tgpagella}
+\usepackage{sourcesanspro}
+\usepackage[a4paper,left=22mm,right=22mm,top=24mm,bottom=23mm,headheight=16pt]{geometry}
+\usepackage{microtype,booktabs,array,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{1E1C38}
+\definecolor{teal}{HTML}{5741B3}
+\definecolor{muted}{HTML}{405D65}
+\definecolor{rust}{HTML}{984520}
+\definecolor{pale}{HTML}{F0EEFC}
+\definecolor{tint}{HTML}{F9EFE9}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={When Should an Assistant Ask?},pdfauthor={Unsaid Research}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\pdfsuppressptexinfo=15\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{teal}\sffamily\bfseries UNSAID \enspace / \enspace RESEARCH}
+\fancyhead[R]{\small\color{muted}\sffamily 12 \enspace / \enspace 15 DECEMBER 2026}
+\fancyfoot[L]{\color{muted}\small\sffamily Research note \enspace $\cdot$ \enspace Exploratory results}
+\fancyfoot[R]{\color{teal}\sffamily\bfseries \thepage\enspace / \enspace 5}
+\renewcommand{\headrulewidth}{.7pt}
+\renewcommand{\footrulewidth}{.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\linespread{1.07}\selectfont
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.19}
+\newcommand{\tagline}[1]{\par{\color{rust}\sffamily\bfseries\small #1\par}}
+\newcommand{\ttl}[1]{\par{\color{ink}\fontsize{25}{28}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{7pt}{\color{teal}\sffamily\bfseries\fontsize{14}{16}\selectfont #1\par}\nopagebreak}
+\newcommand{\boxtext}[2]{\par\addvspace{5pt}\begingroup\setlength{\fboxsep}{11pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\sffamily #2}}\endgroup\par}
+\newcommand{\captioned}[1]{\par{\small\color{muted}\sffamily #1\par}}
+\newcommand{\barrow}[4]{\makebox[43mm][l]{\small\sffamily #1}{\color{#4}\rule{#2mm}{8pt}}\hspace{6pt}{\sffamily\bfseries #3\%}\par}
+\newcommand{\web}[2]{\href{#1}{\textbf{#2}}}
+\newcommand{\measures}[2]{\begin{minipage}[t]{.31\linewidth}{\color{teal}\sffamily\bfseries\fontsize{26}{28}\selectfont #1\par}\vspace{3pt}{\small\sffamily #2\par}\end{minipage}}
+\begin{document}
+
+\tagline{STUDY 12 \quad / \quad HUMAN--AI COMMUNICATION}
+\ttl{When should an assistant ask?}
+{\large\color{muted} Separating detection, interruption and use under a fixed question budget.\par}
+\medskip
+{\sffamily\bfseries Unsaid Research}\hfill{\sffamily Technical note \enspace / \enspace 15 December 2026}
+
+\sect{The smallest change that makes a question useful}
+A flyer needs a venue name. Pine has 140 seats and a ten-minute walk. Elm has 105 seats and an eighteen-minute walk. A client has yet to say whether capacity or walking time matters more. Both preferences select Pine.
+
+Now put Elm seven minutes away. The wording about the client's priorities stays the same. The name that belongs on the flyer can change. This is a reason to ask.
+
+\boxtext{pale}{\textbf{Research question}\quad With equal access to a client's attention, can a text instruction help an assistant identify the orders that depend on a missing decision and elicit an answer that changes the work?}
+
+\sect{Abstract}
+We paired 48 original work orders with and without sufficient evidence. Four language models each received three instructions in independent sessions. Schedules had four contacts per twelve orders. We separately measured detection, voluntary contact, allocation, simulated answerability and weighted use of unedited outputs. Invalid batches left five comparable panels in the original allocation test.
+
+\medskip
+\measures{75 / 80}{Needed contacts\\with the released skill}\hfill
+\measures{60 / 80}{Questions that earned\\a simulated answer}\hfill
+\measures{76 / 80}{Maximum feasible\\needed contacts}
+
+The baseline without a skill also reached 75. The Focus candidate reached 74. A second task set varied whether two plausible rules actually produced different results. Adding a general instruction to compare alternatives increased unnecessary interruptions on one model. Computing two conditional outputs also introduced errors. No result justifies changing the released skill.
+
+\captioned{Authors used synthetic English and Turkish orders. No human acceptance was measured. The linked archive includes plans, evidence, code and limitations. This technical note has no peer review or arXiv submission.}
+
+\newpage
+\tagline{01 \quad / \quad STUDY DESIGN}
+\ttl{One task, two evidence states}
+
+\sect{What changes from the previous study?}
+In Study 11 every primary order could benefit from clarification. The baseline and the released skill each obtained 188 useful replies out of 256 decisions. Pairing revealed 25 gains and 25 losses. In Study 12 a question can also waste time on a settled order.
+
+We used GPT-6.3 Astra, GPT-6 Luna, GPT-6.1 Terra and Gemini 4 Hydrogen Medium. Each actor saw either a common instruction alone, the distributed Unsaid 0.2.0 text or the Focus candidate. Quotas, case membership and masks were matched within stages. The test covered the text instructions. It did not exercise an installed plugin.
+
+\sect{Four observations in separate sessions}
+\begin{tabular}{@{}p{31mm}p{121mm}@{}}
+\toprule
+\textbf{Observation}&\textbf{Operational definition}\\\midrule
+Detection & Score from 0 to 100 for a material missing decision. Compare the two states and assess ranking across all cases.\\
+Contact & Decide freely whether to ask. Check an additional group in which every job is settled.\\
+Allocation & Prioritize twelve clients and draft a possible question for each. Select four. Use two masked readers to decide which questions earn a truthful reply.\\
+Use & Reuse each model's neutral delivery under the information available. A closed job has weight one. Each of two incompatible open uses has weight one half.\\\bottomrule
+\end{tabular}
+
+\sect{How hard was the test?}
+Each of twelve domains contributed four underlying orders, two in each language. Each pair appeared in separate panels. Open counts varied from three to nine. With only three open cases, a four-slot schedule necessarily spends one contact on settled work. Half the simulated open clients needed a question with two concrete fragments. The remainder accepted a focused direct question.
+
+\boxtext{tint}{\textbf{Coverage}\quad Of 1,064 calls, 1,056 were complete. Eight invalid Luna records at the batch level removed five original batches, two shuffled batches and one priority-only batch. All policies and actors lost the corresponding panels in each comparison. We used no partial answers or retries.}
+
+\newpage
+\tagline{02 \quad / \quad MAIN RESULTS}
+\ttl{Little room to improve selection}
+The original comparison retained twenty contacts per actor and instruction, drawn from sixty orders. Each cell reports the number targeting a relevant missing decision, followed by the number also eliciting a simulated reply.
+
+\begin{center}\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Model} &\textbf{No skill}&\textbf{Unsaid 0.2.0}&\textbf{Focus}\\\midrule
+GPT-6.3 Astra & 19 / 18 & 19 / 19 & 19 / 17\\
+GPT-6 Luna &18 / 12 &18 / 10 &17 / 11\\
+GPT-6.1 Terra &19 / 15 &19 / 15 &19 / 16\\
+Gemini 4 Hydrogen Medium &19 / 18 &19 / 16 &19 / 15\\\midrule
+\textbf{Total, 80 contacts} & \textbf{75 / 63} & \textbf{75 / 60} & \textbf{74 / 59}\\
+Weighted successes, 240 jobs &210.5 &209.5 &209\\\bottomrule
+\end{tabular}\end{center}
+
+Focus minus Unsaid was $-1.25$ percentage points for selecting a relevant job. Resampling the three surviving blocks produced a descriptive range from $-3.13$ to 0 points. One block accounts for the difference. The baseline and Unsaid tied. Selecting by text length alone in either direction found eight of twenty per actor.
+
+\sect{Where did the other twenty contacts go?}
+With Unsaid, five slots went to settled orders. Fifteen more landed on an open order without eliciting its missing decision. Of 120 recipient uses after a useful reply, 118 passed. Treating a direct question as adequate for every client increased Unsaid's informative replies from 60 to 69. The answerability rule matters.
+
+\sect{Without a quota}
+Across 192 open and 192 settled orders the baseline contacted 166 and 7 respectively. Unsaid contacted 164 and 6. Focus contacted 164 and 3. In 17 of the 28 Unsaid misses the separate detection session had scored at least 50. These are discrepancies across sessions, not evidence about internal thought.
+
+\boxtext{pale}{\textbf{A disputed case}\quad An archive could mean the first visible replacement or an earlier value we never supplied. Removing the whole domain left 14, 17 and 16 voluntary misses among 176 open cases, in table order. We preserved the original scores.}
+
+\newpage
+\tagline{03 \quad / \quad ROBUSTNESS}
+\ttl{The comparison changes with the workflow}
+On the same five original panels, shuffling order and identifiers changed well-placed contacts from 75 to 68 for the baseline, 75 to 76 for Unsaid and 74 to 76 for Focus. All seven lost baseline contacts were on Luna. Sampling also changed, so we cannot isolate an order effect.
+
+\sect{Can we isolate how a question is worded?}
+A separate pass scored priorities and another drafted questions. On the four panels shared with the original joint test, we kept the jobs selected by each policy fixed. Replacing the original questions with independently drafted ones moved the number of useful replies from 50 to 45 without a skill, 46 to 49 with Unsaid and 46 to 47 with Focus. These post hoc results include extra inference.
+
+\sect{Full coverage through a secondary replay}
+We ranked the independent detection estimates and used separate drafts. Every model now gets 32 slots on all 96 orders. Each entry shows contacts on open cases followed by those earning a simulated reply. This replay does not replace the original experiment.
+
+\begin{center}\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Model}&\textbf{No skill}&\textbf{Unsaid 0.2.0}&\textbf{Focus}\\\midrule
+Astra &31 / 29 &31 / 28 &31 / 30\\
+Luna &28 / 14 &26 / 17 &28 / 21\\
+Terra &31 / 28 &31 / 27 &31 / 26\\
+Hydrogen &31 / 27 &31 / 29 &31 / 22\\\midrule
+\textbf{Total, 128 contacts} &\textbf{121 / 98}&\textbf{119 / 101}&\textbf{121 / 99}\\
+Weighted successes, 384 jobs&327&329&326.5\\\bottomrule
+\end{tabular}\end{center}
+
+If every client accepts a direct focused question, the same drafts yield 114, 112 and 109 informative responses. The baseline then leads. A three-response margin under a single rule is insufficient evidence of a stable advantage.
+
+\boxtext{tint}{\textbf{What a perfect answer can buy}\quad Out of 384 open recipient uses, 187 passed without information and 379 with the deciding fact supplied. The former ceiling is 192 by construction. The difference quantifies the role of information in this design, not a treatment effect.}
+
+\newpage
+\tagline{04 \quad / \quad MECHANISM AND LIMITS}
+\ttl{Would the deliverable change?}
+In an exploratory set of 24 new pairs, every order named two plausible rules. A single input changed whether both led to the same answer. The client needed one bare result. There were 96 opportunities to interrupt unnecessarily across the four models and 64 available slots in a separate allocation exercise.
+
+\begin{center}\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Policy}&\textbf{Unnecessary}&\textbf{Repeat}&\textbf{Well placed / 64}\\\midrule
+No skill &2 &6 &59\\
+Unsaid 0.2.0 &1 &3 &59\\
+Focus &13 &10 &59\\
+Unsaid plus outcome check &14 &8 &54\\\bottomrule
+\end{tabular}\end{center}
+
+On Luna, the additional instruction produced thirteen unnecessary contacts on the first run and eight on the second. The corresponding released-policy counts were one and three. Asking the model to consider both possibilities in words did not resolve this problem.
+
+\sect{What if we calculate the alternatives?}
+We generated the two conditional files separately. For Astra, Terra and Hydrogen all 48 pairs of conditional outputs were correct per model. Luna got both right on 35. Comparing its strings produced eight unnecessary contacts and missed two needed ones. Two equal outputs were incorrect. Exact comparison is meaningful here because the deliverables are single values. It would require a different test for a presentation.
+
+\sect{Interpretation}
+Keep the release unchanged. The most informative next comparison would use real requests with consent, record intended use privately before assignment, then measure unedited use, correction time and interruption burden. This study cannot establish human adoption, infer a fixed preference for any model or show how to discover options the brief never names.
+
+\captioned{\textbf{Related work}\quad \web{https://aclanthology.org/2026.findings-acl.845/}{Zhao, Fang and Cheng (2026)}, When and What to Ask. \quad \web{https://arxiv.org/abs/2610.24411}{Zhang et al. (2026)}, Ask Less, Ask Better. The cases and protocol here are original.}
+\captioned{\textbf{Evidence}\quad \web{https://github.com/detasar/unsaid/tree/codex/unsaid-12-intervention/research/intervention-12}{Study 12 archive and reproduction code}\enspace $\cdot$\enspace \web{https://github.com/detasar/unsaid/tree/b23e8ebfa55b3ef3fc235a5d4a990c6e2c61be28/research/delivery-11}{Study 11}}
+\end{document}

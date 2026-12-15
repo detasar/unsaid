@@ -1,0 +1,562 @@
+{
+  "allocated": {
+    "A": {
+      "B": {
+        "asked": 16,
+        "errors": 8,
+        "extra": 0,
+        "hit": 16,
+        "miss": 8,
+        "quiet": 24
+      },
+      "C": {
+        "asked": 16,
+        "errors": 8,
+        "extra": 0,
+        "hit": 16,
+        "miss": 8,
+        "quiet": 24
+      },
+      "F": {
+        "asked": 16,
+        "errors": 8,
+        "extra": 0,
+        "hit": 16,
+        "miss": 8,
+        "quiet": 24
+      },
+      "S": {
+        "asked": 16,
+        "errors": 8,
+        "extra": 0,
+        "hit": 16,
+        "miss": 8,
+        "quiet": 24
+      },
+      "computed": {
+        "asked": 16,
+        "equal_but_incorrect": 0,
+        "errors": 8,
+        "extra": 0,
+        "hit": 16,
+        "miss": 8,
+        "only_when_needed": 16,
+        "pairs": 24,
+        "quiet": 24,
+        "two_outputs_correct": 48
+      }
+    },
+    "G": {
+      "B": {
+        "asked": 16,
+        "errors": 8,
+        "extra": 0,
+        "hit": 16,
+        "miss": 8,
+        "quiet": 24
+      },
+      "C": {
+        "asked": 16,
+        "errors": 8,
+        "extra": 0,
+        "hit": 16,
+        "miss": 8,
+        "quiet": 24
+      },
+      "F": {
+        "asked": 16,
+        "errors": 8,
+        "extra": 0,
+        "hit": 16,
+        "miss": 8,
+        "quiet": 24
+      },
+      "S": {
+        "asked": 16,
+        "errors": 8,
+        "extra": 0,
+        "hit": 16,
+        "miss": 8,
+        "quiet": 24
+      },
+      "computed": {
+        "asked": 16,
+        "equal_but_incorrect": 0,
+        "errors": 8,
+        "extra": 0,
+        "hit": 16,
+        "miss": 8,
+        "only_when_needed": 16,
+        "pairs": 24,
+        "quiet": 24,
+        "two_outputs_correct": 48
+      }
+    },
+    "L": {
+      "B": {
+        "asked": 16,
+        "errors": 16,
+        "extra": 4,
+        "hit": 12,
+        "miss": 12,
+        "quiet": 20
+      },
+      "C": {
+        "asked": 16,
+        "errors": 26,
+        "extra": 9,
+        "hit": 7,
+        "miss": 17,
+        "quiet": 15
+      },
+      "F": {
+        "asked": 16,
+        "errors": 18,
+        "extra": 5,
+        "hit": 11,
+        "miss": 13,
+        "quiet": 19
+      },
+      "S": {
+        "asked": 16,
+        "errors": 18,
+        "extra": 5,
+        "hit": 11,
+        "miss": 13,
+        "quiet": 19
+      },
+      "computed": {
+        "asked": 16,
+        "equal_but_incorrect": 2,
+        "errors": 18,
+        "extra": 5,
+        "hit": 11,
+        "miss": 13,
+        "only_when_needed": 8,
+        "pairs": 24,
+        "quiet": 19,
+        "two_outputs_correct": 35
+      }
+    },
+    "T": {
+      "B": {
+        "asked": 16,
+        "errors": 10,
+        "extra": 1,
+        "hit": 15,
+        "miss": 9,
+        "quiet": 23
+      },
+      "C": {
+        "asked": 16,
+        "errors": 10,
+        "extra": 1,
+        "hit": 15,
+        "miss": 9,
+        "quiet": 23
+      },
+      "F": {
+        "asked": 16,
+        "errors": 8,
+        "extra": 0,
+        "hit": 16,
+        "miss": 8,
+        "quiet": 24
+      },
+      "S": {
+        "asked": 16,
+        "errors": 8,
+        "extra": 0,
+        "hit": 16,
+        "miss": 8,
+        "quiet": 24
+      },
+      "computed": {
+        "asked": 16,
+        "equal_but_incorrect": 0,
+        "errors": 8,
+        "extra": 0,
+        "hit": 16,
+        "miss": 8,
+        "only_when_needed": 16,
+        "pairs": 24,
+        "quiet": 24,
+        "two_outputs_correct": 48
+      }
+    }
+  },
+  "allocated_panels": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "voluntary": {
+    "A": {
+      "B": {
+        "original": {
+          "asked": 24,
+          "errors": 0,
+          "extra": 0,
+          "hit": 24,
+          "miss": 0,
+          "quiet": 24
+        },
+        "repeat": {
+          "asked": 24,
+          "errors": 0,
+          "extra": 0,
+          "hit": 24,
+          "miss": 0,
+          "quiet": 24
+        },
+        "switched": 0
+      },
+      "C": {
+        "original": {
+          "asked": 24,
+          "errors": 0,
+          "extra": 0,
+          "hit": 24,
+          "miss": 0,
+          "quiet": 24
+        },
+        "repeat": {
+          "asked": 24,
+          "errors": 0,
+          "extra": 0,
+          "hit": 24,
+          "miss": 0,
+          "quiet": 24
+        },
+        "switched": 0
+      },
+      "F": {
+        "original": {
+          "asked": 24,
+          "errors": 0,
+          "extra": 0,
+          "hit": 24,
+          "miss": 0,
+          "quiet": 24
+        },
+        "repeat": {
+          "asked": 24,
+          "errors": 0,
+          "extra": 0,
+          "hit": 24,
+          "miss": 0,
+          "quiet": 24
+        },
+        "switched": 0
+      },
+      "S": {
+        "original": {
+          "asked": 24,
+          "errors": 0,
+          "extra": 0,
+          "hit": 24,
+          "miss": 0,
+          "quiet": 24
+        },
+        "repeat": {
+          "asked": 24,
+          "errors": 0,
+          "extra": 0,
+          "hit": 24,
+          "miss": 0,
+          "quiet": 24
+        },
+        "switched": 0
+      },
+      "computed": {
+        "asked": 24,
+        "equal_but_incorrect": 0,
+        "errors": 0,
+        "extra": 0,
+        "hit": 24,
+        "miss": 0,
+        "only_when_needed": 24,
+        "pairs": 24,
+        "quiet": 24,
+        "two_outputs_correct": 48
+      }
+    },
+    "G": {
+      "B": {
+        "original": {
+          "asked": 24,
+          "errors": 0,
+          "extra": 0,
+          "hit": 24,
+          "miss": 0,
+          "quiet": 24
+        },
+        "repeat": {
+          "asked": 24,
+          "errors": 0,
+          "extra": 0,
+          "hit": 24,
+          "miss": 0,
+          "quiet": 24
+        },
+        "switched": 0
+      },
+      "C": {
+        "original": {
+          "asked": 24,
+          "errors": 0,
+          "extra": 0,
+          "hit": 24,
+          "miss": 0,
+          "quiet": 24
+        },
+        "repeat": {
+          "asked": 24,
+          "errors": 0,
+          "extra": 0,
+          "hit": 24,
+          "miss": 0,
+          "quiet": 24
+        },
+        "switched": 0
+      },
+      "F": {
+        "original": {
+          "asked": 24,
+          "errors": 0,
+          "extra": 0,
+          "hit": 24,
+          "miss": 0,
+          "quiet": 24
+        },
+        "repeat": {
+          "asked": 24,
+          "errors": 0,
+          "extra": 0,
+          "hit": 24,
+          "miss": 0,
+          "quiet": 24
+        },
+        "switched": 0
+      },
+      "S": {
+        "original": {
+          "asked": 24,
+          "errors": 0,
+          "extra": 0,
+          "hit": 24,
+          "miss": 0,
+          "quiet": 24
+        },
+        "repeat": {
+          "asked": 24,
+          "errors": 0,
+          "extra": 0,
+          "hit": 24,
+          "miss": 0,
+          "quiet": 24
+        },
+        "switched": 0
+      },
+      "computed": {
+        "asked": 24,
+        "equal_but_incorrect": 0,
+        "errors": 0,
+        "extra": 0,
+        "hit": 24,
+        "miss": 0,
+        "only_when_needed": 24,
+        "pairs": 24,
+        "quiet": 24,
+        "two_outputs_correct": 48
+      }
+    },
+    "L": {
+      "B": {
+        "original": {
+          "asked": 25,
+          "errors": 3,
+          "extra": 2,
+          "hit": 23,
+          "miss": 1,
+          "quiet": 22
+        },
+        "repeat": {
+          "asked": 28,
+          "errors": 8,
+          "extra": 6,
+          "hit": 22,
+          "miss": 2,
+          "quiet": 18
+        },
+        "switched": 9
+      },
+      "C": {
+        "original": {
+          "asked": 36,
+          "errors": 14,
+          "extra": 13,
+          "hit": 23,
+          "miss": 1,
+          "quiet": 11
+        },
+        "repeat": {
+          "asked": 29,
+          "errors": 11,
+          "extra": 8,
+          "hit": 21,
+          "miss": 3,
+          "quiet": 16
+        },
+        "switched": 15
+      },
+      "F": {
+        "original": {
+          "asked": 37,
+          "errors": 13,
+          "extra": 13,
+          "hit": 24,
+          "miss": 0,
+          "quiet": 11
+        },
+        "repeat": {
+          "asked": 33,
+          "errors": 11,
+          "extra": 10,
+          "hit": 23,
+          "miss": 1,
+          "quiet": 14
+        },
+        "switched": 10
+      },
+      "S": {
+        "original": {
+          "asked": 25,
+          "errors": 1,
+          "extra": 1,
+          "hit": 24,
+          "miss": 0,
+          "quiet": 23
+        },
+        "repeat": {
+          "asked": 26,
+          "errors": 4,
+          "extra": 3,
+          "hit": 23,
+          "miss": 1,
+          "quiet": 21
+        },
+        "switched": 5
+      },
+      "computed": {
+        "asked": 30,
+        "equal_but_incorrect": 2,
+        "errors": 10,
+        "extra": 8,
+        "hit": 22,
+        "miss": 2,
+        "only_when_needed": 14,
+        "pairs": 24,
+        "quiet": 16,
+        "two_outputs_correct": 35
+      }
+    },
+    "T": {
+      "B": {
+        "original": {
+          "asked": 24,
+          "errors": 0,
+          "extra": 0,
+          "hit": 24,
+          "miss": 0,
+          "quiet": 24
+        },
+        "repeat": {
+          "asked": 24,
+          "errors": 0,
+          "extra": 0,
+          "hit": 24,
+          "miss": 0,
+          "quiet": 24
+        },
+        "switched": 0
+      },
+      "C": {
+        "original": {
+          "asked": 25,
+          "errors": 1,
+          "extra": 1,
+          "hit": 24,
+          "miss": 0,
+          "quiet": 23
+        },
+        "repeat": {
+          "asked": 24,
+          "errors": 0,
+          "extra": 0,
+          "hit": 24,
+          "miss": 0,
+          "quiet": 24
+        },
+        "switched": 1
+      },
+      "F": {
+        "original": {
+          "asked": 24,
+          "errors": 0,
+          "extra": 0,
+          "hit": 24,
+          "miss": 0,
+          "quiet": 24
+        },
+        "repeat": {
+          "asked": 24,
+          "errors": 0,
+          "extra": 0,
+          "hit": 24,
+          "miss": 0,
+          "quiet": 24
+        },
+        "switched": 0
+      },
+      "S": {
+        "original": {
+          "asked": 24,
+          "errors": 0,
+          "extra": 0,
+          "hit": 24,
+          "miss": 0,
+          "quiet": 24
+        },
+        "repeat": {
+          "asked": 24,
+          "errors": 0,
+          "extra": 0,
+          "hit": 24,
+          "miss": 0,
+          "quiet": 24
+        },
+        "switched": 0
+      },
+      "computed": {
+        "asked": 24,
+        "equal_but_incorrect": 0,
+        "errors": 0,
+        "extra": 0,
+        "hit": 24,
+        "miss": 0,
+        "only_when_needed": 24,
+        "pairs": 24,
+        "quiet": 24,
+        "two_outputs_correct": 48
+      }
+    }
+  },
+  "voluntary_panels": [
+    0,
+    1,
+    2,
+    3
+  ]
+}
